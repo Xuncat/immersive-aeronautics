@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:ingot_titanium"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.root.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/smooth_basalt.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:ingot_titanium"
+          }
+        ]
+      }
+    }
+  }
+}

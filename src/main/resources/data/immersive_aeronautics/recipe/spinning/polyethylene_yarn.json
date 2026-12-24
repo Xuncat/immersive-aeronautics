@@ -1,0 +1,9 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "spinning_machine",
+  "inputs": [{"fluid": "immersive_aeronautics:molten_polyethylene", "amount": 250}],
+  "results": [],
+  "item_results": [{"item": "immersive_aeronautics:polyethylene_yarn", "count": 1}],
+  "time": 80,
+  "energy": 64
+}

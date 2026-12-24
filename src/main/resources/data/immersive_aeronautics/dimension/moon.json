@@ -1,0 +1,11 @@
+{
+  "type": "immersive_aeronautics:moon",
+  "generator": {
+    "type": "immersive_aeronautics:moon",
+    "biome_source": {
+      "type": "immersive_aeronautics:moon",
+      "mare": "immersive_aeronautics:lunar_mare",
+      "highland": "immersive_aeronautics:lunar_highland"
+    }
+  }
+}

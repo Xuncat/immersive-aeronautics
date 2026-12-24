@@ -1,0 +1,28 @@
+{
+  "multipart": [
+    {
+      "when": { "facing": "north|south" },
+      "apply": { "model": "immersive_aeronautics:block/airlock_frame" }
+    },
+    {
+      "when": { "facing": "east|west" },
+      "apply": { "model": "immersive_aeronautics:block/airlock_frame", "y": 90 }
+    },
+    {
+      "when": { "facing": "north|south", "open": "false", "half": "lower" },
+      "apply": { "model": "immersive_aeronautics:block/airlock_door_lower" }
+    },
+    {
+      "when": { "facing": "east|west", "open": "false", "half": "lower" },
+      "apply": { "model": "immersive_aeronautics:block/airlock_door_lower", "y": 90 }
+    },
+    {
+      "when": { "facing": "north|south", "open": "false", "half": "upper" },
+      "apply": { "model": "immersive_aeronautics:block/airlock_door_upper" }
+    },
+    {
+      "when": { "facing": "east|west", "open": "false", "half": "upper" },
+      "apply": { "model": "immersive_aeronautics:block/airlock_door_upper", "y": 90 }
+    }
+  ]
+}

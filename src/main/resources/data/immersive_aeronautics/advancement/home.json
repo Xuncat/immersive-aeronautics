@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:moon",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:cabin_wall"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.home.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.home.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

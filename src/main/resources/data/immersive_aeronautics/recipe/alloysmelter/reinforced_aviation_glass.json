@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:alloysmelter/reinforced_aviation_glass",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:alloy"},
+        {"kind": "item", "value": "immersiveengineering:insulating_glass"},
+        {"kind": "item_tag", "value": "c:plates/aerospace_alloy"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:alloy",
+  "input0": {
+    "basePredicate": {
+      "item": "immersiveengineering:insulating_glass"
+    },
+    "count": 2
+  },
+  "input1": {
+    "tag": "c:plates/aerospace_alloy"
+  },
+  "result": {
+    "count": 2,
+    "id": "immersive_aeronautics:reinforced_aviation_glass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#panel",
+    "panel": "immersive_aeronautics:block/airlock_door_lower"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 6], "to": [14, 16, 10],
+      "faces": {
+        "north": { "texture": "#panel" },
+        "south": { "texture": "#panel" },
+        "up":    { "texture": "#panel", "uv": [2, 0, 14, 1], "cullface": "up" },
+        "down":  { "texture": "#panel", "uv": [2, 15, 14, 16], "cullface": "down" }
+      }
+    }
+  ]
+}

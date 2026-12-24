@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " G ",
+    "SFS",
+    " M "
+  ],
+  "key": {
+    "G": { "item": "immersive_aeronautics:reinforced_aviation_glass" },
+    "S": { "item": "immersive_aeronautics:gasket" },
+    "F": { "item": "immersive_aeronautics:aviation_frame" },
+    "M": { "item": "immersiveengineering:component_steel" }
+  },
+  "result": { "id": "immersive_aeronautics:airlock_door" }
+}

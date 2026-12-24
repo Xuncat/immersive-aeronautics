@@ -1,0 +1,13 @@
+Lunar Habitat
+Mind the door!
+Four walls won't keep the air in on the Moon. Seal the floor and roof as well. Cabin walls, reinforced aviation glass, steel sheetmetal and solid concrete will hold pressure. Ordinary doors and pipes through the wall will leak.<np>
+Fit an Aviation Engineering Frame with reinforced aviation glass above, a steel mechanical component below and a gasket on either side to make a Compact Airlock Door.<br>
+Install it in a 1×2 opening. Right-click the door to open it and the frame to close it. Redstone holds it open. Even open it keeps the air in, though removing it vents the room. There's no oxygen in the doorway itself, so put on your <link;immersive_aeronautics:space_suit;Space Suit> before crossing.<np>
+Fit four steel sheetmetal blocks around a steel mechanical component for an impeller. Sandwich glass fibre between two gaskets for a sealed vent. Line up the vent, impeller and LV coil to make a Wall Ventilation Fan.<br>
+From inside, place it at the lower left of a 2×2 opening. Keep the front clear. Connect oxygen behind it and power around the rim. Seal gaps around connectors from inside.<np>
+The side of an Insulated Tank can touch any quarter of the back. For a large <link;tank;Tank>, run at least one length of Fluid Pipe from the bottom centre connection to clear the legs. The top only takes input. The fan draws its own oxygen, so leave the tank's redstone off.<br>
+Right-click the fan with an empty hand to check the seal and fill level. It checks up to 4096 blocks. A leak stops the fan and lets the air out.<np>
+Blue marks supply. Oxygen spreads along the passages from the vent, taking 10 mB per block. By default the fan moves up to 50 mB every 5 ticks at 160 FE per operation. It uses its own reserve first and stops drawing when the room is full or power fails. The air already inside will last a while without power.<np>
+Before taking down a wall, tap any quarter of the fan with the Engineer's Hammer. The mark turns orange and the rotor reverses to draw the oxygen back into storage. Connect a return pipe or the fan will stop as soon as its 1000 mB buffer fills. Breaking any quarter removes the entire fan, leaving a rather large hole in your wall.<np>
+Look for pale blue Lunar Water Ice in the lowlands. Mine it with a pickaxe and craft a block with an empty iron bucket, or put it through a Squeezer for a bucket of water. In older worlds, try newly explored ground.<br>
+By default, adjacent water sources won't replenish a pool here. Compressors can't draw air from the Moon either. Bring pipes for both.

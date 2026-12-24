@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:metalpress/plate_aerospace_alloy",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:metal_press"},
+        {"kind": "item", "value": "immersiveengineering:mold_plate"},
+        {"kind": "item_tag", "value": "c:ingots/aerospace_alloy"},
+        {"kind": "item_tag", "value": "c:plates/aerospace_alloy"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/aerospace_alloy"
+  },
+  "mold": "immersiveengineering:mold_plate",
+  "result": {
+    "tag": "c:plates/aerospace_alloy"
+  }
+}

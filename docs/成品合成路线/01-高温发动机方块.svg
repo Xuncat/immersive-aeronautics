@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1640" height="960" viewBox="0 0 1640 960" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" lang="zh-CN">
+<title>沉浸航空学 · 高温发动机方块合成路线</title>
+<defs><g id="ico-ingot"><path d="M5 55L18 35 65 15 87 27 96 52 42 81Z" fill="#a9bece" stroke="#385466" stroke-width="5"/><path d="M18 35L46 50 87 27 65 15Z" fill="#e8f4fa"/><path d="M46 50L42 80" stroke="#435c71" stroke-width="5"/></g>
+<g id="ico-powder"><path d="M4 76L14 55H26V41H36V28H56V38H68V53H80L95 76L50 86Z" fill="#98a3ad" stroke="#384e64" stroke-width="5"/><path d="M30 62H39V51H50" stroke="#edf5f8" stroke-width="6" fill="none"/><path d="M61 57H69V69H61Z" fill="#6e8190"/></g>
+<g id="ico-fluid"><path d="M50 6Q44 19 25 44A32 32 0 1 0 75 44Q58 20 50 6Z" fill="#c7ebf5" stroke="#347d93" stroke-width="5"/><path d="M32 59Q31 76 46 77" fill="none" stroke="#fff" stroke-width="6"/></g>
+<g id="ico-plates"><path transform="translate(0 24)" d="M6 40L52 11L95 29V37L46 66L6 48Z" fill="#b5c8d2" stroke="#3a5768" stroke-width="5"/><path transform="translate(0 12)" d="M6 40L52 11L95 29V37L46 66L6 48Z" fill="#b5c8d2" stroke="#3a5768" stroke-width="5"/><path transform="translate(0 0)" d="M6 40L52 11L95 29V37L46 66L6 48Z" fill="#b5c8d2" stroke="#3a5768" stroke-width="5"/></g>
+<g id="ico-chemical_resistant_seal"><image width="100" height="100" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAAACXBIWXMAAAsSAAALEgHS3X78AAAFb0lEQVR4nO3dMZLTShSGUW921kA0ESsg6qyXQOCIFZhUEVVkBCSsAlagKjHt1u1fPqdK8Ss0/ube9kPodgMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgsvcv/e9Hr/v3Le5qX799+LrBagQsYIIJWMAEE7CACSZgARNMwAImmIAFTDABC5hgAhYwwQQsYIIJWMAEE7CACSZgARNMwAImmIAFzBOMPCL3+Pnrw9eP339e6hq5V/eBn5FILk7AAiaYgAVMMAELmGACFjDBBCxggglYwAQTsIAJJmABE0zAAiaYgAVMMAELmGACFjDBBCxggglYwDzByNvrqiJ0rX8PmrcinkPA9R/2K15NwAKu/hC6fgl4dSawUE3gYAIWsICDCVjAAg4mYAELOJiABSzgYAIWsICDCVjAAg4mYAELOJiABSzgYAIWsICDCVjAAg4mYAELODjCqr+wP/Io4sgrQt8+fY67En/J3ot+vrdEAhawgLuATeD6aWsCbyawFdoKbYUOYoW2QluhuxXaCl2/LluhNyu0FdoKbYUOYoW2QluhuxXaCl2/LluhNyu0FdoKbYUOYoW2QluhuxXaCl2/LluhNyu0FdoKbYUOYoW2QluhuxXaCl2/Lluht9dboUfC+zHwmsuRR8ZGPtDV9zvJyH2+D/x8PU74HwSMgLsJbAJfjwkcwARmj4ADCJg9Ag4gYPYIOICA2SPgAAJmj4ADCJg9Ag4gYPYIOICA2SPgAAJmj4ADCJg9Ag4gYPYIOICA2SPgk1S9RW7kernnNl9MK3or4sh/t+xmCZjVNAEfJ2BW0wR8nIBZTRPwcQJmNU3AxwmY1TQBHydgVtMEfJyAWU0T8HECZjVNwMcJmNU0AR8nYFbTBHycgFlNE/BxAmY1TcDHCZjVNAEfJ2BW0wS8fsDeMHhtia81fU98TFXAzCDgkwiYGQR8EgEzg4BPImBmEPBJBMwMAj6JgJlBwCcRMDMI+CQCZgYBn0TAzCDgkwiYGQR8EgEzg4BPImBmEPBJBMwMAj6JgJlBwCdJDHjksa+RD9Yt0Mifd+Q+Vz0SePc4oYAFLOB3zwObwCswgTcP9FuhrdBW6O5f5HAGNoGdgZ/Ml1i+xPIl1ubfxPIt9JqcgTdnYGdgZ2Bn4O4M7AxsAjsDP5kzsDOwM/DmDOwMvCZn4M0Z2BnYGdgZuDsDOwObwM7AT+YM7AzsDLw5AzsDr8kZeLv2Gbjqsa+RRxGrrqrH3Nzn7fA9GPk8Rz5qKmABX+kXZROwCWwCC/jNBLZCV6/Pr3hUaSawCWwCC/jNBDYZqqevCfzNl1i+hfYttBX6s2+hX30ymMDOwFP430gCrv7F+PAlloBX/2CZwAKewgQWcPXEfZjAAl79g2UCC3gKE1jA1RP3YQILePUPlgks4ClMYAFXT9yHCVwj8e111R/OpGvkPo/8fN+9fVLAAhbwW8rfZ65iAtdPSRO4v/T7n4cIuD4yAXcBC7g+lhUvZ+CLM4HrIxNwN4EFXB/LipcJfHEmcH1kAu4msIDrY1nxMoEvzgSuj0zA3QQWcH0sK14m8MWZwPWRCbibwAKuj2XFywS+OBO4PjIBdxNYwPWxrHiZwFzqtZdVl5BYjoAF7KmgYAIWsICDCVjAAg4mYAELOJiABSzgYAIWsICDCVjAAg4mYAELOJiABSzgYAIWsICDCVjAAg4mYAELOJiABSzgYAIWsIBf1Ej8Vb84qt64511BLEfAAiaYgAVMMAELmGACFjDBBCxggglYwAQTsIAJJmABE0zAAiaYgAVMMAELmGACFjDBBCxggglYwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC3ZfwDoyzPeZlI/kYAAAAASUVORK5CYII="/></g>
+<g id="ico-engine_block"><g transform="matrix(0.57 0.23 0.37 -0.17 3 20)"><image width="100" height="100" xlink:href="data:image/png;base64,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"/><rect width="100" height="100" fill="#061324" opacity="0"/></g><g transform="matrix(0.37 -0.17 0 0.56 59.99999999999999 43)"><image width="100" height="100" xlink:href="data:image/png;base64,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"/><rect width="100" height="100" fill="#061324" opacity="0.26"/></g><g transform="matrix(0.57 0.23 0 0.56 3 20)"><image width="100" height="100" xlink:href="data:image/png;base64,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"/><rect width="100" height="100" fill="#061324" opacity="0"/></g></g></defs>
+<rect x="0" y="0" width="1640" height="960" rx="0" fill="#f6f7f3" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="960" rx="0" fill="#176860" stroke="none" stroke-width="2"/>
+<rect x="50" y="41" width="61" height="42" rx="7" fill="#176860" stroke="none" stroke-width="2"/>
+<text x="80" y="72" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">01</text>
+<text x="130" y="73" font-size="27" fill="#176860" font-weight="700" text-anchor="start">沉浸航空学   /   火箭动力</text>
+<text x="48" y="157" font-size="62" fill="#132e41" font-weight="700" text-anchor="start">高温发动机方块</text>
+<text x="1120" y="76" font-size="25" fill="#405f71" font-weight="400" text-anchor="end">0.2.1beta</text>
+<text x="1120" y="150" font-size="27" fill="#405f71" font-weight="400" text-anchor="end">按字母把材料放进右侧工作台</text>
+<rect x="50" y="186" width="1070" height="2" rx="0" fill="#c5d3d4" stroke="none" stroke-width="2"/>
+<rect x="50" y="845" width="1070" height="2" rx="0" fill="#c5d3d4" stroke="none" stroke-width="2"/>
+<text x="52" y="910" font-size="28" fill="#405f71" font-weight="700" text-anchor="start">用密封环模具冲压 1 张聚四氟乙烯板，可得 3 件耐腐蚀密封件，装配只用 1 件。</text>
+<rect x="1170" y="0" width="470" height="960" rx="0" fill="#132e41" stroke="none" stroke-width="2"/>
+<text x="1405" y="88" font-size="39" fill="#ffffff" font-weight="700" text-anchor="middle">工作台摆法</text>
+<g id="node-metal">
+<rect x="50" y="247" width="300" height="110" rx="16" fill="#ffffff" stroke="#bfced2" stroke-width="2"/>
+<use xlink:href="#ico-ingot" transform="translate(65 259) scale(0.5)"/>
+<text x="130" y="295" font-size="32" fill="#132e41" font-weight="700" text-anchor="start">镍锭 ×2</text>
+<text x="69" y="338" font-size="26" fill="#405f71" font-weight="400" text-anchor="start">另加铬锭 ×1</text>
+</g>
+<rect x="421" y="251" width="300" height="102" rx="51" fill="#e4eeeb" stroke="none" stroke-width="2"/>
+<text x="571" y="298" font-size="30" fill="#176860" font-weight="700" text-anchor="middle">电弧炉</text>
+<text x="571" y="334" font-size="24" fill="#405f71" font-weight="400" text-anchor="middle">每批炼出 3 锭</text>
+<g id="node-heat">
+<rect x="795" y="236" width="325" height="132" rx="16" fill="#def4ee" stroke="#006f68" stroke-width="3"/>
+<use xlink:href="#ico-ingot" transform="translate(810 259) scale(0.5)"/>
+<rect x="1068" y="256" width="40" height="40" rx="8" fill="#006f68" stroke="none" stroke-width="2"/>
+<text x="1088" y="286" font-size="27.599999999999998" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<text x="875" y="295" font-size="30" fill="#132e41" font-weight="700" text-anchor="start">耐高温合金锭</text>
+<text x="814" y="338" font-size="26" fill="#006f68" font-weight="700" text-anchor="start">用 3 件 · 全部放入</text>
+</g>
+<path d="M1121 302h34" fill="none" stroke="#006f68" stroke-width="5"/><path d="M1170 302l-19 -11v22Z" fill="#006f68"/>
+<g id="node-ore">
+<rect x="50" y="460" width="300" height="110" rx="16" fill="#ffffff" stroke="#bfced2" stroke-width="2"/>
+<text x="70" y="508" font-size="32" fill="#132e41" font-weight="700" text-anchor="start">铜矿</text>
+<text x="69" y="551" font-size="26" fill="#405f71" font-weight="400" text-anchor="start">每次投入 1 块</text>
+</g>
+<rect x="421" y="464" width="300" height="102" rx="51" fill="#e4eeeb" stroke="none" stroke-width="2"/>
+<text x="571" y="511" font-size="30" fill="#176860" font-weight="700" text-anchor="middle">粉碎机</text>
+<text x="571" y="547" font-size="24" fill="#405f71" font-weight="400" text-anchor="middle">10% 概率副产</text>
+<g id="node-mo">
+<rect x="795" y="449" width="325" height="132" rx="16" fill="#e4efff" stroke="#225ea9" stroke-width="3"/>
+<use xlink:href="#ico-powder" transform="translate(810 472) scale(0.5)"/>
+<rect x="1068" y="469" width="40" height="40" rx="8" fill="#225ea9" stroke="none" stroke-width="2"/>
+<text x="1088" y="499" font-size="27.599999999999998" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+<text x="875" y="508" font-size="32" fill="#132e41" font-weight="700" text-anchor="start">钼粉</text>
+<text x="814" y="551" font-size="26" fill="#225ea9" font-weight="700" text-anchor="start">用 1 件 · 放在正中</text>
+</g>
+<path d="M1121 515h34" fill="none" stroke="#225ea9" stroke-width="5"/><path d="M1170 515l-19 -11v22Z" fill="#225ea9"/>
+<g id="node-molten">
+<rect x="50" y="674" width="300" height="110" rx="16" fill="#ffffff" stroke="#bfced2" stroke-width="2"/>
+<use xlink:href="#ico-fluid" transform="translate(65 686) scale(0.5)"/>
+<text x="130" y="722" font-size="29" fill="#132e41" font-weight="700" text-anchor="start">熔融聚四氟乙烯</text>
+<text x="69" y="765" font-size="26" fill="#405f71" font-weight="400" text-anchor="start">250 mB</text>
+</g>
+<g id="node-plate">
+<rect x="421" y="674" width="300" height="110" rx="16" fill="#ffffff" stroke="#bfced2" stroke-width="2"/>
+<use xlink:href="#ico-plates" transform="translate(436 686) scale(0.5)"/>
+<text x="501" y="722" font-size="32" fill="#132e41" font-weight="700" text-anchor="start">聚四氟乙烯板</text>
+<text x="440" y="765" font-size="25" fill="#405f71" font-weight="400" text-anchor="start">灌装机 + 板模，出 1 张</text>
+</g>
+<g id="node-seal">
+<rect x="795" y="663" width="325" height="132" rx="16" fill="#ffeedb" stroke="#a94b19" stroke-width="3"/>
+<use xlink:href="#ico-chemical_resistant_seal" transform="translate(810 686) scale(0.5)"/>
+<rect x="1068" y="683" width="40" height="40" rx="8" fill="#a94b19" stroke="none" stroke-width="2"/>
+<text x="1088" y="713" font-size="27.599999999999998" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+<text x="875" y="722" font-size="30" fill="#132e41" font-weight="700" text-anchor="start">耐腐蚀密封件</text>
+<text x="814" y="765" font-size="24" fill="#a94b19" font-weight="700" text-anchor="start">用 1 件 · 密封环模具冲压</text>
+</g>
+<path d="M1121 729h34" fill="none" stroke="#a94b19" stroke-width="5"/><path d="M1170 729l-19 -11v22Z" fill="#a94b19"/>
+<rect x="1230" y="138" width="110" height="110" rx="12" fill="#254258" stroke="#38566b" stroke-width="2"/>
+<g id="slot-0-1-A">
+<rect x="1350" y="138" width="110" height="110" rx="12" fill="#def4ee" stroke="none" stroke-width="2"/>
+<use xlink:href="#ico-ingot" transform="translate(1374 160) scale(0.76)"/>
+<rect x="1352" y="140" width="34" height="34" rx="8" fill="#006f68" stroke="none" stroke-width="2"/>
+<text x="1369" y="165.5" font-size="23.459999999999997" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+</g>
+<rect x="1470" y="138" width="110" height="110" rx="12" fill="#254258" stroke="#38566b" stroke-width="2"/>
+<g id="slot-1-0-A">
+<rect x="1230" y="258" width="110" height="110" rx="12" fill="#def4ee" stroke="none" stroke-width="2"/>
+<use xlink:href="#ico-ingot" transform="translate(1254 280) scale(0.76)"/>
+<rect x="1232" y="260" width="34" height="34" rx="8" fill="#006f68" stroke="none" stroke-width="2"/>
+<text x="1249" y="285.5" font-size="23.459999999999997" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+</g>
+<g id="slot-1-1-B">
+<rect x="1350" y="258" width="110" height="110" rx="12" fill="#e4efff" stroke="none" stroke-width="2"/>
+<use xlink:href="#ico-powder" transform="translate(1374 280) scale(0.76)"/>
+<rect x="1352" y="260" width="34" height="34" rx="8" fill="#225ea9" stroke="none" stroke-width="2"/>
+<text x="1369" y="285.5" font-size="23.459999999999997" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+</g>
+<g id="slot-1-2-A">
+<rect x="1470" y="258" width="110" height="110" rx="12" fill="#def4ee" stroke="none" stroke-width="2"/>
+<use xlink:href="#ico-ingot" transform="translate(1494 280) scale(0.76)"/>
+<rect x="1472" y="260" width="34" height="34" rx="8" fill="#006f68" stroke="none" stroke-width="2"/>
+<text x="1489" y="285.5" font-size="23.459999999999997" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+</g>
+<rect x="1230" y="378" width="110" height="110" rx="12" fill="#254258" stroke="#38566b" stroke-width="2"/>
+<g id="slot-2-1-C">
+<rect x="1350" y="378" width="110" height="110" rx="12" fill="#ffeedb" stroke="none" stroke-width="2"/>
+<use xlink:href="#ico-chemical_resistant_seal" transform="translate(1374 400) scale(0.76)"/>
+<rect x="1352" y="380" width="34" height="34" rx="8" fill="#a94b19" stroke="none" stroke-width="2"/>
+<text x="1369" y="405.5" font-size="23.459999999999997" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+</g>
+<rect x="1470" y="378" width="110" height="110" rx="12" fill="#254258" stroke="#38566b" stroke-width="2"/>
+<path d="M1405 499v55m-20 -18 20 20 20 -20" stroke="#75e0c4" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1232" y="589" width="346" height="316" rx="24" fill="#eff7f3" stroke="none" stroke-width="2"/>
+<use xlink:href="#ico-engine_block" transform="translate(1297.5 606.5) scale(2.15)"/>
+<text x="1405" y="871" font-size="34" fill="#132e41" font-weight="700" text-anchor="middle">高温发动机方块 ×1</text>
+<path d="M350 302H408" stroke="#39737a" stroke-width="5" fill="none"/><path d="M421 302l-19 -11v22Z" fill="#39737a"/>
+<path d="M721 302H782" stroke="#39737a" stroke-width="5" fill="none"/><path d="M795 302l-19 -11v22Z" fill="#39737a"/>
+<path d="M350 515H408" stroke="#39737a" stroke-width="5" fill="none"/><path d="M421 515l-19 -11v22Z" fill="#39737a"/>
+<path d="M721 515H782" stroke="#39737a" stroke-width="5" fill="none"/><path d="M795 515l-19 -11v22Z" fill="#39737a"/>
+<path d="M350 729H408" stroke="#39737a" stroke-width="5" fill="none"/><path d="M421 729l-19 -11v22Z" fill="#39737a"/>
+<path d="M721 729H782" stroke="#39737a" stroke-width="5" fill="none"/><path d="M795 729l-19 -11v22Z" fill="#39737a"/>
+</svg>

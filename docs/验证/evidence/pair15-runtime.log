@@ -1,0 +1,137 @@
+[pair15 server]
+[11:57:39] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 login pair15
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/spacecraft master=BlockPos{x=387, y=143, z=-225} facing=south mirrored=false
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=382, y=139, z=-225} facing=south mirrored=false
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=391, y=139, z=-225} facing=south mirrored=true
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 paired and mirrored true
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=380, y=131, z=-226} west true
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 filled BlockPos{x=380, y=131, z=-226} 4200
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=393, y=131, z=-226} east true
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 filled BlockPos{x=393, y=131, z=-226} 7500
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=386, y=131, z=-228} north true
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 filled BlockPos{x=386, y=131, z=-228} 2200
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=387, y=131, z=-228} north true
+[11:57:40] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 filled BlockPos{x=387, y=131, z=-228} 2200
+[11:58:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 previous save single lock true
+BUILD SUCCESSFUL in 1m 23s
+[pair15 client]
+[11:57:41] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-front.png
+[11:57:43] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-wide.png
+[11:57:45] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-both.png
+[11:57:47] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-top.png
+[11:57:49] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-rear.png
+[11:57:52] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-left.png
+[11:57:54] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-right.png
+[11:57:56] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-angle.png
+[11:57:58] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-seam.png
+[11:58:01] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-back.png
+[11:58:03] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-detail.png
+[11:58:05] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-legacy.png
+[11:58:07] [IO-Worker-2/INFO] [immersive_aeronautics/]: PAIR15 pair15 已将截图保存为pair15-legacySide.png
+BUILD SUCCESSFUL in 1m 7s
+[flight15 server]
+[12:05:05] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 login flight15
+[12:05:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/spacecraft master=BlockPos{x=387, y=143, z=-225} facing=south mirrored=false
+[12:05:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=382, y=139, z=-225} facing=south mirrored=false
+[12:05:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=391, y=139, z=-225} facing=south mirrored=true
+[12:05:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 paired and mirrored true
+[12:05:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=380, y=131, z=-226} west true
+[12:05:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=393, y=131, z=-226} east true
+[12:05:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=387, y=131, z=-228} north true
+[12:05:06] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=386, y=131, z=-228} north true
+[12:05:10] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 reload independent tanks true
+[12:05:10] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 pilot true
+[12:05:11] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 depart true
+[12:05:11] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=140 onboard=true count=3 descending=0 paired=true
+[12:05:12] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=150 onboard=true count=3 descending=0 paired=true
+[12:05:12] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=160 onboard=true count=3 descending=0 paired=true
+[12:05:13] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=170 onboard=true count=3 descending=0 paired=true
+[12:05:13] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=180 onboard=true count=3 descending=1 paired=true
+[12:05:14] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=190 onboard=true count=3 descending=1 paired=true
+[12:05:14] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=200 onboard=true count=2 descending=0 paired=true
+[12:05:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=210 onboard=true count=2 descending=1 paired=true
+[12:05:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=220 onboard=true count=2 descending=1 paired=true
+[12:05:16] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=230 onboard=true count=2 descending=1 paired=true
+[12:05:16] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=240 onboard=true count=1 descending=0 paired=true
+[12:05:17] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=250 onboard=true count=1 descending=0 paired=true
+[12:05:17] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=260 onboard=true count=1 descending=0 paired=true
+[12:05:18] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=270 onboard=true count=1 descending=0 paired=true
+[12:05:18] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=280 onboard=true count=1 descending=0 paired=true
+[12:05:19] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=290 onboard=true count=1 descending=0 paired=true
+[12:05:19] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=300 onboard=true count=1 descending=0 paired=true
+[12:05:20] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=310 onboard=true count=1 descending=0 paired=true
+[12:05:20] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=320 onboard=true count=1 descending=0 paired=true
+[12:05:21] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=330 onboard=false count=0 descending=0 paired=true
+[12:05:21] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=340 onboard=false count=0 descending=0 paired=true
+[12:05:22] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=350 onboard=false count=0 descending=0 paired=true
+[12:05:23] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 landed and charged once true
+[12:05:23] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 all 140 restored BlockPos{x=380, y=130, z=-228}
+[12:05:23] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 all 140 restored BlockPos{x=393, y=130, z=-228}
+BUILD SUCCESSFUL in 1m 23s
+[flight15 client]
+[12:05:07] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15 已将截图保存为flight15-front.png
+[12:05:09] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15 已将截图保存为flight15-axis.png
+[12:05:09] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15 已将截图保存为flight15-top.png
+[12:05:12] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15 已将截图保存为flight15-rise24.png
+[12:05:14] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15 已将截图保存为flight15-rise51.png
+[12:05:16] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15 已将截图保存为flight15-rise86.png
+[12:05:18] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15 已将截图保存为flight15-rise135.png
+[12:05:24] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15 已将截图保存为flight15-both.png
+BUILD SUCCESSFUL in 1m 1s
+[flight15v server]
+[12:09:14] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 login flight15v
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/spacecraft master=BlockPos{x=387, y=143, z=-225} facing=south mirrored=false
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=382, y=139, z=-225} facing=south mirrored=false
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=391, y=139, z=-225} facing=south mirrored=true
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 paired and mirrored true
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=380, y=131, z=-226} west true
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 filled BlockPos{x=380, y=131, z=-226} 4200
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=393, y=131, z=-226} east true
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 filled BlockPos{x=393, y=131, z=-226} 7500
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=386, y=131, z=-228} north true
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 filled BlockPos{x=386, y=131, z=-228} 1000
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 socket BlockPos{x=387, y=131, z=-228} north true
+[12:09:15] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 filled BlockPos{x=387, y=131, z=-228} 1000
+[12:09:18] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 reload independent tanks true
+[12:09:18] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 pilot true
+[12:09:20] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 depart true
+[12:09:20] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=140 onboard=true count=3 descending=0 paired=true
+[12:09:20] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=150 onboard=true count=3 descending=0 paired=true
+[12:09:21] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=160 onboard=true count=3 descending=0 paired=true
+[12:09:21] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=170 onboard=true count=3 descending=0 paired=true
+[12:09:22] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=180 onboard=true count=3 descending=1 paired=true
+[12:09:22] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=190 onboard=true count=3 descending=1 paired=true
+[12:09:23] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=200 onboard=true count=2 descending=0 paired=true
+[12:09:23] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=210 onboard=true count=2 descending=1 paired=true
+[12:09:24] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=220 onboard=true count=2 descending=1 paired=true
+[12:09:24] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=230 onboard=true count=2 descending=1 paired=true
+[12:09:25] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=240 onboard=true count=1 descending=0 paired=true
+[12:09:25] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=250 onboard=true count=1 descending=0 paired=true
+[12:09:26] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=260 onboard=true count=1 descending=0 paired=true
+[12:09:26] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=270 onboard=true count=1 descending=0 paired=true
+[12:09:27] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=280 onboard=true count=1 descending=0 paired=true
+[12:09:27] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=290 onboard=true count=1 descending=0 paired=true
+[12:09:28] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=300 onboard=true count=1 descending=0 paired=true
+[12:09:28] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=310 onboard=true count=1 descending=0 paired=true
+[12:09:29] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=320 onboard=true count=1 descending=0 paired=true
+[12:09:29] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=330 onboard=false count=0 descending=0 paired=true
+[12:09:30] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=340 onboard=false count=0 descending=0 paired=true
+[12:09:30] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 tick=350 onboard=false count=0 descending=0 paired=true
+[12:09:31] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 landed and charged once true
+[12:09:31] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 all 140 restored BlockPos{x=380, y=130, z=-228}
+[12:09:31] [Server thread/INFO] [immersive_aeronautics/]: PAIR15 all 140 restored BlockPos{x=393, y=130, z=-228}
+BUILD SUCCESSFUL in 1m 13s
+[flight15v client]
+[12:09:16] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15v 已将截图保存为flight15v-seam.png
+[12:09:18] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15v 已将截图保存为flight15v-axis.png
+[12:09:18] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15v 已将截图保存为flight15v-top.png
+[12:09:21] [Render thread/INFO] [immersive_aeronautics/]: PAIR15 camera (387.0, 154.79606855320844, -198.0) 180.0 0.0 flight 387.5 y 154.30840773852609 layout PAIRED
+[12:09:21] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15v 已将截图保存为flight15v-rise24.png
+[12:09:22] [Render thread/INFO] [immersive_aeronautics/]: PAIR15 camera (387.0, 167.20247344094747, -198.0) 180.0 0.0 flight 387.5 y 166.65185409597711 layout PAIRED
+[12:09:22] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15v 已将截图保存为flight15v-rise51.png
+[12:09:24] [Render thread/INFO] [immersive_aeronautics/]: PAIR15 camera (387.0, 180.75333562329166, -198.0) 180.0 0.0 flight 387.5 y 180.12098357170657 layout PAIRED
+[12:09:24] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15v 已将截图保存为flight15v-rise86.png
+[12:09:26] [Render thread/INFO] [immersive_aeronautics/]: PAIR15 camera (387.0, 184.17120335696515, -198.0) 180.0 0.0 flight 387.5 y 182.54580229519723 layout PAIRED
+[12:09:27] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15v 已将截图保存为flight15v-rise135.png
+[12:09:32] [IO-Worker-1/INFO] [immersive_aeronautics/]: PAIR15 flight15v 已将截图保存为flight15v-both.png
+BUILD SUCCESSFUL in 57s

@@ -1,0 +1,7 @@
+{
+  "parent": "immersive_aeronautics:block/blower",
+  "textures": {
+    "north": "immersive_aeronautics:block/blower_extract",
+    "south": "immersive_aeronautics:block/blower_extract_port"
+  }
+}

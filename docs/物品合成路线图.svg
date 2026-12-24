@@ -1,0 +1,1242 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2768" height="4402" viewBox="0 0 2768 4402" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" lang="zh-CN">
+<title>沉浸航空学 0.2.1beta · 物品合成路线图</title>
+<desc>默认配方的有向图，分为航空合金、塑料、纺织、航天服、催化剂、供氧和推进剂七区。</desc>
+<defs><g id="i-ingot"><path d="M3 30L10 19L35 9L46 15L50 28L23 42Z" fill="#93aebd" stroke="#40586a" stroke-width="3"/><path d="M10 19L24 26L46 15L35 9Z" fill="#e4f1f5"/><path d="M24 26L22 41" stroke="#536a7a" stroke-width="2"/></g>
+<g id="i-plates"><path transform="translate(0 13)" d="M3 19L29 6L49 17V21L22 34L3 23Z" fill="#bacfda" stroke="#41596e" stroke-width="2.5"/><path transform="translate(0 6)" d="M3 19L29 6L49 17V21L22 34L3 23Z" fill="#bacfda" stroke="#41596e" stroke-width="2.5"/><path transform="translate(0 0)" d="M3 19L29 6L49 17V21L22 34L3 23Z" fill="#bacfda" stroke="#41596e" stroke-width="2.5"/></g>
+<g id="i-sheetmetal_aerospace_alloy"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACTklEQVRoge2ZObODMAyE8w8J4QpDDg47hJz/v8qrovlS7AydX6FiG0bIWrSWbLHJsuzzRdd1hufzabhcLoa2bQ0xRsPr9TLQvmkawzAMhvv9bhjH0VDXtWGaJsM8z4bb7WbYOIGYOAMtJBFCMCzLYuDzoigMx+PR8H6/DX3fG+j/cDgYGND1ejWUZWnguiTsBIr/lIHtdvv5glqkpvmc9tQo7UmAAXEPMIiAQLlnSJj29O8EptQZqFG2zuezgVWIUFVrjeRIQO2BPM8NDJQx0N4JhNQZ2O12ny94tiHoqKoqA8sonVKvtKcfEg6QIvcM9wDPZj9l1AkcE2cgF5qjkTqcUevUKO3pXzW+GfuBilBll/6dwJg6Ay0ak6oqdEQJMSA6pbR4YWKjZNA9pKuKCv3zYzmBKXUGKpQ5JQnKSS3AMscFuAdOp5NBSbRCPCyjXIsfyAnE1Bko0fk4F+ICfJnHbzpS53sOARioIpCDMP3zSkn/TmBMnYEMZY7ljC+oMkdHa66IfP54PAwMlAQoaeXfCYTUGWjEFIAL8IU1o0g12FLH9Ygqt2buxC7uBELqDGSoQqoxsczt93uDGn+TjBoCcJYaBQGuy7PZz2DLCUyJM9CgCqm5EKWlqhAJEAyIVY6NcgFh2vPwR5+MzQmE1BnIV8yFuID6q6nOTkpybJQRAXHP0J6Hv58rpRPoEmcggyToiEZqLqTO99QrGx8lx7Vm2KufgoyHDdQJDKkzUODKxwXUr31qlBJiZ6U9/as/LhFkaM9A1RXUCQyJM/AH0y8sKNip8eYAAAAASUVORK5CYII="/></g>
+<g id="i-cabin_wall"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACAklEQVRoge2avY6DQAyE7yHpIOEvFCkJPwvhAZB46VwV60O60ZHmlpNcTLNy1p541rt28pVl2euNpmkMdV0bLpeLgevqs3meG263m4H7cL0syx9BG2X/5QSyyBnI4WwYhl8xz7NhmibD8/k0tG1rCCEYaENM2Ef5IvhlOYHpTBkIcHa/3w3ruhrogPYMmjaPx8Og1mcEp/ySJM+DEwhnysA4jgalV2JZFgPlxIAYKElyPQgpqrPEcuwEltgZaFCSKImu6wwMiJtScnRAvXIfngFFpu97A+XKfdI0NTiBMXYGqqp6vaGkot4/SruqaqngBnH7khixu4mdQIicgQxdFauKKn+sVHTM4CgzRYz7d9D3kffV7gw4geFEGUiSxMCHFNf/EquIwQkkZ8pAiQ5/27Z/gdQJbCfKQINbjeWMF5Z6/6g3kpoXqYuvRbnkurJxAuFMGagxbf60CzsyhKIUVQ+wwIaEuQ+ly0GEExhiZ6Aoitcb6r2u5psMSLWODI5QbeR4YDa1m0o4gTZyBio09fywmlFSToSaODA4JcUJZffIVJyV0wmEs2ZgRglTtyMdfzoD5XnoxY1Le9rsyqgTmCJnoIaeKBt1I1KLLJ2qjFJmqlz2QqIkyRiu16vBCXSxM1DgLcQfz7jO2REPPUFdqr8acJ1BNOgK6ZfvfgUnUEXOwDfBR9agSzJvpgAAAABJRU5ErkJggg=="/></g>
+<g id="i-powder"><path d="M4 39L11 29H15V23H20V16H30V21H36V28H40L49 39L27 45Z" fill="#9caab7" stroke="#41576d" stroke-width="3"/><path d="M19 31H25V25H30" fill="none" stroke="#e4eef5" stroke-width="4"/></g>
+<g id="i-wire_aerospace_alloy"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA8UlEQVRoge2YsQ3CMBBFbzUWSOWCASioWICOIhNQuWCAtJFuBEtIDADThCrWFVjCcvA/pP+k3yVRvv/lfI4IIb4Jh9Oy6nK9fdRu2GeJN2gAQZzmZdX9+cqyZWOvOZ7HLBflRAMDIAFbHpoeWbWJBdO1pCc0MIETsJ2k9iXUlJx9jvSEBhI4gVpKG5z8CzSAXnUXm1ctNNALuzGVxmbxjNKAo4OLeCbSgKMP9Jt7XRzelQbG/gmoWfWWDgPb1JQGwAnEjUZf2AgdaQCcgDb8t9mqATRBAwmcQKmObTIl1c5LP4cGPBFMK3QxKtdCA4QInDeBix8ZwCK5EAAAAABJRU5ErkJggg=="/></g>
+<g id="i-reinforced_aviation_glass"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABrklEQVRoge1ZMZLEMAjbTwGPWe9d0l+d91+VrOJBmFR2QUHjsQGNZILJy8w2sP00Efk9rdtzGe5R1c9p6Kc708BwT/NMRN6nqerPaXj2VQBkMgMCMsADgYSGMkMw6DNzVkjS3f4CsC/DgN1150ql0yU6utYxGAPQyRUrGOp7eGfQfwGw2QzoPZirMxag0/fwDuB6oO/N88OsAMhsBoxIopMH+4K6MmNnM5LTu1zdCol7CoCtxIARSbDkghLp6j7zETTS2DE/BUAWY6CRvvzRV5NJ6ziOv9OC98MODZ/bCGKsAmALMLCPSiELFuy/1jFpJlHjH0eMS8toAdCZDAh/yGd6fbcJY1rPlFQhFY/FKgCyKgOSmxG5SbPpAxtOCZcuK7XfMloAbDIDmujFmXZZX8QSDUrnNmrp2f4CoLMZEDJsCpy6ZTGTaFAW2+jpSKcSBUDnM/BOzH/c9WAUzkbq7rom2vVUM1cAdAIDxn9qPJpRZvQajNc/ZJY6fCEWAF2AgZ1UG/dFxi49kxNLNHhetlFJxRwKgC3AQHsyHWDJsYdRcB/YCN71ySRdAGQyA/+IZiIJVsdDnwAAAABJRU5ErkJggg=="/></g>
+<g id="i-aviation_frame"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABGklEQVRoge1YwQmDQBC0koR0sARSxSKkCiGkkHuIhQhiE4aUIaSS5HfMZ2EP4+nJDMwnnGbHGdZdq4og9gGt7981KddbJAUcxgGFP+iHMXL+zJHT+5XEHu6DpIDDOKCJReMZK9+h7SLx2ubxjKSAoh1QR9FWdrE4LMg632wVGwoY/uyA9dQxo1Y88HfLmc1iM1HAuJ4D6njqnra4JDbiIAX0JTgwQWyWDGdW/LCg4OhaFDCX4IDAIc+aZ808nrVwlblIKKDb1gEPrE5lFWrN/VmLRlBAW4ADurfYIChgKMCBxtEirW1OKKBkB9SxkS0Z4KyXneRc5CmgzuRASPy248l61g4TKGDM74Akfh1I5el8iaSAQzpAEFUyftsy95DHkM+wAAAAAElFTkSuQmCC"/></g>
+<g id="i-aviation_engineering"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACSUlEQVRoge2aO27CQBCGfQOgoKWzebjyA1tCfgBNrsAVqCjDAZC4Qqqk4xY5CJfgCkmV0YfkX7KbLMUWX8Eyu55fM7szLA5ms9nPH3meG+v1uhPaZFlmpGlqJEnSCe25TlmWBm04Th/oc+AFZI4jsMYXTdMY2+3W2O12RlVVBu3btu2E69BePavFXPWsoigML6BxHYEMOacefDwejev1anBRphnH9/u9QRuy7fEs2nO/eQGN6wgUyKe6rg1OiOPYWCwWRhRFhhqfz+cGbTgei/UpjL7x5PQCItcRSFApOYFw0dFoZIzH405oc7lcOjkcDoay4V7ikeoFjF41Aq2opsxpOjeZTAyOT6dTQznK8YOATtOfp0rsBUwcRyBHX67aY55Cy+XSCMPQ4LG4Wq0M2igBS6zJI5XFlP6wf/MCQtcRyPCBjRe5f70N4uOUGhSmKnSEcQrgHmAl9gLurxSBEr/8mWcqhb4fDyO43TuhAOb3+XweRAt/eELSZy8geKUI1MgzTmAKqbRRAlgEN5vNIGr4w/b+qRJ7AbcXikCFY4tVsFcKvX8aFMBjcegeqMUlAztoLyBwHYEUl0Q0YiGjQ0NhxR26ByqkNP15qsRewMlxBDJxO80JzGP2+qqPV/Zs2kiI3wyEe4Biet1OewGxgwhUov9WV96qd2L0WEE5rqrsscez5B7wAhoHESjQGKljS10wqVsDdcvNddQfeHshkjw1c17AznEEZvjbnrlFI/VagHq9QL06wGtxzs1go+y5pnzZwwtI/j8Cv+GUCVRUa0UpAAAAAElFTkSuQmCC"/></g>
+<g id="i-engine_block"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACAklEQVRoge2aO27CQBCGOYkbJHDrB3YKv8sU9OlcQuOa0h1SDuAa5QTUPk1KbkGqjD4kRjKKyVJM8RW2dtf7a37Pznq98Dzv+kuapkIcx0IYhsJf2mw2GyGKorskSXKXIAgEznlhAmLHEUjxsKqqhDzPhaZpBK3NlPZlWQpsU+J+XdeCdp/CTEDuOgIR/FcUhZBlmbDf74Xj8SiwPR/ASbONNn4O8dqzOCbfKxNQuI5AgPSkWaLve2H35j+V7XYraO8MbW8Cdq4jkCAl0YuahU4fjXD5ep+FE8akAE6a9jYBp1eKQIgiTPPcFAtdvz8fYoqATEm1rN9MwMV1BFJcMPOwg6uFrMZ8+A7crMQm4M1xBGJcaGmLFjqfz8I4jrPQdZ2gCVCLORMwOo5AqCxk7KBZqG3bWegUAUyjtDS/bpiA1nUEggd3ZLTQMAyz0CkCmBUphrY3AYPrCCTYkT26kD07CzWKgJtizgS0jiMQwk/soO3IaKHD4TALnSKAi6kJ6F81AjEKIy5emoXW67Xg+76wWq0EpkhOVOu7XC4FCuCukGK4+JoA33UEAlywEZnyyZtoXtdOa7IJhylsoxZzJqByEIEQC5l2wMbOWr1E6N0ppzKFUsZrO0R1S2kCCgcR8JSfPVil8j79x+hpP35wHH4W156VAI7JvpN+9jAB4f9E4Afm3qrndHmnEwAAAABJRU5ErkJggg=="/></g>
+<g id="i-aerospace_alloy_fence"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAC5UlEQVRoge2ZSVNaQRSF/TFJDIogCoYgMk8qTiiDIyAzqDExhVFipn/ALyYrTn1ZdFV27aIX38Kqy3t9vLfPvd1vod0bzeYclCoiv7Mvxk8v4rLRFqXyqeBvv01+CsbXzuuCz38YP4tWdygOj6uieHAsJj/+iAUnoGw5A/tH5dmcVHZbxFM50R99EnwQ4z9EYmI6nYpgMCjSuR2xGUuJ3vBOHJ3URG57T/D59euucAJStjNQREnwBx+jCcGNXjm9FFuJjAhvxsXg5l5Uz65ENJ4WLL9GqyfKtQvBeCeg/VozkMwUZnOWVgLC618XrMtsoSg83lWx7FsTbHCMD4Wj4p1nRdCCuTfWNyLi7XuvYLwT4LGdgb3Dk9kc1hy57gwEF5fJ7wq61vD2s2A8u29kKynociZX5J5hvBOQsZ2BKmyOjsQFje6+CNMsxNqlgJPquWBZsisPYLuMp03TRjnwOQEp2xloGeZvNq/nl9/CVK+F3QNx//Aomu2+oP3t7pfE18eJuGp2BEf948qZ4PnBCSjazkAZwxMXwfpjI6NrsZHFkllhOg8whi7XwDDHRXM93DOd/o1wAjK2M1BFSfAFbGqcv3keoC2y5Nj4aIvsxHxXE/uEAnixwKbJ5zsBUdsZiGCo4inMFwgJNjjO9/61DcF42mUinReMWVkNCo703BuM4fmB8U6A33YG9vAH65jDGa8WOSPRqXgrwRrleYB1T1tsYR6jeMbwH8H1OAFJ2xmooDFxtmF50OboSOyULLnu4FYwnlZI6miUvILneiiAs5kTULCdgYt6azaH5cR5/en7L8EvLjyREX5TM90psfzGiKd4iuHe4PnBCSjazkANQbQ52uL/1DTjTecBLpo13TQMc4zhu/6xUScg+0ozkEQj410Q49kpKcDU+EzzfRPxnM0ogGvjEdQJSNvOQMRwIltc8gleKrFs+MWFX1BMIzpPcG8Wl4XpPjQQDAuuhxcRTkDIcgb+AnxdZln7QHjrAAAAAElFTkSuQmCC"/></g>
+<g id="i-aviation_rs_engineering"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACEklEQVRoge2ayY3DMAxFXYnb8F6F15wdb40ktbkqzynE8+EDDgYYeQAe/iEEKfKDFEXJieI4Pj5o29ZQ17WhaRrDMAyGrusMfd8b1DrUoW0LfYI69MuYIyfQBc5Aj0Wfz6dhnmcD5dM0GdZ1NYzjaKA+sSyLQclHrEMwHsbsBNbQGahRoywPGm/bZni/3wY6pi31Kac+y28FlC8S4H5wAkvoDAz4QWM6q6rKkOe5gfIkSQxpmhqULfUTYasIs9U6gSp0Bh6Px/GBOrzooCxLwxFFhv1LvIASa5Iw43ECyV0z0OKHOk2zLDMwaNYrweCKojAwOOLAmvTFPcAOyfHeCaShM9BjMFLDFtsf65i1SygC1FFr5pBzDxBOYL9TBmqM01RizdGxcnalvb4EdoCE1YDoBPY7ZaAXl3oaX+lCbIsqaM5USj9DG+Xpy9g4vzmB8k4Z2MRVUHUhyhkc61idxJTvYk31QnG6UjqBMnAGGrQkVUIMjjXNAY6OlZwE1PCXYQ8wBuK0B5xAGjgDvehCbFtX5vjfXCkLsWcYD+e005XSCUQ3ysAMJbYt9SDFOmbtUodyQt0NUvGwRTiB5E4ZaHCQqRJST97qG5l6HFA1vV54XncC23/IwCQ+oapapDMV3BViI3Tol+vQ9nSldAJb4AzE+GyvPv/TgO9IHKpoSx3Kqa/W78TfC2gr/+zhBLq/z8AP8bmPwzX8URAAAAAASUVORK5CYII="/></g>
+<g id="i-gas_nozzle"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACF0lEQVRoge2aPXKDMBCFOQl1wDYM/ykAg26QMjewi5zD1+AsvlhSZefzjN+MKBK5UPEV1oiV3uz6SUIkaZp+/9L3/VPatjW6rjOapjGqqjLqujaGYTDYhzEr8SzHIpxzEgU0gTNQ44Hz+WzM82w454xxHI1lWQy2s/+6rgbjT9Nk8Fm2Mw7hnKOAJXQGGjgJB2DQ6/Vq3G43Q5WWTztLdIVINRbLlQ4ZBbjQGehgT+zEcrp/fRjbp3tKWZbG6XQyiqIw2McnphOCWfZRwBY6AzUsiZ1YTmoAkmWZkee5QQEU5hPTCRvl6h4FbKEz0KCeuArShdQAl/c3I0mSXfjEHIUF0zmjgEvoDHT4wQeIskhaIeEkFBRzPB6fwhWarsizRBRwD52BAZbEhYywbGiXnISPI6k+hbBaTpoO+fAfiAKSwBloUU+0Ki5kh8PB+IsSysQqTidkST+sxFFAEjgDPY5nav9Na+MAanJ7bbTEQkkxam8WBeSvlIEG22n1Qsrn+Ld3M+cTc8UcSBSwvVIGergQa27voZ5OxYWP7axvn5iz2JvxdXwUsIXOwIB6YgnxAZ/jnxJAaJc+MZ1YWKOA7ZUyUIs7Mp8LDgZVtyw+NzEz4ux+vR4FzIEz0OJExtVOlQfb1STUVazanC3ooy4F2efh9XoUMAXOQCo+9lBX/mxn9hiU/dUnBWxvgYrPdq+PPaKA7n8y8AMKoGjjR3XpHwAAAABJRU5ErkJggg=="/></g>
+<g id="i-bucket"><path d="M7 13L13 44Q26 50 39 44L45 13Z" fill="#c4d7e0" stroke="#395971" stroke-width="3"/><ellipse cx="26" cy="13" rx="19" ry="7" fill="#6c99aa" stroke="#395971" stroke-width="3"/><path d="M15 24L18 40" stroke="#f7feff" stroke-width="4"/></g>
+<g id="i-airlock_door_lower"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABIUlEQVRoge2YoQ7DIBCGeQ1MxVzdxClEn2Nnq/YA09OITk3tYZpMbK9Ssb3Ckk6VnLkE0lIKPZLfNMDx5T8OqFJMA9OMk/r3K0i6OjjNmQfIWBXaBKBK7AC253GSvT+cuPSgmtPHklh0DQJgS3Ggvlydbt+PUygAHVuTOWkfAcASHdC57wEtAM06DgCTizQAJ5/FcUISa7G7kACYBA4gMxH9zolLIZ+xEKOMCoBJ7ID1yNHQg8ynSKAAtIU7gBGqkBWAPTkAue8BEIBGqtC+NzHmCNBH/jttBaAUB4A5mNYULPWoF4AqgQOaTDR0R6ff8+TEBY7RXwlAl5kDwwbSRgtAl7ED6HHxinGZQ0YCgLk5AB6PcZ83MQcTKiUAZpsO/AGDqdr64s+KUwAAAABJRU5ErkJggg=="/></g>
+<g id="i-drop"><path d="M26 4Q22 13 13 25A16 16 0 1 0 39 25Q30 13 26 4Z" fill="#cdebf5" stroke="#317994" stroke-width="3"/><path d="M17 32Q16 40 25 41" stroke="#579eb5" stroke-width="3" fill="none"/></g>
+<g id="i-gasket"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA3ElEQVRoge2YMQ6DMAxFc6vWJ4h8hEoMXrugTB0q9eztVOQBC1sFDOl/khcUEn99J5iUAgAA3cG1vr8hw20xWI0vRwAC9kKXQRvvU7yej8XQ45sKPScEdOOAOBLVz/Umpst1NqyN3ox5IEDO5oAYk3oSja5F6l3rYxeeHwKyHWhG2fxSKh7Y2BsQ0M7ggBgnz579CUPA0KEDvPEfE611jELAPzlAjsaOo+tCQLYDHOzRPXXpSVTWuiOCgGwHom5Ew0qUtmgQIWBMdkATvVlIS9QCAmqyAwAAAEA5KB82LgncNolLkAAAAABJRU5ErkJggg=="/></g>
+<g id="i-tank_shell"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABEUlEQVRoge1ZMQ6DMAzMaxBDn9Ai+QsVQ+aqS4cO+QIrU0YGHtCNpU9g6qPoVOTFwlFBpumddAtK7JzO2EQ4BwB28PV5+jDcb0nkex0E5O5AYImHRz/zNT6TyPdyxraZuYkwCBgNHPAsEE9GVbXIsigXKe2Na4mBgMLYAWJBpRLiCb5pqSTE5M8hYPhlByKrS2kmpFKK6SEgFwe8YpBJ70AqicVc7YMPAmpjB0gYZLx2OTVrpLoPW3chCGjhwIQSGvASN+hC/9tGoyKxZo10UC8cGgIoFwe662nm5XhYnZ0QHwIoFwei0C53faUkCOhtHeCQLvKaiauZxH6LQ0NAuyMHJGh+dmjorAABlbEDAODcG1IyDmjfS5fwAAAAAElFTkSuQmCC"/></g>
+<g id="i-mold_seal"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABB0lEQVRoge2YQQrEIAxFvYxXcJ2VFxAh4MJd73+DmZ38TSBhOsxof+BvCon/9bdVmhKL9Z2qtb7+SYkAdYMEKjTMOZfGGCFFe1V1ybpeSlkiwNghgeu6lqwFRGQp5xwS9ioBTkxgwnOMg9BEuqkyzLRgCKC7JTCg2WMan2mPojCFAPnABAQMeXbf3vuSBZMJUA9JQB2bF5qwjOKc1tqSB6DDHALk3RIYwXcAjeLCaJoA5UkJaPAr5DFNgPLUBMRxCLvrMCfGTSGA7JbAMP4OeExESxyfYwLobgl040Bm/dj6RGqYJkA/JYHm2FmthT29zTGTAG2HBLCw4R+UovVrw+XxACxWctUb3LyOYjJvTHoAAAAASUVORK5CYII="/></g>
+<g id="i-engineering_plastic"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACGklEQVRoge2aTZKCQAyFvf95ROTnFECDUoiCLLjFzGpSn1W8KmoWNoss3kbjI28Skk56TmVZ/vwhSZJ/I8syw/l8NuR5brhcLoaiKAy0Jw/5r9erIU1Tw8kFJJEjUIDo/X4bns+nYRxHw7Ism5jn2cDfkpP2r9drE7Tncwn+IVzAcqQIzHCiaRpD27aGrusMIQRDVVWG2+1m6PveQB7yd+Cs63oTFM/3xAWE2BFIUKpodL/fN0GHCJVOSoCyrwAK43tFn11AHzsCOTolq5DKV+YlH0YbppxyjgICwOcS0zQZ2LldQBU7AikORo/Hw8BSSCJVeZhaFMA8pgDaByGAPrBbs/m6gBA7AiUmsmEYDIp0T9fkg1VXppgW/BRPTgqgzy6gjh2BAvnEUkWjI2DEPOACyiNFIEUj4zi3ruuhMCG9eX5zAeuRIjDBiOVMHa3VGMkmqJYA5KzEgY8+8Jz2MQ+4gCpyBAqxWmTXJJE6x+/ZF9FGdehGzBX0bddq0QWEL0UgRRXicVrlpcpdtYqko2oeqHfMBrvKqAtoIkSgFAemPfmqNgj8LfNYiQlwWq006Rtva1xAGzsCOfKJLzHzUjmk1oyqK6s9Ugd+NV7St49LPhdQR45AhtsOHpjUdSrLGT9njpKHHZTbb24ZBjinrnTJ+XFD4wKWyBEo0cj4hfq3ALU1oA15WCSYu8qmBCfX6PRHdmIXUHw/Ar++NvpguFvADQAAAABJRU5ErkJggg=="/></g>
+<g id="i-insulating_liner"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA5klEQVRoge2XMQ7CMBRDczvmzN0YumdmyRUi9p6h+kfoxcpE9AcsJWp+EsBP8kbBxia0zhFCyN8Q7v58S7ZHVoprlpsZBuiFnoSeyrE/P0pmmxMDxE4N1H7TaDYCZD4nBtg6NXDlR1k7G7EIwwD7gAaSuqDVqYIMJSB967H4WxYDHLM2kMBsWpnThpC5RQndvTKAzNqABl2MjF4xJJXv70pgAD+ggaBe1HMeqeCzGCB8QwMaa0Na0urkYYA4uIFQcAqVGEIPQCZT0TCAH9xAz1PIWRMYYB3bAAL9O05nFMEAhBDyU7wAd81vuuE/QQIAAAAASUVORK5CYII="/></g>
+<g id="i-insulated_tank_front"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACQUlEQVRoge2au3HDMAyGPY7qLJE5JOtluUipB61X5RVcJV22yCBawis4lXEf7/zfyRUbFn8RHgjgDyAAJH3IsuzxRJqmhjzPDafTycD1pmkM1HM+nw1lWRrqujYou0VRGGiL8rR7iASawBE4Ho+PJy6Xi2EcR0PXdYa+7w3zPBu4l/LTNBkoz/UJWJbFQD3OOQP/QZHAHDoCNfKSG1h5rteroW1bAx1iylGGYPrR0WEYDHvsVlVliATm0BEoULZULtLAuq4G5iXTj2Qow5SjfLfjmyEBltRIwIWOQIOuRkXcQIcIplmSJG9BpeKKdVVG2d0jgSV0BFIMUio9uM68ZFmkc3/3+0tQRnVuB0fV3OV9A5FAHzgCGf6gUoKljes0RucOv9tLUIbOjUhRfgNsoLTF+S0ScKEj0KCRMVXYyKiIKUSZdwnQloNz6iRIW5zfIoE2dARKdDXmH8vW9vNpuH19GFQj20Ngj/5ODIjeeSAS6ANHIEMjUzmnDKhxeg8B7t2EflVGvVuJSGAJHIEc949MG25QBpiXHoH2+yUoQ+c2oV+dGby70UhgDByBDFWIpY2bqZRQ4/QesOLdhH51WSbH6UggCRCBCl2NEVB3lGrw4ro6LnJ24jC3Il2VXe71jpSRwBg4AinuhWhYvX+pWwPKsMsqPcrWJO5GKe914kigDxyBAsczGlZ3Qeqwz9RSMsx19aQ7QJ4EuC5faCIBFyACDQYj9cyvwI7IszXLHGUI/kKggkPcq9a9byASqMNG4B9tZ9LLZIhNoAAAAABJRU5ErkJggg=="/></g>
+<g id="i-chemical_resistant_seal"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABBElEQVRoge2YIQ7DMAxFc9mcYSioJxgy2xEGgnaClA5VKhsY2Sk2tOoTq47SNkn1n2RY17/fcZo4RwghpyNcb99/xPG5GnJ/LOFagAKOAtsgza8lpvcnKxI8izkp4DQOCEwJreg9QraaThQwV3BA4GHtBdhOOPv9ZVgNi6tRyU8BqQcHkjIWMSkW5ArwkEf7X6KAqQcHomGTyrYyE1HWhmmkUkCrDsQd+h7xhvFatAYooCUHgrLj5haKeUQpmgJSbw5IwcnLcv+Tm0egHtPHooCxsgOIpUdLDuxaoaFgjVFAasmB3PGnxaGFalDAWNkBRLtlwIIsNxSuFp4ChroOEEKI25IfPpQnBB3Ui3gAAAAASUVORK5CYII="/></g>
+<g id="i-ptfe"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAACBElEQVRoge2ay67CMAxE+f9fS198RFuSqi1tJbbcFdZhMbrehYWRZkHlOB154kfg1rbt+4OmaQwpJUPXdYa+7w204Vr6HIbB4PGTBLiWz29BIFWOwP1+f3+wrqvhOA7DdV0G2nhwnqfh+Xwatm37F7SnH75zEFhrR6CFXrnxsiyGeZ4Nj8fDUEoxKPtpmgy0oZ8JNgT9kAzPWxAotSOQkJJoxMU5Z8M4jgYlIdrwRT02o/DPTPiVRoNA+aEIrMhCXEwJEdxY6Z5+aKMIFCFLFtYgkH8pAi0KGaugJ+Wpz+v1MqgMpkgWgDauShwEakSgR1/OLES9qvSnPqp34lqV2SZRifd9N/Cdg0D1CAwY+dgLUYvcmE6pdSU51VPRZhINH+35bkFg/qUI9PhCIyUbpWNFQJ0BlVJH4Z81ijcUQSDXjkBCY0Qj1ZcraSntes5AEdWXe7ESs/0JAnPtCDSY8FUWUppWM4CnaWMKXkRKJSjvr2YuCMyVI9BCTxzb1MhHHavxz9Pfq/OQhX8SkFeLQWCpEIGEQsbLI88llKfKMlOpOSE7eipXJQ4CY4UINNATxzaPU3Vp5clIimSBDUlSHV/zQBAolSPQQU+sA5STes4GixvQhtqlDfuuHfbqhz15sRUEzsoRGHAvRFBnfM5Dr37+51rlh2sH8Zx7qT+iBIGucgT+AM8MAcYHcnBiAAAAAElFTkSuQmCC"/></g>
+<g id="i-space_helmet"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABOElEQVRoge2YLQ6DQBCF9xYrMNVVpAJR3wMgK3qB3mE9nnsU1QtgegQQlZwBSx15TZgwy08WyHvJMw3szpc3dAeMoahwstGpW8KGAEdPwAob19Wnd9d+R43Xo+3aYARoAyRgYSFNG8xx8X4NehYMAaoNJVALm7ks653eH5PtYB0C7DoBCzdIhcbJtfffg14+R924y6Dz27k3ron7qmAIUG4ogQY2wH4V2wbnHkXRGoBc+J0Adg8J5HCz1ItzCkXHwj+b1LoEsHtIoICDTFrItziN7RoHGQGSAAk4YVDDa3zbwxcgnfMMECAJkIDvZDr0JWGKYwDw7ntJBIg2lECt+Jrg+3opvUY6AhwlAc35IM0/vsOcW6NoArgNJYDSzEJS32tOX7O2CJAETgC11CxkQokAUeAEKMqYH5y6qmZ7n3hnAAAAAElFTkSuQmCC"/></g>
+<g id="i-polyethylene_yarn"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABE0lEQVRoge1ZMQ6CQBC8x2xB4w9sLegMX/AnFwoKn2JrbUejCX7AFr9AYoEdGRM2YQ2w8ZxJpiHc7U1md4ElBILwg2Sbfg4GCkjdAVEC7/L9wFhGE3GtLC2MAkoHB2RCqtTNZZSnw3aUeI81tQIF5Ik4sFuRQgHZDzuAwI0wj/vu8TXb520g7rn4g4wCOmcHWgisUWuvyOp6HyUFJO9ABcHwQJoYa0cSCkjdgd54oCm1Ua1ZAxTQODtQG9uiRq1+hAL+yYHW2C411l6v0xTQOTiAeWz92tJqJo/HgRSQjAMyYbSIga1tFNdGr9EiBcSVHLD+1Hidi4E4G8Xri4/ahQIKXwc0aAHmYlgaFJA5O0AQ4QNvyHCyjcZSxiwAAAAASUVORK5CYII="/></g>
+<g id="i-aerospace_fabric"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABLklEQVRoge1ZoQ7CMBTcZ/EFS7B8wnz5ACyCENQ+YgKFm4YZ5AyiugIxPYMa7uUETbps5bXJXXKGlGb37tr3lhUFQeQDU+2mXyxyAQVoV93Zu3AcXsKk40QBqVYd6WBNEnGigErBAaw6xmP6vIW+2Dhg312Ff40TBVgFB0IO6+3xFPoiNMLvKKA+7oVRxFCAVXAgpOqH80WIazBOeDs5WNM2J6FabCigWdkBX9UxBhiPufOPiz0LUcCg4IBZcFhDIoTXZR+j+1KAVXDAwJ9xU18zWnLbYMOq1+q4FDAk5IBbEA+Mn2+2QbZrzT8UYBNyoIVN58ZjW26EmG/fzWZiNC8KKBUcQOCmIQ8RErPoL+kICuiUHQg53L6BTO1BfaCAKoPPRybHT6iGAgii0MYXsrbyFUphIogAAAAASUVORK5CYII="/></g>
+<g id="i-glass_fiber"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA7ElEQVRoge2YMQqDQBBFvVlu4BnMAfYA6SJsK6Qe0u4JtLDLDexC6jS5hqlcBrILK4H9A/4H0ywW/vlfnbFpCCHk8HgJ61a6Ga4f1q1MN8lTAKDTz/cnloyPZOWcgUEB6K7PyytZomKTO4fFiQJGgAO5ru+NikN9yChAAA7ork/3a6yS2DgLMw8F9IYe1tvlnCzTsZkpwOhooK/v2lOsWvf7AwW0AAdERUJvUjo2uXMTW5VQQKjvgBTMMCVvHliEhAJCfQf8H5uUnm1gM4+ngAHrgGbv9mTiH46GAgTsgC+IgYl/ODkogBBCDsEXdo4U5VRLsREAAAAASUVORK5CYII="/></g>
+<g id="i-aramid_fiber"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABGUlEQVRoge2ZsQ3CMBREPUbSMgEFA6SkzQphgd+yQJagcwdUrOEuS4QhUpjK1jVfcpX/g+6ka6wUOe75Jw4hUNQxFacuF2vXyNDn4uBNDGAhRGJ9n6txPc2n6m0Zq13gxACDQQO4WREJRCV/H9WIlguEGGAxaAB/9RY8NjBe0/KsYIC/aUCAUe2GWqZQgvVduWeAr3EDN7nnYmQXEdL2Q4KbNps8DDAbNHAZrrn4+XlV47qGkxnrKAaYjec9IoFt4IbWcDLDRhig278BUd5zcJJoOKFdYLMxQO//VCUevuFEBuj9bNZVeSV29xlQGGC0bSApD6aWKWR2kkIxwGTcQAQMtIO29sdE8KDIAI4kCh7usNHEABQVDqEfMDw9dwwCVsUAAAAASUVORK5CYII="/></g>
+<g id="i-aramid_fabric"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABF0lEQVRoge1YsQ3CMBD0GhElDR0V1BTZgQLKzwCMgeioYAGaTBEpS6AMQJU2behe11jYQvE70Z10XfS5872dj50jiPlAymKMocsNNGC96n17Vg7v609m0U40UBokELLq4+elxGeQXX1QJm0nGmgNEojdrCFt09y2ShpYZAIysehHtVbSwGISECPR++NJSQMytwTEqG0uz7sS60TvBxpoDRKQgJ/ulG3TxQ52NNAaJCABp42vF/EFU4huQgY7GqgzSmCAttltVkrfvQ2KSyoaQQNVRgn0UBQL+Y4zFJpUNIIGKuMEYkcJn1DfHJ/09kFooLBNIDYZFOQTaiYaQQO1cQI+oAgUl/Sq8B/QQE4I+Ya4nCE04ILxBUibYhSIXgHVAAAAAElFTkSuQmCC"/></g>
+<g id="i-steel_mesh"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABJklEQVRoge1ZSwqDMBTMUVLoCSJ4hgi9hi48SZGeJ71FV6XXaVcNsxmIqHkqM/A24SW+YYaXj84JwnHgL9fvP2J3yxGaNgfmuL1BBCyA9kjPlOP9eeXA8X4Yc+Bck+JFoDFSADsMWuU+PXJgTgILsZyq3UkEJgMFmCWwq5TYqYd8ETi9ArGg2zAy7CwUSdEicBoF4kpeZ0UHGMc1ReDQCsQNvF7i+14EjqxAIDcpLHqu1zEw30NxOL7osi8CnYECkXgdLcTsxC7j+GGcyxSOSw5wIjDsSIEEi7JDVUm7ZJ5mDcOvteOKQGOgQChoc0wZVI+tuZrXGUSgM1bAz9wRMZh6VV8ZvAi0tgogWIdhH2YbnNn/Ly8Co60CS7D5k+DWEAFBcNXwA3NaOhULzHBxAAAAAElFTkSuQmCC"/></g>
+<g id="i-sealed_vent"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA6ElEQVRoge2YsQnDMBBFNYoJeIdDWeIKFRlDlVdIEVQJMkMqFW5TZoU0mcapIq5RYbBOkf0/vNKHP//8sWQMBNWXn6blR7hHNdhdMjDge0sgiEGf9zOT5ocaXqwu2XMGBtK/JuDFA6W1kYPkjm4Fifmvm8vAQOohgSCap7Q2w2lUgwvGYGDoLQEWg2r/F3kxHwbSXhIg8bAmDAPzThLg3r8BhoGIFiLUqEULLWghe9QaJZzIRhwpae29UOlGoMZNBBd2/eooAwPUQwKsWJdVapRhILZNQKrVMZIKmLVq/cJ0eAMQBEFGQ186Y32IazFf7QAAAABJRU5ErkJggg=="/></g>
+<g id="i-blower_supply"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAACXBIWXMAAAsSAAALEgHS3X78AAABgklEQVRYhe2YTWrDQAyFc4yYrhsIZBkKXeUGTeyxnZ6hBZNzZOfN0FUO1RN1Ify5IBjJ/SEbwVsYe2w93pPGGq0+P5LgMrwJ2tQJurYXNHUSpKYVPL/fTJyOtaA+NQK+c3w5CXT0VRBKhkK4sN8/CRAWzVk947Czod4iGXQOED0IJUshSoCaQtiCQevqwUTBRGKRFWRVEBrcCvXdWaCdyuNV4HGKxRraOwhBMQgdLIW4KjiVFX5mWcE7NoIgNFoK4eLjZntHpGnLDkIbt0L6P+WpFxoasGgXJSg0glBlKTQ3G47WIiundDbwaJFl/FKDUPWnCq0neCzzlBtBz/2rIAhVlkL0jossy46N0dO9EJTMCUKjW6H7th8dLWwQ2hoK0YgsavLz77r9UgsbhK6GQmyRnqN0XmKZ9q5wlJ7P9kFo51VI4/8GVvDQCEKDpZCeFOsB/mV6pBtFzx1ep5DZ/FyT/CCUjEk+dzgJ6Ak8KrIYO1hMtbKY2tbelSb5Qaj9LscXi6ZlVApmja8AAAAASUVORK5CYII="/></g>
+<g id="i-steel_impeller"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABKElEQVRoge1ZMQ7CMAzMm5jiJ1RCSPlBFySkPADYumVlZmViRoKV7/AKmIg8YMlR2joVd9ItVaE+7mKnwTkAsAN5en8ZNusi8s86CPgnB4g9OA3HzOfjmnk5n36S3x+3feasYiBgaMiByIoojY3ZeiAI6G0d0CxoHqEmYiMBAvzIDvBfVJqypW6UtksSalBFDgK8sQOBRUXqJFMUQYrZAgFxCQ4kxfZYk+/boct83XeZ/LpUdBIGoqYTQgBZOxCF/JVuiffdKpMXza+XCojsHgiIrToQWEE1b1I10zQKYlRrAAKsHaCKB2syrZqmDKNtpyFgmMmBUvAvlRpAzbZ8ckCANz4L0sSm6dPpAAF9O6fTUoQWczqdIIDa6UhN/8nHAQHe2AEAcO4DPwo58dYNPd4AAAAASUVORK5CYII="/></g>
+<g id="i-sealed_visor"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABDElEQVRoge2YsQ3CMBREM0skCgag/VIsBkCskBGIogxAn56GCUKZBokFWCAlS1BDhXWFv+RgxcboTrouse/prNhxUVAURWUrqbavj5vuMMv4bkGAf29AlKCP6fa1L8PZenEwAkwJGhAYCCfzCeFjnzElBIYAXYIGRFk2OHG5Wlvj8/14dXp3PFlv6tbp0uyttQ+GFwwBxsQNNMoaDVk2GM4HoETDvJiNAJJDA897a40DLR7auAEwDwH6X21AlI0MB8Kgi4Q2boCgjYwAdaQGUNr5Z3aImKFRBDCJG5CZR+sQN8oZjACScwMo7YyOk/n84Ps8LzHvhQgwRGog+7tRTQSoEjdAURRFUUVivQFX25e0UQsiTAAAAABJRU5ErkJggg=="/></g>
+<g id="i-suit_liner"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABMElEQVRoge1XuwnDMBT0SAE3IQNkgAzgJjMY0qZTkRGSQDZQ7yqQSjNkAG/hVBEX8IGEP88Od3CNkd7Tcc/vSUUhCPPC1ceuj1ZxsiEBFg44SBCae2T7fkbimm256SWuwb0BYk4iRgJKAwccScYS++s5ktU3rsG9IaEsJaBdmwMekrFDs9LKZSBi8AwS0K7NAUe6EAa93B6RmDj3e0j4lySgXZsD1WHffTl1RwpEAJ5BAvzaHECwEmLdKaW+mXg/pHUySEBj7IAjL7KUC1nuxHVzvsgkoDFwAKfpWFPZQfzRWqcENAtywCcMskV3IS8BT1sHKqjLlDmA64fsLSTgHx3w5EKWUrvsSuKneANIwJIcYId4nXaRuSWUu3c0SEBt7EBFWqRVnGxIgLUDglD84ANp8AmfooOJQAAAAABJRU5ErkJggg=="/></g>
+<g id="i-space_boots"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA40lEQVRoge2WIQ7DMAxFcwuDkuKhamBgfAcYHNhRwst3jxntDDvCCgZ7htGMWQaLFCtLm0b/SZ/Vtr6+m8Q5AAAAoHWo64NFpfuYgYGaEuDHXeTHUWRdIV3LqicMNJ9A+LxF0+spshrQtUH1hIHmE5j9XnQ77URWA7p2Vj1hoPkEeOvHKMNAv0wCFDny9DDr4FiSrGQ9mmGAa0qAEm7c0j/xlHNDw0BXUQI+MqD0CnFGfxigmhIYDsef0t+cL1eRdYVitUPCXBigWhPQ6IJYcc5bJaUn/estBANrJAAAAAC4DfAFofuVrVs2HskAAAAASUVORK5CYII="/></g>
+<g id="i-composite_plating"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABA0lEQVRoge1ZOwrDMBTzuboWvBdP3XKEjF0LhpwgY7ecINArlEIH7x079BrpVKOhD2zyeXaRQKNt6UnYkBhDEPXAuuP0i6YW0IDGpH1/iRzGa+QtPCKLqxMNlDTp1/sZibWRaLesEw2EjRJYY9K4dgDi/ouZoYGgkEDTnqYv8eCUqkjiUkR7IGrINkMDo3ICFhZIB+fWRhLqBdE0YP8lge6wi5REp4jLFXo/7yNpoKstAS+8iGggV5wktIOKzhJNA31BCcypk5pQCTTglBNISWOpq7CBfcwaoAGnnEBKGrlV8bCP2RI00CongJBuIakqxX2RbmigIPBXkjaqT4AgCMKk4gPB9n8G18jyfQAAAABJRU5ErkJggg=="/></g>
+<g id="i-space_leggings"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABEElEQVRoge1YoQ3DMBDMFgYhxUVRQUF5Bwgs6ALdwTw8ezQoC5R0hBoUZobSlFkPctJXcezEvZOORPa9T2e/HBcFQSwPU+7GFCxoIMcEbNN41perZ3U8eY6P2yTlGDnXCk0ayD4B93pOsuvvnnJBkmh8J0gD2SfQgcLImGbRNuYZoIE+UgIG7HvNNpAtErXLxbeToYHrOhNwitaJLmc08LcJtOe952APk5RjUGH5Hc1tFTo0MGwtgfHz9vz1DCDNOToq0EC5ogRsoPanudVaGsgxgQq8JqBXCY0BpFkpdGig3loCLtCPebIz4GggQQKaljqnGNI0MZ/XaaCMlABKI1Qxs/SiUTEaSJEAQRBEERJfarHx8/+GC5YAAAAASUVORK5CYII="/></g>
+<g id="i-oxygen_tank"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABBklEQVRoge1ZIQ7CQBC8R6whNbUNBkn6keLI+do6bA2mH+A3TZA8oQrLCxCHu4y4FU2gt6UzybgVnZvp7ubOuS9BijLMobMGoYDMpz51+8jxcY9szj4Sa0zESSigtPNDoxv9cE3SRGw0UEDuUz8c60jsPEisMREnoYByeQfw1HFghfczSazBjoTRkiXjRAGDIQeCEhWN5iIUKMDndaDqb5GX6ZUk1uxObZJCAVt1YIQOgx+KNN2FRgrwnAOzwUE2rGCVCGtZpwMFeJsOcJ3+Jf7KgWrty1xFAa2ddVq7kdZyn+2aUSjA23GgUW6htaiYi1BDAXXet4K5j9saXS5QQGH0xZLYEj6jEEzK8lyyxAAAAABJRU5ErkJggg=="/></g>
+<g id="i-space_suit"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABVklEQVRoge1YIY7DMBDMLwxKiouiggPlfUBhQD/QPywv7z8uKB84ck+oQWHfUJoya8CNbq3ETSzNSMPitUez2V27aRwIm+34Hz1xSsekkIAlHAgQaHw9EuP9N7EfvhM9B0Li2uiIKQFjDQ4ER9og269DIm5s1+ufPHXnRFwbSfxsMRIwrMiBSAIhPYdgKcfSryepKAF9bQ6MP5fEp+0Tb8ddIhOAFQzJBNwgJttLAp61OWCk/LFSyL7JXWtkXwk41eZAdDQy/B5zFysYy+NVNLIgAYdyDrBAzAFWIpGeFDIyCEqA1eZAS8pc7hzvuTq2meIloK3BAXN0RDwQNiyWx/gN+5es9CwkAceCDiA8j1NzDXOhxDupBHQLO8DAJlB2FZztujgXJMBW5ICRkud5G51UIqdAAroVORAnDHDZs/5ckIBhYQcQng760S6bCwnYLOyAIDTNG15EI5rIp2rwAAAAAElFTkSuQmCC"/></g>
+<g id="i-iron_catalyst_precursor"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAAtElEQVRoge2XsQ6DMAxE80kMbBYTUwcPmTrST+j/L+1E5A6WEtHg0L4n3YaCz3eASAkAAAA+kXl67dJ1KUpXQTAQvPXn41605VuRvSaNhmBgoK17FRquToKB6fwEjmzdyn7g5Mw6YSAHJCDmBjX1aK2QOsLApROQoKH1W88GBnJwAmoOaq3HkaEVA7+SQM0/bo+htcfrFQNrcAKtadR02lPqDQbm4AQ8auoxxKAeGAAAAPhH3r35AMKZHElWAAAAAElFTkSuQmCC"/></g>
+<g id="i-iron_catalyst"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA7ElEQVRoge2XoQ4CMRBE+0knzm1QKETFKeRVoevQINEI/oDPBEUzJExSEnrbC/OScZt0pzu36YUghBBCiHdsHB4vxe2mKKwFkwHnW7+ej0WnfCjCmtAbJgPOt57Tvmiedh+FG6mLOJkMDMtPAG8dNwwK43S/XYqwBqNlS8ZJBrLDBAwOwEhgVDAeuG2whm2q2Ho7yUBymICRHY/Cg/H9wxplCyBX1MtAXvMEZvK2qdkwKNZ0hIv42fcgA5PzBGr+cdlbiOX42zUaW8RJBpLDBBB2AGuINcEUWiMDo/MEGDXx6KJRhgwIIYQQ/8gTughLyEtPSgcAAAAASUVORK5CYII="/></g>
+<g id="i-copper_catalyst_precursor"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAAtElEQVRoge2XMQ6DMAxFcxGmjGXrlM1Tr+BTcAku3k6N3MFSIhoc2vekv6Hg7/8BkRIAAAB8Inl5vqVrrkpXQTAQvPX9ca/ayq3KXpNmQzAw0da9Ck1XJ8HAcn4CR7ZuZT9wcmadMFACEhBzg5Z69FZIHWHg0glI0ND6rWcDAyU4ATUH9dbjyNCKgV9JoOUfd8TQOuL1ioE1OIHeNFo67SmNBgM5OAGPlnpMMagHBgAAAP6RFzZQmbGZgR7/AAAAAElFTkSuQmCC"/></g>
+<g id="i-copper_catalyst"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA70lEQVRoge2XsQnDMBBFtYgrlUmXyt1BQBsEgXcweAa1niBDZIhMllQRP5APCsQ+m/wHvzvQfd33IYcghBBCiHcsdo+X8jFWhb1gMuB867fpUnUdzlVYE7aGyYDzrZd0qhr7w0fhRtpEnEwGuvUngLeOGwaFcbrPUxXWYLRszTjJwOAwAYMDMBIYFYwHbhusYZsqL72dZCA5TMDIjkfhwfj+YY2yBVAa6mWg7HkCI3nbtGwYFGs6w0X87HuQgd55Ai3/uOwtxHL87RrNS8RJBpLDBBB2AGuINcEUlkYGovMEGC3x2ESjDBkQQggh/pEne07p67E0Z88AAAAASUVORK5CYII="/></g>
+<g id="i-chromium_catalyst_precursor"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAAtElEQVRoge2XsQ6DMAxE/UfMHpDYLWXpDlN/oEs/v52I0sFSIhoc2vek21Dw+Q4QIgAAAPCJTstrl823LLkKioHgrT+2Z9aa7lnlNTIaioGBtu5VaLg6KQaW8xM4svVS5QdOz6wTBlJAAlrcoKYerRUyRxi4dAIaNLR969nAQApOwIqDWutxZGjDwK8kUPOP22No6/F6xcAcnEBrGjWd9iS9wcAUnIBHTT2GGNQDAwAAAP/IG35sLw+/nkaIAAAAAElFTkSuQmCC"/></g>
+<g id="i-chromium_catalyst"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA7klEQVRoge2XQQrCMBBFc6OuZyF0H+jGfbPyAqXgFQTxCuLGC/SCujJ8wQ8RTCfF/+DvBjI/8zukIQghhBDiHev6x0txt88KW8FkwPnWr5db1mk+Z2FNaA2TAedbn9IxaxwOH4UbqYk4mQz0608Abx03DArjtNyXLKzBaNmacZKB2WECBgdgJDAqGA/cNljDNlWsvZ1kIDlMwMiOR+HB+P5hjbIFMBXUy8C05QmM5G1TsmFQrOkIF/Gz70EGBucJlPzjsrcQy/G3azTWiJMMJIcJIOwA1hBrginURgY65wkwSuLRRKMMGRBCCCH+kScx8IyBvwyiGgAAAABJRU5ErkJggg=="/></g>
+<g id="i-nickel_catalyst_precursor"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAAtElEQVRoge2XsQ6DMAxE/UfIG2M9s1Viz4D6Af1/qZ2I3CFSIhoc2vek21Dw+Q4QIgAAAPCJztNrly23LLkKioHgrW/PR9Y9rVn+GhkNxcBAWy9VaLg6KQam8xM4snUv/4HTM+uEgRSQgLob1NSjtUJWEAYunYAGDW3fejYwkIITMHdQaz2ODG0Y+JUEav5xewxtPV6vGFiCE2hNo6bTJUlvMDAHJ1Ciph5DDFoCAwAAAP/IGy9UCcsy8pqaAAAAAElFTkSuQmCC"/></g>
+<g id="i-nickel_catalyst"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAAA70lEQVRoge2XMQoCMRBFc6Nlui1Nbbdgv0XwAGnEA2wleANL8QAeUCvDF/wQwezs4n/wu4HMz/wdsiEIIYQQ4h3ru8dLcbspCmvBZMD51s+XU9FhOhZhTVgaJgPOt57yvmgYdx+FG2kRcTIZ6OafAN46bhgUxul2vxZhDUbL5oyTDEwOEzA4ACOBUcF44LbBGrapYuvtJAPZYQJGdjwKD8b3D2uULYBUUS8Dac0TGMjbpmbDoFjTES7iZ9+DDIzOE6j5x2VvIZbjb9dobBEnGcgOE0DYAawh1gRTaI0M9M4TYNTEYxGNMmRACCGE+EeezdhlGKV+Z/oAAAAASUVORK5CYII="/></g>
+<g id="i-water_ice"><image x="2" y="2" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsSAAALEgHS3X78AAABfklEQVRoge1YMU7EMBC8P+YPbnjBFnQpXSPFTyCdK8QD0lMjUV5HiUQHFdYUjDQr51iKLabZ2M5OZjNe+2Lb49cPyvowgHGGuj8NtOfjVxzX9wGM41wTcmDxSxLYgxUozrJBsET7y+sAi7PyMyeZJNCiFTBhAnsZS47VOlunkjGnuVAS2G+oQIEHypd++/gcUGyRJaFsglUgkwRatAIGD5irMIfx7poYZ2S64GbUhZLAFqBAO6nxUqD8GwZxRgaRBEq0Ap0MYq2E0mYvd/cDXjILmcsaxCRg0Qo05y6o1DGCJaTMNTKGulASWAMUMMFt2K7pLTNl/UUgjOskgRqtQBFqDhfFMTMHfK+bmXIiSwLXAAVs4iSFyeFhH3HWHWgh8STQohUoQoPFFpq5TkT0iX8mCfRoBUyoM8TMy9jtw+G8gnfbaBLYbqhAERomb9mw9ls5PLWzXCgJrH+kgJGv7j0rs7ne68rqbPiSgEUrUJy9kFI2Xos0IdEkYP9UgW8LGb3SUwd+cgAAAABJRU5ErkJggg=="/></g></defs>
+<rect width="100%" height="100%" fill="#fbfcfd"/>
+<rect x="66" y="270" width="70" height="48" rx="9" fill="#176298" stroke="none" stroke-width="2"/>
+<text x="101" y="304" font-size="29" fill="white" font-weight="700" text-anchor="middle">01</text>
+<text x="160" y="307" font-size="37" fill="#122e42" font-weight="700" text-anchor="start">航空合金与飞船结构</text>
+<path d="M525 295 H1952" stroke="#a3c7df" stroke-width="2" fill="none"/>
+<text x="2702" y="303" font-size="24" fill="#176298" font-weight="700" text-anchor="end">电弧炉冶炼后分出板材和细丝，发动机另需 02 的耐腐蚀密封件</text>
+<g id="node-0-ore">
+<rect x="66" y="346" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<text x="88" y="382" font-size="20" fill="#496679" font-weight="700" text-anchor="start">采矿</text>
+<text x="88" y="422" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钛铁矿 / 深层钛铁矿</text>
+<text x="88" y="458" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">主世界矿脉或钛铁砂矿床</text>
+</g>
+<g id="node-0-ti">
+<rect x="516" y="346" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
+<rect x="517" y="363" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-ingot" x="831" y="362"/>
+<text x="538" y="382" font-size="20" fill="#176298" font-weight="700" text-anchor="start">电弧炉</text>
+<text x="538" y="422" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钛锭 ×2</text>
+<text x="538" y="458" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">钛铁矿 + 焦炭</text>
+</g>
+<g id="node-0-alloy">
+<rect x="966" y="346" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
+<rect x="967" y="363" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-ingot" x="1281" y="362"/>
+<text x="988" y="382" font-size="20" fill="#176298" font-weight="700" text-anchor="start">电弧炉</text>
+<text x="988" y="422" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">强化合金锭 ×4</text>
+<text x="988" y="458" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">钛锭 ×4 + 钒粉 + 铝锭</text>
+</g>
+<g id="node-0-plate">
+<rect x="1416" y="346" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
+<rect x="1417" y="363" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-plates" x="1731" y="362"/>
+<text x="1438" y="382" font-size="18.2" fill="#176298" font-weight="700" text-anchor="start">冲压 · 板模 / 工作台 · 工程师锤</text>
+<text x="1438" y="422" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">强化合金板材</text>
+<text x="1438" y="458" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">强化合金锭 ×1</text>
+</g>
+<g id="node-0-sheet">
+<rect x="1866" y="346" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
+<rect x="1867" y="363" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-sheetmetal_aerospace_alloy" x="2181" y="362"/>
+<text x="1888" y="382" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="1888" y="422" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空合金板金属 ×4</text>
+<text x="1888" y="458" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">强化合金板材 ×4</text>
+</g>
+<g id="node-0-wall">
+<rect x="2316" y="346" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="2317" y="363" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-cabin_wall" x="2631" y="362"/>
+<text x="2338" y="382" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="2338" y="422" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空舱壁 ×4</text>
+<text x="2338" y="458" font-size="21.3" fill="#2c4658" font-weight="400" text-anchor="start">航空合金板金属 ×2 + 铝板金属 ×2</text>
+</g>
+<g id="node-0-ur">
+<rect x="66" y="526" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<text x="88" y="562" font-size="20" fill="#496679" font-weight="700" text-anchor="start">采矿</text>
+<text x="88" y="602" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铀矿</text>
+<text x="88" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">沉浸工程铀矿伴生资源</text>
+</g>
+<g id="node-0-va">
+<rect x="516" y="526" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
+<rect x="517" y="543" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-powder" x="831" y="542"/>
+<text x="538" y="562" font-size="20" fill="#176298" font-weight="700" text-anchor="start">伴生掉落</text>
+<text x="538" y="602" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钒粉</text>
+<text x="538" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">默认概率 50%</text>
+</g>
+<g id="node-0-wire">
+<rect x="966" y="526" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="967" y="543" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-wire_aerospace_alloy" x="1281" y="542"/>
+<text x="988" y="562" font-size="20" fill="#176298" font-weight="700" text-anchor="start">冲压 · 线缆模具</text>
+<text x="988" y="602" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">强化合金细丝 ×2</text>
+<text x="988" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">强化合金锭 ×1</text>
+</g>
+<g id="node-0-glass">
+<rect x="1416" y="526" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="1417" y="543" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-reinforced_aviation_glass" x="1731" y="542"/>
+<text x="1438" y="562" font-size="20" fill="#176298" font-weight="700" text-anchor="start">合金窑</text>
+<text x="1438" y="602" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空强化玻璃 ×2</text>
+<text x="1438" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">强化合金板材 + 绝缘玻璃 ×2</text>
+</g>
+<g id="node-0-frame">
+<rect x="1866" y="526" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
+<rect x="1867" y="543" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-aviation_frame" x="2181" y="542"/>
+<text x="1888" y="562" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="1888" y="602" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空工程框架</text>
+<text x="1888" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">航空合金板金属 ×4 + 强化合金锭</text>
+</g>
+<g id="node-0-eng">
+<rect x="2316" y="526" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="2317" y="543" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-aviation_engineering" x="2631" y="542"/>
+<text x="2338" y="562" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="2338" y="602" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空工程块 ×4</text>
+<text x="2338" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">航空工程框架 + 钢制机械零件 ×4</text>
+</g>
+<g id="node-0-cu">
+<rect x="66" y="706" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<text x="88" y="742" font-size="20" fill="#496679" font-weight="700" text-anchor="start">采矿</text>
+<text x="88" y="782" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铜矿</text>
+<text x="88" y="818" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">沉浸工程粉碎机进料</text>
+</g>
+<g id="node-0-mo">
+<rect x="516" y="706" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
+<rect x="517" y="723" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-powder" x="831" y="722"/>
+<text x="538" y="742" font-size="20" fill="#176298" font-weight="700" text-anchor="start">粉碎机 · 副产物</text>
+<text x="538" y="782" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钼粉</text>
+<text x="538" y="818" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">铜矿粉碎时有 10% 概率产出</text>
+</g>
+<g id="node-0-engine">
+<rect x="966" y="706" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="967" y="723" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-engine_block" x="1281" y="722"/>
+<text x="988" y="742" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="988" y="782" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">高温发动机方块</text>
+<text x="988" y="818" font-size="18.6" fill="#2c4658" font-weight="400" text-anchor="start">耐高温合金锭 ×3 + 钼粉 + 耐腐蚀密封件</text>
+</g>
+<g id="node-0-pl">
+<rect x="1416" y="706" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-plates" x="1731" y="722"/>
+<text x="1438" y="742" font-size="20" fill="#496679" font-weight="700" text-anchor="start">本区分支</text>
+<text x="1438" y="782" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">强化合金板材</text>
+<text x="1438" y="818" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">由强化合金锭冲压或锤制</text>
+</g>
+<g id="node-0-fence">
+<rect x="1866" y="706" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="1867" y="723" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-aerospace_alloy_fence" x="2181" y="722"/>
+<text x="1888" y="742" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="1888" y="782" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">强化合金栅栏 ×6</text>
+<text x="1888" y="818" font-size="21.3" fill="#2c4658" font-weight="400" text-anchor="start">强化合金板材 ×2 + 强化合金锭 ×4</text>
+</g>
+<g id="node-0-red">
+<rect x="2316" y="706" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="2317" y="723" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-aviation_rs_engineering" x="2631" y="722"/>
+<text x="2338" y="742" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台 · 两种摆法</text>
+<text x="2338" y="782" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空红石工程块 ×4</text>
+<text x="2338" y="818" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">航空工程框架 + 红石粉 ×4</text>
+</g>
+<g id="node-0-ni">
+<rect x="66" y="886" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-ingot" x="381" y="902"/>
+<text x="88" y="922" font-size="20" fill="#496679" font-weight="700" text-anchor="start">原料</text>
+<text x="88" y="962" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">镍锭 + 铬锭</text>
+<text x="88" y="998" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">每批投入镍锭 ×2、铬锭 ×1</text>
+</g>
+<g id="node-0-heat">
+<rect x="516" y="886" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
+<rect x="517" y="903" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-ingot" x="831" y="902"/>
+<text x="538" y="922" font-size="20" fill="#176298" font-weight="700" text-anchor="start">电弧炉</text>
+<text x="538" y="962" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">耐高温合金锭 ×3</text>
+<text x="538" y="998" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">镍锭 ×2 + 铬锭</text>
+</g>
+<g id="node-0-noz">
+<rect x="966" y="886" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="967" y="903" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-gas_nozzle" x="1281" y="902"/>
+<text x="988" y="922" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="988" y="962" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">燃气喷嘴</text>
+<text x="988" y="998" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">耐高温合金锭 ×2</text>
+</g>
+<g id="node-0-bucket">
+<rect x="1416" y="886" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="1417" y="903" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-bucket" x="1731" y="902"/>
+<text x="1438" y="922" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="1438" y="962" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">强化涂层金属桶</text>
+<text x="1438" y="998" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">强化合金板材 ×2 + 铁桶</text>
+</g>
+<g id="node-0-doorparts">
+<rect x="1866" y="886" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-aviation_frame" x="2181" y="902"/>
+<text x="1888" y="922" font-size="20" fill="#496679" font-weight="700" text-anchor="start">本区分支</text>
+<text x="1888" y="962" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">框架 + 玻璃</text>
+<text x="1888" y="998" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">航空工程框架、航空强化玻璃各 1</text>
+</g>
+<g id="node-0-door">
+<rect x="2316" y="886" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
+<rect x="2317" y="903" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-airlock_door_lower" x="2631" y="902"/>
+<text x="2338" y="922" font-size="20" fill="#176298" font-weight="700" text-anchor="start">工作台</text>
+<text x="2338" y="962" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">一体式气闸门</text>
+<text x="2338" y="998" font-size="20.9" fill="#2c4658" font-weight="400" text-anchor="start">左侧两件 + 垫圈 ×2 + 钢制机械零件</text>
+</g>
+<rect x="66" y="1062" width="70" height="48" rx="9" fill="#067466" stroke="none" stroke-width="2"/>
+<text x="101" y="1096" font-size="29" fill="white" font-weight="700" text-anchor="middle">02</text>
+<text x="160" y="1099" font-size="37" fill="#122e42" font-weight="700" text-anchor="start">塑料、密封件与储罐</text>
+<path d="M525 1087 H1880" stroke="#91c9b8" stroke-width="2" fill="none"/>
+<text x="2702" y="1095" font-size="24" fill="#067466" font-weight="700" text-anchor="end">PE 为聚乙烯，PTFE 为聚四氟乙烯。灌装板材和整块时会返还模具</text>
+<g id="node-1-pg">
+<rect x="66" y="1138" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-drop" x="381" y="1154"/>
+<text x="88" y="1174" font-size="20" fill="#496679" font-weight="700" text-anchor="start">原料</text>
+<text x="88" y="1214" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">石油气</text>
+<text x="88" y="1250" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">沉浸原油产线供给</text>
+</g>
+<g id="node-1-eth">
+<rect x="516" y="1138" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="517" y="1155" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="831" y="1154"/>
+<text x="538" y="1174" font-size="20" fill="#067466" font-weight="700" text-anchor="start">蒸馏塔</text>
+<text x="538" y="1214" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">乙烯 1000</text>
+<text x="538" y="1250" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">石油气 1000</text>
+</g>
+<g id="node-1-pe">
+<rect x="966" y="1138" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="967" y="1155" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1281" y="1154"/>
+<text x="988" y="1174" font-size="20" fill="#067466" font-weight="700" text-anchor="start">精炼厂 · 镍板催化</text>
+<text x="988" y="1214" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">熔融聚乙烯 1000</text>
+<text x="988" y="1250" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">乙烯 1000</text>
+</g>
+<g id="node-1-pep">
+<rect x="1416" y="1138" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="1417" y="1155" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-plates" x="1731" y="1154"/>
+<text x="1438" y="1174" font-size="20" fill="#067466" font-weight="700" text-anchor="start">灌装机 · 板模</text>
+<text x="1438" y="1214" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">聚乙烯板</text>
+<text x="1438" y="1250" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">熔融聚乙烯 250</text>
+</g>
+<g id="node-1-gasket">
+<rect x="1866" y="1138" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="1867" y="1155" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-gasket" x="2181" y="1154"/>
+<text x="1888" y="1174" font-size="20" fill="#067466" font-weight="700" text-anchor="start">冲压 · 密封环模具 / 工作台</text>
+<text x="1888" y="1214" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">一般密封垫圈</text>
+<text x="1888" y="1250" font-size="21.4" fill="#2c4658" font-weight="400" text-anchor="start">冲压 1 板出 3 件，手工 4 板出 8 件</text>
+</g>
+<g id="node-1-shell">
+<rect x="2316" y="1138" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="2317" y="1155" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-tank_shell" x="2631" y="1154"/>
+<text x="2338" y="1174" font-size="20" fill="#067466" font-weight="700" text-anchor="start">工作台</text>
+<text x="2338" y="1214" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">密封罐壳</text>
+<text x="2338" y="1250" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">钢板金属 ×4 + 一般密封垫圈</text>
+</g>
+<g id="node-1-tool">
+<rect x="66" y="1318" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<text x="88" y="1354" font-size="20" fill="#496679" font-weight="700" text-anchor="start">制模</text>
+<text x="88" y="1394" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钢板 ×3 + 工程师剪线钳</text>
+<text x="88" y="1430" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">装入金属冲压模具蓝图</text>
+</g>
+<g id="node-1-mold">
+<rect x="516" y="1318" width="386" height="132" rx="14" fill="#e4f5ef" stroke="#067466" stroke-width="3"/>
+<rect x="517" y="1335" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-mold_seal" x="831" y="1334"/>
+<text x="538" y="1354" font-size="20" fill="#067466" font-weight="700" text-anchor="start">工程师装配台</text>
+<text x="538" y="1394" font-size="28.2" fill="#122e42" font-weight="700" text-anchor="start">金属冲压模具：密封环</text>
+<text x="538" y="1430" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">密封环模具用于冲压两种密封件</text>
+</g>
+<g id="node-1-peb">
+<rect x="966" y="1318" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="967" y="1335" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-engineering_plastic" x="1281" y="1334"/>
+<text x="988" y="1354" font-size="20" fill="#067466" font-weight="700" text-anchor="start">灌装机 · 四格压块模具</text>
+<text x="988" y="1394" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">聚乙烯块 ×4</text>
+<text x="988" y="1430" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">熔融聚乙烯 4000</text>
+</g>
+<g id="node-1-bucket">
+<rect x="1416" y="1318" width="386" height="132" rx="14" fill="#e4f5ef" stroke="#067466" stroke-width="3"/>
+<rect x="1417" y="1335" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-bucket" x="1731" y="1334"/>
+<text x="1438" y="1354" font-size="20" fill="#067466" font-weight="700" text-anchor="start">工作台</text>
+<text x="1438" y="1394" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">塑料桶</text>
+<text x="1438" y="1430" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">聚乙烯板 ×4</text>
+</g>
+<g id="node-1-liner">
+<rect x="1866" y="1318" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="1867" y="1335" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-insulating_liner" x="2181" y="1334"/>
+<text x="1888" y="1354" font-size="20" fill="#067466" font-weight="700" text-anchor="start">工作台</text>
+<text x="1888" y="1394" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">隔热衬层 ×4</text>
+<text x="1888" y="1430" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">玻璃纤维 ×2 + 沥青</text>
+</g>
+<g id="node-1-tank">
+<rect x="2316" y="1318" width="386" height="132" rx="14" fill="#e4f5ef" stroke="#067466" stroke-width="3"/>
+<rect x="2317" y="1335" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-insulated_tank_front" x="2631" y="1334"/>
+<text x="2338" y="1354" font-size="20" fill="#067466" font-weight="700" text-anchor="start">工作台</text>
+<text x="2338" y="1394" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">隔热储罐 ×4</text>
+<text x="2338" y="1430" font-size="21" fill="#2c4658" font-weight="400" text-anchor="start">密封罐壳 + 隔热衬层 ×2 + 玻璃 ×2</text>
+</g>
+<g id="node-1-seed">
+<rect x="66" y="1498" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<text x="88" y="1534" font-size="20" fill="#496679" font-weight="700" text-anchor="start">原料</text>
+<text x="88" y="1574" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">五种种子任选一种</text>
+<text x="88" y="1610" font-size="21.5" fill="#2c4658" font-weight="400" text-anchor="start">小麦、甜菜、西瓜、南瓜、工业大麻</text>
+</g>
+<g id="node-1-bio">
+<rect x="516" y="1498" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="517" y="1515" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="831" y="1514"/>
+<text x="538" y="1534" font-size="20" fill="#067466" font-weight="700" text-anchor="start">发酵机</text>
+<text x="538" y="1574" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">沼气 100</text>
+<text x="538" y="1610" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">任一种对应种子 ×1</text>
+</g>
+<g id="node-1-tetra">
+<rect x="966" y="1498" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="967" y="1515" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1281" y="1514"/>
+<text x="988" y="1534" font-size="20" fill="#067466" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="988" y="1574" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">四氟乙烯 100</text>
+<text x="988" y="1610" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">沼气 100 + 氢氟酸 100</text>
+</g>
+<g id="node-1-pt">
+<rect x="1416" y="1498" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="1417" y="1515" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1731" y="1514"/>
+<text x="1438" y="1534" font-size="20" fill="#067466" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="1438" y="1574" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">熔融聚四氟乙烯 100</text>
+<text x="1438" y="1610" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">四氟乙烯 100</text>
+</g>
+<g id="node-1-ptp">
+<rect x="1866" y="1498" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="1867" y="1515" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-plates" x="2181" y="1514"/>
+<text x="1888" y="1534" font-size="20" fill="#067466" font-weight="700" text-anchor="start">灌装机 · 板模</text>
+<text x="1888" y="1574" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">聚四氟乙烯板</text>
+<text x="1888" y="1610" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">熔融聚四氟乙烯 250</text>
+</g>
+<g id="node-1-seal">
+<rect x="2316" y="1498" width="386" height="132" rx="14" fill="#e4f5ef" stroke="#067466" stroke-width="3"/>
+<rect x="2317" y="1515" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-chemical_resistant_seal" x="2631" y="1514"/>
+<text x="2338" y="1534" font-size="20" fill="#067466" font-weight="700" text-anchor="start">冲压 · 密封环模具 / 工作台</text>
+<text x="2338" y="1574" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">耐腐蚀密封件</text>
+<text x="2338" y="1610" font-size="21.4" fill="#2c4658" font-weight="400" text-anchor="start">冲压 1 板出 3 件，手工 4 板出 8 件</text>
+</g>
+<g id="node-1-acid">
+<rect x="66" y="1678" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-drop" x="381" y="1694"/>
+<text x="88" y="1714" font-size="20" fill="#496679" font-weight="700" text-anchor="start">原料</text>
+<text x="88" y="1754" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">硫酸 + 荧石块</text>
+<text x="88" y="1790" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">硫酸由沉浸科技供给</text>
+</g>
+<g id="node-1-hf">
+<rect x="516" y="1678" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="517" y="1695" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="831" y="1694"/>
+<text x="538" y="1714" font-size="20" fill="#067466" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="538" y="1754" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">氢氟酸 100</text>
+<text x="538" y="1790" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">硫酸 100 + 荧石块</text>
+</g>
+<g id="node-1-plates">
+<rect x="966" y="1678" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-plates" x="1281" y="1694"/>
+<text x="988" y="1714" font-size="20" fill="#496679" font-weight="700" text-anchor="start">工作台 · 压块</text>
+<text x="988" y="1754" font-size="29.2" fill="#122e42" font-weight="700" text-anchor="start">PE 板或 PTFE 板 ×4</text>
+<text x="988" y="1790" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">四张同种板材合成一个整块</text>
+</g>
+<g id="node-1-block">
+<rect x="1416" y="1678" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-ptfe" x="1731" y="1694"/>
+<text x="1438" y="1714" font-size="20" fill="#496679" font-weight="700" text-anchor="start">工作台 · 拆分</text>
+<text x="1438" y="1754" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">PE 块或 PTFE 块</text>
+<text x="1438" y="1790" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">一块可拆回四张同种板材</text>
+</g>
+<g id="node-1-ptb">
+<rect x="1866" y="1678" width="386" height="132" rx="14" fill="#ffffff" stroke="#91c9b8" stroke-width="2"/>
+<rect x="1867" y="1695" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-ptfe" x="2181" y="1694"/>
+<text x="1888" y="1714" font-size="20" fill="#067466" font-weight="700" text-anchor="start">灌装机 · 四格压块模具</text>
+<text x="1888" y="1754" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">聚四氟乙烯块 ×4</text>
+<text x="1888" y="1790" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">熔融聚四氟乙烯 4000</text>
+</g>
+<g id="node-1-sealdest">
+<rect x="2316" y="1678" width="386" height="132" rx="14" fill="#e4f5ef" stroke="#067466" stroke-width="3"/>
+<rect x="2317" y="1695" width="6" height="98" rx="3" fill="#067466" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-space_helmet" x="2631" y="1694"/>
+<text x="2338" y="1714" font-size="20" fill="#067466" font-weight="700" text-anchor="start">用途</text>
+<text x="2338" y="1754" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">发动机与航天服</text>
+<text x="2338" y="1790" font-size="21.3" fill="#2c4658" font-weight="400" text-anchor="start">01 发动机、04 内衬、面罩及氧气瓶</text>
+</g>
+<rect x="66" y="1854" width="70" height="48" rx="9" fill="#995016" stroke="none" stroke-width="2"/>
+<text x="101" y="1888" font-size="29" fill="white" font-weight="700" text-anchor="middle">03</text>
+<text x="160" y="1891" font-size="37" fill="#122e42" font-weight="700" text-anchor="start">纺织与通风</text>
+<path d="M377 1879 H1952" stroke="#e7bb85" stroke-width="2" fill="none"/>
+<text x="2702" y="1887" font-size="24" fill="#995016" font-weight="700" text-anchor="end">航空复合布和芳纶布任选其一制作内衬，玻璃纤维还用于隔热和通风</text>
+<g id="node-2-pe">
+<rect x="66" y="1930" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-drop" x="381" y="1946"/>
+<text x="88" y="1966" font-size="20" fill="#496679" font-weight="700" text-anchor="start">来自 02</text>
+<text x="88" y="2006" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">熔融聚乙烯</text>
+<text x="88" y="2042" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">精炼厂产出的熔体可直接纺丝</text>
+</g>
+<g id="node-2-yarn">
+<rect x="516" y="1930" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="517" y="1947" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-polyethylene_yarn" x="831" y="1946"/>
+<text x="538" y="1966" font-size="20" fill="#995016" font-weight="700" text-anchor="start">纺丝机</text>
+<text x="538" y="2006" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">聚乙烯长丝卷</text>
+<text x="538" y="2042" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">熔融聚乙烯 250</text>
+</g>
+<g id="node-2-fabric">
+<rect x="966" y="1930" width="386" height="132" rx="14" fill="#fff2de" stroke="#995016" stroke-width="3"/>
+<rect x="967" y="1947" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-aerospace_fabric" x="1281" y="1946"/>
+<text x="988" y="1966" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工业编织机</text>
+<text x="988" y="2006" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空复合布 ×2</text>
+<text x="988" y="2042" font-size="19.7" fill="#2c4658" font-weight="400" text-anchor="start">长丝卷 ×2 + 强化合金细丝 + 玻璃纤维</text>
+</g>
+<g id="node-2-fiber">
+<rect x="1416" y="1930" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="1417" y="1947" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-glass_fiber" x="1731" y="1946"/>
+<text x="1438" y="1966" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工作台</text>
+<text x="1438" y="2006" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">玻璃纤维 ×2</text>
+<text x="1438" y="2042" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">玻璃块 ×2，另可做 02 隔热衬层</text>
+</g>
+<g id="node-2-hemp">
+<rect x="1866" y="1930" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<text x="1888" y="1966" font-size="20" fill="#496679" font-weight="700" text-anchor="start">纺织原料</text>
+<text x="1888" y="2006" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">工业大麻纤维</text>
+<text x="1888" y="2042" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">收获工业大麻</text>
+</g>
+<g id="node-2-cloth">
+<rect x="2316" y="1930" width="386" height="132" rx="14" fill="#fff2de" stroke="#995016" stroke-width="3"/>
+<rect x="2317" y="1947" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<text x="2338" y="1966" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工业编织机</text>
+<text x="2338" y="2006" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">坚韧布料</text>
+<text x="2338" y="2042" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">工业大麻纤维 ×6</text>
+</g>
+<g id="node-2-naphtha">
+<rect x="66" y="2110" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-drop" x="381" y="2126"/>
+<text x="88" y="2146" font-size="20" fill="#496679" font-weight="700" text-anchor="start">原料</text>
+<text x="88" y="2186" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">石脑油</text>
+<text x="88" y="2222" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">沉浸原油产线供给</text>
+</g>
+<g id="node-2-mixed">
+<rect x="516" y="2110" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="517" y="2127" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="831" y="2126"/>
+<text x="538" y="2146" font-size="20" fill="#995016" font-weight="700" text-anchor="start">PE 反应釜 · 铬基催化</text>
+<text x="538" y="2186" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">混合芳烃 600</text>
+<text x="538" y="2222" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">石脑油 1000，副产氢 300</text>
+</g>
+<g id="node-2-dope">
+<rect x="966" y="2110" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="967" y="2127" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1281" y="2126"/>
+<text x="988" y="2146" font-size="20" fill="#995016" font-weight="700" text-anchor="start">PTFE 反应釜</text>
+<text x="988" y="2186" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">芳纶纺丝原液 1000</text>
+<text x="988" y="2222" font-size="21.3" fill="#2c4658" font-weight="400" text-anchor="start">混合芳烃 600 + 氨 200 + 硫酸 200</text>
+</g>
+<g id="node-2-af">
+<rect x="1416" y="2110" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="1417" y="2127" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-aramid_fiber" x="1731" y="2126"/>
+<text x="1438" y="2146" font-size="20" fill="#995016" font-weight="700" text-anchor="start">纺丝机</text>
+<text x="1438" y="2186" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">芳纶纤维束 ×2</text>
+<text x="1438" y="2222" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">芳纶纺丝原液 250</text>
+</g>
+<g id="node-2-aramid">
+<rect x="1866" y="2110" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="1867" y="2127" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-aramid_fabric" x="2181" y="2126"/>
+<text x="1888" y="2146" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工业编织机</text>
+<text x="1888" y="2186" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">芳纶布</text>
+<text x="1888" y="2222" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">芳纶纤维束 ×2</text>
+</g>
+<g id="node-2-conv">
+<rect x="2316" y="2110" width="386" height="132" rx="14" fill="#fff2de" stroke="#995016" stroke-width="3"/>
+<rect x="2317" y="2127" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<text x="2338" y="2146" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工作台</text>
+<text x="2338" y="2186" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">基础传送带 ×8</text>
+<text x="2338" y="2222" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">芳纶布 + 铁锭 ×2 + 红石粉</text>
+</g>
+<g id="node-2-ladder">
+<rect x="66" y="2290" width="386" height="132" rx="14" fill="#fff2de" stroke="#995016" stroke-width="3"/>
+<rect x="67" y="2307" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<text x="88" y="2326" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工作台</text>
+<text x="88" y="2366" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钢制安全梯 ×3</text>
+<text x="88" y="2402" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">钢丝编织网 + 金属梯子</text>
+</g>
+<g id="node-2-mesh">
+<rect x="516" y="2290" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="517" y="2307" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-steel_mesh" x="831" y="2306"/>
+<text x="538" y="2326" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工业编织机</text>
+<text x="538" y="2366" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钢丝编织网</text>
+<text x="538" y="2402" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">钢线 ×2</text>
+</g>
+<g id="node-2-vent">
+<rect x="966" y="2290" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="967" y="2307" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-sealed_vent" x="1281" y="2306"/>
+<text x="988" y="2326" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工作台 · 加网产量翻倍</text>
+<text x="988" y="2366" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">密封风口 ×1 或 ×2</text>
+<text x="988" y="2402" font-size="20" fill="#2c4658" font-weight="400" text-anchor="start">一般密封垫圈 ×2 + 玻璃纤维，可加网</text>
+</g>
+<g id="node-2-blower">
+<rect x="1416" y="2290" width="386" height="132" rx="14" fill="#fff2de" stroke="#995016" stroke-width="3"/>
+<rect x="1417" y="2307" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-blower_supply" x="1731" y="2306"/>
+<text x="1438" y="2326" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工作台</text>
+<text x="1438" y="2366" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">墙嵌式送风机</text>
+<text x="1438" y="2402" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">密封风口 + 钢制叶轮 + 低压线圈</text>
+</g>
+<g id="node-2-impeller">
+<rect x="1866" y="2290" width="386" height="132" rx="14" fill="#ffffff" stroke="#e7bb85" stroke-width="2"/>
+<rect x="1867" y="2307" width="6" height="98" rx="3" fill="#995016" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-steel_impeller" x="2181" y="2306"/>
+<text x="1888" y="2326" font-size="20" fill="#995016" font-weight="700" text-anchor="start">工作台</text>
+<text x="1888" y="2366" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钢制叶轮</text>
+<text x="1888" y="2402" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">钢板金属 ×4 + 钢制机械零件</text>
+</g>
+<g id="node-2-steel">
+<rect x="2316" y="2290" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-plates" x="2631" y="2306"/>
+<text x="2338" y="2326" font-size="20" fill="#496679" font-weight="700" text-anchor="start">原料</text>
+<text x="2338" y="2366" font-size="25" fill="#122e42" font-weight="700" text-anchor="start">钢板金属 + 钢制机械零件</text>
+<text x="2338" y="2402" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">沉浸工程机械材料</text>
+</g>
+<rect x="66" y="2466" width="70" height="48" rx="9" fill="#6550a0" stroke="none" stroke-width="2"/>
+<text x="101" y="2500" font-size="29" fill="white" font-weight="700" text-anchor="middle">04</text>
+<text x="160" y="2503" font-size="37" fill="#122e42" font-weight="700" text-anchor="start">航天服装配</text>
+<path d="M377 2491 H2672" stroke="#bdb1dc" stroke-width="2" fill="none"/>
+<text x="2702" y="2499" font-size="24" fill="#6550a0" font-weight="700" text-anchor="end"></text>
+<rect x="433" y="2466" width="2269" height="50" rx="0" fill="#fbfcfd" stroke="none" stroke-width="2"/>
+<path d="M431 2491h245" stroke="#bdb1dc" stroke-width="2" fill="none"/>
+<text x="1352" y="2500" font-size="23" fill="#6550a0" font-weight="700" text-anchor="end">全套用 4 件内衬、6 块护板、1 个面罩和 1 个原始空瓶</text>
+<rect x="1416" y="2466" width="70" height="48" rx="9" fill="#6550a0" stroke="none" stroke-width="2"/>
+<text x="1451" y="2500" font-size="29" fill="white" font-weight="700" text-anchor="middle">05</text>
+<text x="1510" y="2503" font-size="37" fill="#122e42" font-weight="700" text-anchor="start">催化剂制备</text>
+<path d="M1726 2491h375" stroke="#bdb1dc" stroke-width="2" fill="none"/>
+<text x="2702" y="2500" font-size="23" fill="#6550a0" font-weight="700" text-anchor="end">前驱体在合金窑中加一块红砖活化</text>
+<g id="node-3-v">
+<rect x="66" y="2542" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-reinforced_aviation_glass" x="381" y="2558"/>
+<text x="88" y="2578" font-size="20" fill="#496679" font-weight="700" text-anchor="start">来自 01</text>
+<text x="88" y="2618" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空强化玻璃</text>
+<text x="88" y="2654" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">另需 02 耐腐蚀密封件 ×2</text>
+</g>
+<g id="node-3-visor">
+<rect x="516" y="2542" width="386" height="132" rx="14" fill="#ffffff" stroke="#bdb1dc" stroke-width="2"/>
+<rect x="517" y="2559" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-sealed_visor" x="831" y="2558"/>
+<text x="538" y="2578" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">工作台</text>
+<text x="538" y="2618" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">气密面罩</text>
+<text x="538" y="2654" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">航空强化玻璃 + 耐腐蚀密封件 ×2</text>
+</g>
+<g id="node-3-helmet">
+<rect x="966" y="2542" width="386" height="132" rx="14" fill="#f2eefa" stroke="#6550a0" stroke-width="3"/>
+<rect x="967" y="2559" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-space_helmet" x="1281" y="2558"/>
+<text x="988" y="2578" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">工作台</text>
+<text x="988" y="2618" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航天头盔</text>
+<text x="988" y="2654" font-size="18.5" fill="#2c4658" font-weight="400" text-anchor="start">气密面罩 + 气密防护内衬 + 航空复合护板</text>
+</g>
+<g id="node-3-f">
+<rect x="66" y="2722" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-aerospace_fabric" x="381" y="2738"/>
+<text x="88" y="2758" font-size="20" fill="#496679" font-weight="700" text-anchor="start">来自 03</text>
+<text x="88" y="2798" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空复合布 / 芳纶布</text>
+<text x="88" y="2834" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">任取 1 匹，另备 02 隔热衬层 ×2</text>
+</g>
+<g id="node-3-liner">
+<rect x="516" y="2722" width="386" height="132" rx="14" fill="#ffffff" stroke="#bdb1dc" stroke-width="2"/>
+<rect x="517" y="2739" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-suit_liner" x="831" y="2738"/>
+<text x="538" y="2758" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">工作台</text>
+<text x="538" y="2798" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">气密防护内衬</text>
+<text x="538" y="2834" font-size="21" fill="#2c4658" font-weight="400" text-anchor="start">左侧材料 + PTFE 板 + 耐腐蚀密封件</text>
+</g>
+<g id="node-3-boots">
+<rect x="966" y="2722" width="386" height="132" rx="14" fill="#f2eefa" stroke="#6550a0" stroke-width="3"/>
+<rect x="967" y="2739" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-space_boots" x="1281" y="2738"/>
+<text x="988" y="2758" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">工作台</text>
+<text x="988" y="2798" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航天靴</text>
+<text x="988" y="2834" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">气密防护内衬 + 航空复合护板</text>
+</g>
+<g id="node-3-p">
+<rect x="66" y="2902" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-plates" x="381" y="2918"/>
+<text x="88" y="2938" font-size="20" fill="#496679" font-weight="700" text-anchor="start">来自 01</text>
+<text x="88" y="2978" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">强化合金板材</text>
+<text x="88" y="3014" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">另备 02 聚四氟乙烯板</text>
+</g>
+<g id="node-3-plating">
+<rect x="516" y="2902" width="386" height="132" rx="14" fill="#ffffff" stroke="#bdb1dc" stroke-width="2"/>
+<rect x="517" y="2919" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-composite_plating" x="831" y="2918"/>
+<text x="538" y="2938" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">工作台</text>
+<text x="538" y="2978" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航空复合护板 ×2</text>
+<text x="538" y="3014" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">强化合金板材 ×2 + 聚四氟乙烯板</text>
+</g>
+<g id="node-3-leg">
+<rect x="966" y="2902" width="386" height="132" rx="14" fill="#f2eefa" stroke="#6550a0" stroke-width="3"/>
+<rect x="967" y="2919" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-space_leggings" x="1281" y="2918"/>
+<text x="988" y="2938" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">工作台</text>
+<text x="988" y="2978" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航天服下装</text>
+<text x="988" y="3014" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">气密防护内衬 + 航空复合护板 ×2</text>
+</g>
+<g id="node-3-ti">
+<rect x="66" y="3082" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-ingot" x="381" y="3098"/>
+<text x="88" y="3118" font-size="20" fill="#496679" font-weight="700" text-anchor="start">来自 01</text>
+<text x="88" y="3158" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钛锭</text>
+<text x="88" y="3194" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">另备 02 耐腐蚀密封件和 PTFE 板</text>
+</g>
+<g id="node-3-tank">
+<rect x="516" y="3082" width="386" height="132" rx="14" fill="#ffffff" stroke="#bdb1dc" stroke-width="2"/>
+<rect x="517" y="3099" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-oxygen_tank" x="831" y="3098"/>
+<text x="538" y="3118" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">工作台</text>
+<text x="538" y="3158" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">高压氧气瓶</text>
+<text x="538" y="3194" font-size="21.1" fill="#2c4658" font-weight="400" text-anchor="start">钛锭 ×3 + PTFE 板 + 耐腐蚀密封件</text>
+</g>
+<g id="node-3-suit">
+<rect x="966" y="3082" width="386" height="132" rx="14" fill="#f2eefa" stroke="#6550a0" stroke-width="3"/>
+<rect x="967" y="3099" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-space_suit" x="1281" y="3098"/>
+<text x="988" y="3118" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">工作台</text>
+<text x="988" y="3158" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">航天服上装</text>
+<text x="988" y="3194" font-size="20.9" fill="#2c4658" font-weight="400" text-anchor="start">原始空瓶 + 内衬 + 航空复合护板 ×2</text>
+</g>
+<g id="node-3-iron">
+<rect x="1416" y="2542" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-powder" x="1731" y="2558"/>
+<text x="1438" y="2578" font-size="20" fill="#496679" font-weight="700" text-anchor="start">催化剂原料</text>
+<text x="1438" y="2618" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铁粉 + 黏土球</text>
+<text x="1438" y="2654" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">每批另加水 250</text>
+</g>
+<g id="node-3-iron1">
+<rect x="1866" y="2542" width="386" height="132" rx="14" fill="#ffffff" stroke="#bdb1dc" stroke-width="2"/>
+<rect x="1867" y="2559" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-iron_catalyst_precursor" x="2181" y="2558"/>
+<text x="1888" y="2578" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="1888" y="2618" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铁基催化剂前驱体</text>
+<text x="1888" y="2654" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">铁粉 + 黏土球 + 水 250</text>
+</g>
+<g id="node-3-iron2">
+<rect x="2316" y="2542" width="386" height="132" rx="14" fill="#f2eefa" stroke="#6550a0" stroke-width="3"/>
+<rect x="2317" y="2559" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-iron_catalyst" x="2631" y="2558"/>
+<text x="2338" y="2578" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">合金窑 · 前驱体 + 红砖</text>
+<text x="2338" y="2618" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">多孔铁基催化剂</text>
+<text x="2338" y="2654" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">用于合成氨</text>
+</g>
+<g id="node-3-copper">
+<rect x="1416" y="2722" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-powder" x="1731" y="2738"/>
+<text x="1438" y="2758" font-size="20" fill="#496679" font-weight="700" text-anchor="start">催化剂原料</text>
+<text x="1438" y="2798" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铜粉 + 黏土球</text>
+<text x="1438" y="2834" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">每批另加水 250</text>
+</g>
+<g id="node-3-copper1">
+<rect x="1866" y="2722" width="386" height="132" rx="14" fill="#ffffff" stroke="#bdb1dc" stroke-width="2"/>
+<rect x="1867" y="2739" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-copper_catalyst_precursor" x="2181" y="2738"/>
+<text x="1888" y="2758" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="1888" y="2798" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铜基催化剂前驱体</text>
+<text x="1888" y="2834" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">铜粉 + 黏土球 + 水 250</text>
+</g>
+<g id="node-3-copper2">
+<rect x="2316" y="2722" width="386" height="132" rx="14" fill="#f2eefa" stroke="#6550a0" stroke-width="3"/>
+<rect x="2317" y="2739" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-copper_catalyst" x="2631" y="2738"/>
+<text x="2338" y="2758" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">合金窑 · 前驱体 + 红砖</text>
+<text x="2338" y="2798" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铜基催化剂</text>
+<text x="2338" y="2834" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">用于合成甲醇</text>
+</g>
+<g id="node-3-chromium">
+<rect x="1416" y="2902" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-powder" x="1731" y="2918"/>
+<text x="1438" y="2938" font-size="20" fill="#496679" font-weight="700" text-anchor="start">催化剂原料</text>
+<text x="1438" y="2978" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铬粉 + 黏土球</text>
+<text x="1438" y="3014" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">每批另加水 250</text>
+</g>
+<g id="node-3-chromium1">
+<rect x="1866" y="2902" width="386" height="132" rx="14" fill="#ffffff" stroke="#bdb1dc" stroke-width="2"/>
+<rect x="1867" y="2919" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-chromium_catalyst_precursor" x="2181" y="2918"/>
+<text x="1888" y="2938" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="1888" y="2978" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铬基催化剂前驱体</text>
+<text x="1888" y="3014" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">铬粉 + 黏土球 + 水 250</text>
+</g>
+<g id="node-3-chromium2">
+<rect x="2316" y="2902" width="386" height="132" rx="14" fill="#f2eefa" stroke="#6550a0" stroke-width="3"/>
+<rect x="2317" y="2919" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-chromium_catalyst" x="2631" y="2918"/>
+<text x="2338" y="2938" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">合金窑 · 前驱体 + 红砖</text>
+<text x="2338" y="2978" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">活化铬基催化剂</text>
+<text x="2338" y="3014" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">用于石脑油重整、氨氧化</text>
+</g>
+<g id="node-3-nickel">
+<rect x="1416" y="3082" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-powder" x="1731" y="3098"/>
+<text x="1438" y="3118" font-size="20" fill="#496679" font-weight="700" text-anchor="start">催化剂原料</text>
+<text x="1438" y="3158" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">镍粉 + 铝粉</text>
+<text x="1438" y="3194" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">每批另加水 250</text>
+</g>
+<g id="node-3-nickel1">
+<rect x="1866" y="3082" width="386" height="132" rx="14" fill="#ffffff" stroke="#bdb1dc" stroke-width="2"/>
+<rect x="1867" y="3099" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-nickel_catalyst_precursor" x="2181" y="3098"/>
+<text x="1888" y="3118" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="1888" y="3158" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">镍基催化剂前驱体</text>
+<text x="1888" y="3194" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">镍粉 + 铝粉 + 水 250</text>
+</g>
+<g id="node-3-nickel2">
+<rect x="2316" y="3082" width="386" height="132" rx="14" fill="#f2eefa" stroke="#6550a0" stroke-width="3"/>
+<rect x="2317" y="3099" width="6" height="98" rx="3" fill="#6550a0" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-nickel_catalyst" x="2631" y="3098"/>
+<text x="2338" y="3118" font-size="20" fill="#6550a0" font-weight="700" text-anchor="start">合金窑 · 前驱体 + 红砖</text>
+<text x="2338" y="3158" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">镍基催化剂</text>
+<text x="2338" y="3194" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">用于偏二甲肼生产</text>
+</g>
+<rect x="66" y="3258" width="70" height="48" rx="9" fill="#146984" stroke="none" stroke-width="2"/>
+<text x="101" y="3292" font-size="29" fill="white" font-weight="700" text-anchor="middle">06</text>
+<text x="160" y="3295" font-size="37" fill="#122e42" font-weight="700" text-anchor="start">水、空气与供氧</text>
+<path d="M451 3283 H1784" stroke="#9dcfdb" stroke-width="2" fill="none"/>
+<text x="2702" y="3291" font-size="24" fill="#146984" font-weight="700" text-anchor="end">先发酵肉类取得氨，启动压缩机。空分产出的氮和氩可分别用于合成氨和复合制冷剂</text>
+<g id="node-4-ice">
+<rect x="66" y="3334" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-water_ice" x="381" y="3350"/>
+<text x="88" y="3370" font-size="20" fill="#496679" font-weight="700" text-anchor="start">月面资源</text>
+<text x="88" y="3410" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">月球水冰</text>
+<text x="88" y="3446" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">月海低地开采</text>
+</g>
+<g id="node-4-water">
+<rect x="516" y="3334" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="517" y="3351" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="831" y="3350"/>
+<text x="538" y="3370" font-size="20" fill="#146984" font-weight="700" text-anchor="start">挤压机</text>
+<text x="538" y="3410" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">水 1000</text>
+<text x="538" y="3446" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">月球水冰 ×1</text>
+</g>
+<g id="node-4-electro">
+<rect x="966" y="3334" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="967" y="3351" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1281" y="3350"/>
+<text x="988" y="3370" font-size="20" fill="#146984" font-weight="700" text-anchor="start">沉浸科技 · 电解</text>
+<text x="988" y="3410" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">氢 2000 + 氧 1000</text>
+<text x="988" y="3446" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">水 1000</text>
+</g>
+<g id="node-4-oxygen">
+<rect x="1416" y="3334" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="1417" y="3351" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-insulated_tank_front" x="1731" y="3350"/>
+<text x="1438" y="3370" font-size="20" fill="#146984" font-weight="700" text-anchor="start">隔热储罐</text>
+<text x="1438" y="3410" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">常温氧</text>
+<text x="1438" y="3446" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">接收电解或液空分离产出的氧</text>
+</g>
+<g id="node-4-fill">
+<rect x="1866" y="3334" width="386" height="132" rx="14" fill="#e5f5f8" stroke="#146984" stroke-width="3"/>
+<rect x="1867" y="3351" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-oxygen_tank" x="2181" y="3350"/>
+<text x="1888" y="3370" font-size="20" fill="#146984" font-weight="700" text-anchor="start">用途</text>
+<text x="1888" y="3410" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">上装 / 备用瓶充氧</text>
+<text x="1888" y="3446" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">手持航天服上装或氧气瓶右击储罐</text>
+</g>
+<g id="node-4-base">
+<rect x="2316" y="3334" width="386" height="132" rx="14" fill="#e5f5f8" stroke="#146984" stroke-width="3"/>
+<rect x="2317" y="3351" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-blower_supply" x="2631" y="3350"/>
+<text x="2338" y="3370" font-size="20" fill="#146984" font-weight="700" text-anchor="start">用途</text>
+<text x="2338" y="3410" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">月面基地供氧</text>
+<text x="2338" y="3446" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">送风机背面接常温氧，外沿接电</text>
+</g>
+<g id="node-4-bucket">
+<rect x="66" y="3514" width="386" height="132" rx="14" fill="#e5f5f8" stroke="#146984" stroke-width="3"/>
+<rect x="67" y="3531" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-bucket" x="381" y="3530"/>
+<text x="88" y="3550" font-size="20" fill="#146984" font-weight="700" text-anchor="start">工作台</text>
+<text x="88" y="3590" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">水桶</text>
+<text x="88" y="3626" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">月球水冰 + 空铁桶</text>
+</g>
+<g id="node-4-meat">
+<rect x="516" y="3514" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<text x="538" y="3550" font-size="20" fill="#496679" font-weight="700" text-anchor="start">启动原料</text>
+<text x="538" y="3590" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">肉类</text>
+<text x="538" y="3626" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">包括腐肉和部分鱼类</text>
+</g>
+<g id="node-4-ammonia">
+<rect x="966" y="3514" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="967" y="3531" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1281" y="3530"/>
+<text x="988" y="3550" font-size="20" fill="#146984" font-weight="700" text-anchor="start">发酵机</text>
+<text x="988" y="3590" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">氨 300</text>
+<text x="988" y="3626" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">肉类 ×1</text>
+</g>
+<g id="node-4-charge">
+<rect x="1416" y="3514" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="1417" y="3531" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1731" y="3530"/>
+<text x="1438" y="3550" font-size="20" fill="#146984" font-weight="700" text-anchor="start">冷媒槽 · 初装 300</text>
+<text x="1438" y="3590" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">压缩机制冷</text>
+<text x="1438" y="3626" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">氨逐档降温，复合制冷剂直达深冷</text>
+</g>
+<g id="node-4-ammonia2">
+<rect x="1866" y="3514" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="1867" y="3531" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="2181" y="3530"/>
+<text x="1888" y="3550" font-size="20" fill="#146984" font-weight="700" text-anchor="start">PE 反应釜 · 铁基催化</text>
+<text x="1888" y="3590" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">氨 200</text>
+<text x="1888" y="3626" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">氮 100 + 氢 300</text>
+</g>
+<g id="node-4-cool">
+<rect x="2316" y="3514" width="386" height="132" rx="14" fill="#e5f5f8" stroke="#146984" stroke-width="3"/>
+<rect x="2317" y="3531" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="2631" y="3530"/>
+<text x="2338" y="3550" font-size="20" fill="#146984" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="2338" y="3590" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">复合制冷剂 600</text>
+<text x="2338" y="3626" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">氨 500 + 氩 100</text>
+</g>
+<g id="node-4-air">
+<rect x="66" y="3694" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-drop" x="381" y="3710"/>
+<text x="88" y="3730" font-size="20" fill="#496679" font-weight="700" text-anchor="start">压缩机进气</text>
+<text x="88" y="3770" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">空气</text>
+<text x="88" y="3806" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">主世界环境进气或管道输入</text>
+</g>
+<g id="node-4-cold">
+<rect x="516" y="3694" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="517" y="3711" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="831" y="3710"/>
+<text x="538" y="3730" font-size="20" fill="#146984" font-weight="700" text-anchor="start">工业压缩机</text>
+<text x="538" y="3770" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">深冷空气</text>
+<text x="538" y="3806" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">装入氨或复合制冷剂后降温</text>
+</g>
+<g id="node-4-liq">
+<rect x="966" y="3694" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="967" y="3711" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1281" y="3710"/>
+<text x="988" y="3730" font-size="20" fill="#146984" font-weight="700" text-anchor="start">工业热交换机 · 液化</text>
+<text x="988" y="3770" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">液空 1000</text>
+<text x="988" y="3806" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">深冷空气 1000</text>
+</g>
+<g id="node-4-sep">
+<rect x="1416" y="3694" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="1417" y="3711" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1731" y="3710"/>
+<text x="1438" y="3730" font-size="20" fill="#146984" font-weight="700" text-anchor="start">工业热交换机</text>
+<text x="1438" y="3770" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">液空分离</text>
+<text x="1438" y="3806" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">每批处理液空 1000</text>
+</g>
+<g id="node-4-split">
+<rect x="1866" y="3694" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="1867" y="3711" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="2181" y="3710"/>
+<text x="1888" y="3730" font-size="20" fill="#146984" font-weight="700" text-anchor="start">同批产物 · 1 / 2</text>
+<text x="1888" y="3770" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">氮 750 + 氧 200</text>
+<text x="1888" y="3806" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">氮用于合成氨，氧用于供氧或氧化</text>
+</g>
+<g id="node-4-split2">
+<rect x="2316" y="3694" width="386" height="132" rx="14" fill="#ffffff" stroke="#9dcfdb" stroke-width="2"/>
+<rect x="2317" y="3711" width="6" height="98" rx="3" fill="#146984" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="2631" y="3710"/>
+<text x="2338" y="3730" font-size="20" fill="#146984" font-weight="700" text-anchor="start">同批产物 · 2 / 2</text>
+<text x="2338" y="3770" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">氩 10 + 二氧化碳 40</text>
+<text x="2338" y="3806" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">氩用于制冷，二氧化碳用于制燃料</text>
+</g>
+<rect x="66" y="3870" width="70" height="48" rx="9" fill="#ac4135" stroke="none" stroke-width="2"/>
+<text x="101" y="3904" font-size="29" fill="white" font-weight="700" text-anchor="middle">07</text>
+<text x="160" y="3907" font-size="37" fill="#122e42" font-weight="700" text-anchor="start">主船推进剂</text>
+<path d="M377 3895 H1712" stroke="#dfa395" stroke-width="2" fill="none"/>
+<text x="2702" y="3903" font-size="24" fill="#ac4135" font-weight="700" text-anchor="end">二氧化氮分成两路，分别进入氧化剂和燃料产线。两种推进剂从主船背面的加注口分开注入</text>
+<g id="node-5-in">
+<rect x="66" y="3946" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-drop" x="381" y="3962"/>
+<text x="88" y="3982" font-size="20" fill="#496679" font-weight="700" text-anchor="start">来自 06</text>
+<text x="88" y="4022" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">氨 + 氧</text>
+<text x="88" y="4058" font-size="20.2" fill="#2c4658" font-weight="400" text-anchor="start">氨来自发酵或合成，氧来自电解或空分</text>
+</g>
+<g id="node-5-no">
+<rect x="516" y="3946" width="386" height="132" rx="14" fill="#ffffff" stroke="#dfa395" stroke-width="2"/>
+<rect x="517" y="3963" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="831" y="3962"/>
+<text x="538" y="3982" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">PTFE 反应釜 · 铬基催化</text>
+<text x="538" y="4022" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">一氧化氮 400</text>
+<text x="538" y="4058" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">氨 400 + 氧 500，副产水 600</text>
+</g>
+<g id="node-5-no2">
+<rect x="966" y="3946" width="386" height="132" rx="14" fill="#ffffff" stroke="#dfa395" stroke-width="2"/>
+<rect x="967" y="3963" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1281" y="3962"/>
+<text x="988" y="3982" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">PTFE 反应釜</text>
+<text x="988" y="4022" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">二氧化氮 200</text>
+<text x="988" y="4058" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">一氧化氮 200 + 氧 100</text>
+</g>
+<g id="node-5-n2o4">
+<rect x="1416" y="3946" width="386" height="132" rx="14" fill="#feede8" stroke="#ac4135" stroke-width="3"/>
+<rect x="1417" y="3963" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1731" y="3962"/>
+<text x="1438" y="3982" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">PTFE 反应釜</text>
+<text x="1438" y="4022" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">四氧化二氮 100</text>
+<text x="1438" y="4058" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">二氧化氮 200</text>
+</g>
+<g id="node-5-ox">
+<rect x="1866" y="3946" width="386" height="132" rx="14" fill="#feede8" stroke="#ac4135" stroke-width="3"/>
+<rect x="1867" y="3963" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-insulated_tank_front" x="2181" y="3962"/>
+<text x="1888" y="3982" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">用途</text>
+<text x="1888" y="4022" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">主船氧化剂罐</text>
+<text x="1888" y="4058" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">加注四氧化二氮</text>
+</g>
+<g id="node-5-fuel">
+<rect x="2316" y="3946" width="386" height="132" rx="14" fill="#feede8" stroke="#ac4135" stroke-width="3"/>
+<rect x="2317" y="3963" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-insulated_tank_front" x="2631" y="3962"/>
+<text x="2338" y="3982" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">用途</text>
+<text x="2338" y="4022" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">主船燃料罐</text>
+<text x="2338" y="4058" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">加注偏二甲肼</text>
+</g>
+<g id="node-5-feed">
+<rect x="66" y="4126" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
+<use xlink:href="#i-drop" x="381" y="4142"/>
+<text x="88" y="4162" font-size="20" fill="#496679" font-weight="700" text-anchor="start">来自 06</text>
+<text x="88" y="4202" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">二氧化碳 + 氢</text>
+<text x="88" y="4238" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">液空分离供碳源，电解水供氢</text>
+</g>
+<g id="node-5-co">
+<rect x="516" y="4126" width="386" height="132" rx="14" fill="#ffffff" stroke="#dfa395" stroke-width="2"/>
+<rect x="517" y="4143" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="831" y="4142"/>
+<text x="538" y="4162" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="538" y="4202" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">一氧化碳 100</text>
+<text x="538" y="4238" font-size="20.4" fill="#2c4658" font-weight="400" text-anchor="start">二氧化碳 100 + 氢 100，副产水 100</text>
+</g>
+<g id="node-5-meth">
+<rect x="966" y="4126" width="386" height="132" rx="14" fill="#ffffff" stroke="#dfa395" stroke-width="2"/>
+<rect x="967" y="4143" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1281" y="4142"/>
+<text x="988" y="4162" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">PE 反应釜 · 铜基催化</text>
+<text x="988" y="4202" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">甲醇 100</text>
+<text x="988" y="4238" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">一氧化碳 100 + 氢 200</text>
+</g>
+<g id="node-5-dma">
+<rect x="1416" y="4126" width="386" height="132" rx="14" fill="#ffffff" stroke="#dfa395" stroke-width="2"/>
+<rect x="1417" y="4143" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="1731" y="4142"/>
+<text x="1438" y="4162" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">PE 反应釜</text>
+<text x="1438" y="4202" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">二甲胺 100</text>
+<text x="1438" y="4238" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">甲醇 200 + 氨 100，副产水 200</text>
+</g>
+<g id="node-5-ndma">
+<rect x="1866" y="4126" width="386" height="132" rx="14" fill="#ffffff" stroke="#dfa395" stroke-width="2"/>
+<rect x="1867" y="4143" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="2181" y="4142"/>
+<text x="1888" y="4162" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">PTFE 反应釜 · 副产硝酸 100</text>
+<text x="1888" y="4202" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">亚硝基二甲胺 100</text>
+<text x="1888" y="4238" font-size="20.1" fill="#2c4658" font-weight="400" text-anchor="start">二甲胺 100 + 二氧化氮 200 + 水 100</text>
+</g>
+<g id="node-5-udmh">
+<rect x="2316" y="4126" width="386" height="132" rx="14" fill="#feede8" stroke="#ac4135" stroke-width="3"/>
+<rect x="2317" y="4143" width="6" height="98" rx="3" fill="#ac4135" stroke="none" stroke-width="2"/>
+<use xlink:href="#i-drop" x="2631" y="4142"/>
+<text x="2338" y="4162" font-size="20" fill="#ac4135" font-weight="700" text-anchor="start">PTFE 反应釜 · 镍基催化</text>
+<text x="2338" y="4202" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">偏二甲肼 100</text>
+<text x="2338" y="4238" font-size="18.2" fill="#2c4658" font-weight="400" text-anchor="start">亚硝基二甲胺 100 + 氢 200，副产水 100</text>
+</g>
+<rect x="0" y="0" width="2768" height="222" rx="0" fill="#122e42" stroke="none" stroke-width="2"/>
+<text x="66" y="55" font-size="24" fill="#97dcd7" font-weight="700" text-anchor="start">IMMERSIVE   /   AERONAUTICS    ·    0.2.1beta     ·     MC 1.21.1</text>
+<text x="64" y="140" font-size="70" fill="#ffffff" font-weight="700" text-anchor="start">沉浸航空学</text>
+<text x="470" y="140" font-size="64" fill="#d5f0f5" font-weight="700" text-anchor="start">物品合成路线图</text>
+<text x="66" y="190" font-size="26" fill="#c9dce5" font-weight="400" text-anchor="start">沿箭头查找下游产物，框内末行列出用料或条件。跨区原料按编号查找。</text>
+<path d="M1260 69h65" stroke="#7ee3ce" stroke-width="5" /><path d="M1340 69l-19 -11v22Z" fill="#7ee3ce"/>
+<text x="1366" y="78" font-size="27" fill="white" font-weight="700" text-anchor="start">原料加工与合成</text>
+<path d="M1665 69h65" stroke="#c8d9e0" stroke-width="5" stroke-dasharray="10 7"/><path d="M1745 69l-19 -11v22Z" fill="#c8d9e0"/>
+<text x="1771" y="78" font-size="27" fill="white" font-weight="700" text-anchor="start">使用或供给</text>
+<text x="1260" y="137" font-size="25" fill="#e9f5fa" font-weight="400" text-anchor="start">× 表示物品件数，未标数量时为 1。流体数字单位为 mB。</text>
+<text x="1260" y="183" font-size="25" fill="#c9dce5" font-weight="400" text-anchor="start">用量按单批计算，下一步可能需要多批产物。</text>
+<g transform="translate(2470 108)" stroke-linecap="round" stroke-linejoin="round">
+<circle r="79" fill="none" stroke="#51768b" stroke-width="2" stroke-dasharray="3 8"/>
+<ellipse rx="191" ry="44" transform="rotate(-18)" fill="none" stroke="#6ba0ae" stroke-width="2"/>
+<path d="M-194 58h-46m23 -23v46M126 -61h26m-13 -13v26M95 61h26m-13 -13v26M-138 -54h20m-10 -10v20" stroke="#93dcd6" stroke-width="3"/>
+<g transform="rotate(38)">
+<path d="M-11 45L0 98L11 45" fill="#f3ba66"/>
+<path d="M-20 -6L-43 22V55L-19 38M20 -6L43 22V55L19 38" fill="#6cd5c7"/>
+<path d="M-20 38V-32Q-18 -62 0 -86Q18 -62 20 -32V38Z" fill="#e3f5f5"/>
+<path d="M-18 -42Q-12 -70 0 -86Q12 -70 18 -42Z" fill="#6cd5c7"/>
+<path d="M-21 21H21V31H-21Z" fill="#327589"/>
+<circle cy="-10" r="13" fill="#1d455a"/><circle cy="-10" r="9" fill="#67cabf"/>
+</g></g>
+<path d="M66 4308H2702" stroke="#bcd0db" stroke-width="2" fill="none"/>
+<text x="66" y="4360" font-size="24" fill="#496679" font-weight="400" text-anchor="start">按模组默认配方绘制，省略能耗、摆法与部分副产物。条件配方以当前整合包的 JEI 为准。</text>
+<text x="2702" y="4360" font-size="24" fill="#122e42" font-weight="700" text-anchor="end">沉浸航空学    /    0.2.1beta     ·     工业生产与装配</text>
+<path d="M1159 4078L1159 4102L2059 4102L2059 4115" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2509 4126L2509 4089" fill="none" stroke="#718493" stroke-width="4.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M1802 4012L1855 4012" fill="none" stroke="#718493" stroke-width="4.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M2252 4192L2305 4192" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 4192L1855 4192" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 4192L1405 4192" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 4192L955 4192" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 4192L505 4192" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 4012L1405 4012" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 4012L955 4012" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 4012L505 4012" fill="none" stroke="#ac4135" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1609 3646L1609 3670L709 3670L709 3683" fill="none" stroke="#718493" stroke-width="4.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M1609 3826L1609 3850L2509 3850L2509 3837" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1609 3466L1609 3490L2509 3490L2509 3477" fill="none" stroke="#718493" stroke-width="4.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M1802 3400L1855 3400" fill="none" stroke="#718493" stroke-width="4.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M2509 3694L2509 3657" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 3580L2305 3580" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2059 3694L2059 3657" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 3760L1855 3760" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 3760L1405 3760" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 3760L955 3760" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 3760L505 3760" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 3580L1405 3580" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 3580L955 3580" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M259 3466L259 3503" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 3400L1405 3400" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 3400L955 3400" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 3400L505 3400" fill="none" stroke="#146984" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 3148L2305 3148" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 3148L1855 3148" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 2968L2305 2968" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 2968L1855 2968" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 2788L2305 2788" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 2788L1855 2788" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 2608L2305 2608" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 2608L1855 2608" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 3148L955 3148" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 3148L505 3148" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 2968L955 2968" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 2968L505 2968" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 2788L955 2788" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 2788L505 2788" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 2608L955 2608" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 2608L505 2608" fill="none" stroke="#6550a0" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1866 2356L1813 2356" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2316 2356L2263 2356" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 2356L1405 2356" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 2356L955 2356" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M516 2356L463 2356" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 2176L2305 2176" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 2176L1855 2176" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 2176L1405 2176" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 2176L955 2176" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 2176L505 2176" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 1996L2305 1996" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1416 1996L1363 1996" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 1996L955 1996" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 1996L505 1996" fill="none" stroke="#995016" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2509 1630L2509 1667" fill="none" stroke="#718493" stroke-width="4.5" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M1363 1744L1405 1744" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 1564L1834 1564L1834 1744L1855 1744" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 1744L934 1744L934 1564L955 1564" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 1744L505 1744" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 1564L2305 1564" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 1564L1855 1564" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 1564L1405 1564" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 1564L955 1564" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 1564L505 1564" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1609 1270L1609 1307" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1159 1270L1159 1307" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 1384L505 1384" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 1384L2305 1384" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2509 1270L2509 1307" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 1204L2305 1204" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 1204L1855 1204" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 1204L1405 1204" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 1204L955 1204" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 1204L505 1204" fill="none" stroke="#067466" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 952L2305 952" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1609 838L1609 875" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 772L1855 772" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 952L934 952L934 772L955 772" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 952L955 952" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 952L505 952" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 772L955 772" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 772L505 772" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 592L2284 592L2284 772L2305 772" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 592L2305 592" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2059 478L2059 515" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1609 478L1609 515" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1159 478L1159 515" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 592L934 592L934 412L955 412" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 592L505 592" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M2252 412L2305 412" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1802 412L1855 412" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M1352 412L1405 412" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M902 412L955 412" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M452 412L505 412" fill="none" stroke="#176298" stroke-width="4.5" stroke-linejoin="round" />
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(516 412) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(966 412) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(1416 412) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(1866 412) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(2316 412) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(516 592) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(966 412) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(1159 526) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(1609 526) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(2059 526) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(2316 592) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(2316 772) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(516 772) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(966 772) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(516 952) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(966 952) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(966 772) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(1866 772) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(1609 886) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#176298" transform="translate(2316 952) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(516 1204) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(966 1204) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1416 1204) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1866 1204) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(2316 1204) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(2509 1318) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(2316 1384) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(516 1384) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1159 1318) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1609 1318) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(516 1564) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(966 1564) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1416 1564) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1866 1564) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(2316 1564) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(516 1744) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(966 1564) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1866 1744) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1416 1744) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#067466" transform="translate(1352 1744) rotate(180)"/>
+<path d="M0 0L-16 -9V9Z" fill="#718493" transform="translate(2509 1678) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(516 1996) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(966 1996) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(1352 1996) rotate(180)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(2316 1996) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(516 2176) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(966 2176) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(1416 2176) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(1866 2176) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(2316 2176) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(452 2356) rotate(180)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(966 2356) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(1416 2356) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(2252 2356) rotate(180)"/>
+<path d="M0 0L-16 -9V9Z" fill="#995016" transform="translate(1802 2356) rotate(180)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(516 2608) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(966 2608) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(516 2788) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(966 2788) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(516 2968) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(966 2968) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(516 3148) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(966 3148) rotate(0)"/>
+<path d="M934 2640v476" fill="none" stroke="#6550a0" stroke-width="4.5"/>
+<circle cx="934" cy="2788" r="6" fill="#6550a0"/>
+<circle cx="934" cy="2968" r="6" fill="#6550a0"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(1866 2608) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(2316 2608) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(1866 2788) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(2316 2788) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(1866 2968) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(2316 2968) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(1866 3148) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#6550a0" transform="translate(2316 3148) rotate(0)"/>
+<path d="M934 2640h20" stroke="#6550a0" stroke-width="4.5"/><path d="M966 2640l-16 -9v18Z" fill="#6550a0"/>
+<path d="M934 3116h20" stroke="#6550a0" stroke-width="4.5"/><path d="M966 3116l-16 -9v18Z" fill="#6550a0"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(516 3400) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(966 3400) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(1416 3400) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(259 3514) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(966 3580) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(1416 3580) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(516 3760) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(966 3760) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(1416 3760) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(1866 3760) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(2059 3646) rotate(-90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(2316 3580) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(2509 3646) rotate(-90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#718493" transform="translate(1866 3400) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#718493" transform="translate(2509 3466) rotate(-90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#146984" transform="translate(2509 3826) rotate(-90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#718493" transform="translate(709 3694) rotate(90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(516 4012) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(966 4012) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(1416 4012) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(516 4192) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(966 4192) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(1416 4192) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(1866 4192) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(2316 4192) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#718493" transform="translate(1866 4012) rotate(0)"/>
+<path d="M0 0L-16 -9V9Z" fill="#718493" transform="translate(2509 4078) rotate(-90)"/>
+<path d="M0 0L-16 -9V9Z" fill="#ac4135" transform="translate(2059 4126) rotate(90)"/>
+</svg>

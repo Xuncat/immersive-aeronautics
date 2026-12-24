@@ -1,0 +1,15 @@
+[server]
+[01:38:08] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE login surfaceA level=ResourceKey[minecraft:dimension / minecraft:overworld] ride=true seat=false pos=(255.5, 166.65883333333335, -240.5)
+[01:38:08] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE laterite center=[94572, 92645] radius=30 depletion=38 oreSamples=362/4096
+[01:38:08] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE existing veins=224 ilmenite=11
+[01:38:08] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=30 dim=minecraft:overworld player=(255.5, 167.08333333333334, -240.5) ride=true gravity=0.08 seat=false
+[01:38:10] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=60 dim=minecraft:overworld player=(255.5, 178.73333333333335, -240.5) ride=true gravity=0.08 seat=false
+[01:38:11] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=90 dim=minecraft:overworld player=(255.5, 188.28333333333333, -240.5) ride=true gravity=0.08 seat=false
+[01:38:13] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=120 dim=immersive_aeronautics:moon player=(255.5, 110.0, -240.5) ride=false gravity=0.08 seat=true
+[01:38:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=150 dim=immersive_aeronautics:moon player=(255.5, 110.0, -240.5) ride=false gravity=0.08 seat=true
+[01:38:16] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=180 dim=immersive_aeronautics:moon player=(255.5, 110.0, -240.5) ride=false gravity=0.08 seat=true
+[01:38:17] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=210 dim=immersive_aeronautics:moon player=(255.5, 110.0, -240.5) ride=false gravity=0.08 seat=true
+BUILD SUCCESSFUL in 53s
+[client]
+[01:38:08] [Render thread/INFO] [immersive_aeronautics/]: JEI registered 2 compression, 4 heat exchange and 12 reaction recipes
+BUILD SUCCESSFUL in 38s

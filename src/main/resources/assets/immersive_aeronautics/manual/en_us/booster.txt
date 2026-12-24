@@ -1,0 +1,7 @@
+Secondary Rocket Engine
+Better in pairs
+A loaded Main Rocket needs a little help getting off the pad. Fit one engine on each side, even for a test flight.<np>
+Each 4×12×6 engine takes 140 blocks. Align the bases, facing and centres with the main hull. Both pairs of engineering blocks on layers 5 and 9 must touch the hull latches. Mirror the second engine.<br>
+Use the Engineer's Hammer on each Aviation Redstone Engineering Block. Sneak and right-click the control with an empty hand to switch it on or off. Check both mounts at the console. The Main Rocket supplies the fuel.<np>
+Halfway through the climb both engines detach and return to the pad as building blocks. Don't turn the launch site into a warehouse just yet. They'll have to wait if you block their way back!<br>
+Lifting off from the Moon is an easier affair. The Main Rocket can manage the trip home on its own.

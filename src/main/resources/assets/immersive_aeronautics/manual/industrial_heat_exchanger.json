@@ -1,0 +1,6 @@
+{
+  "start": {
+    "type": "multiblock",
+    "name": "immersive_aeronautics:multiblocks/workshop_layout_exchanger"
+  }
+}

@@ -1,0 +1,8 @@
+Space Suit
+Some air to go
+Your new chestplate comes with an oxygen cylinder. Unfortunately, the cylinder has to be empty when you fit it. Pay a visit to the oxygen tank before boarding!<np>
+Each piece needs a Pressure Suit Liner. Weave four pieces of Aerospace Fabric or Aramid Fabric on the <link;immersive_aeronautics:industrial_loom;Industrial Loom>. Add insulation, PTFE plates and chemical-resistant seals.<br>
+Two alloy plates around a PTFE plate give two composite panels. Make six panels. Use one each for helmet and boots and two each for chest and legs. Fit a sealed visor to the helmet and a plain, unnamed empty cylinder to the chestplate.<np>
+Fill an Insulated Tank with ambient oxygen from air separation or electrolysis. Right-click it with the chestplate or a cylinder. Already wearing the suit? Sneak and use both empty hands.<br>
+Wear all four pieces. The suit draws on its own tank first, then cylinders in your inventory and offhand. Each 1000 mB lasts 200 seconds by default. The gauges warn you at 150 mB combined.<np>
+Even inside a <link;immersive_aeronautics:lunar_habitat;lunar habitat>, keep your helmet on until the green Habitat oxygen indicator appears.

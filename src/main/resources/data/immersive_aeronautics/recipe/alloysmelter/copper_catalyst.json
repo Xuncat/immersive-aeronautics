@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:alloysmelter/copper_catalyst",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:alloy"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:alloy",
+  "input0": {"item": "immersive_aeronautics:copper_catalyst_precursor"},
+  "input1": {"item": "minecraft:brick"},
+  "result": {"id": "immersive_aeronautics:copper_catalyst", "count": 1}
+}

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_hydrofluoric_acid",
+      "materials": [
+        {"kind": "fluid", "value": "immersivetechnology:sulfuric_acid"}
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "items": [
+    {
+      "item": "minecraft:glowstone",
+      "count": 1
+    }
+  ],
+  "inputs": [
+    {
+      "fluid": "immersivetechnology:sulfuric_acid",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:hydrofluoric_acid",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 20,
+  "energy": 256,
+  "lining": "pe"
+}

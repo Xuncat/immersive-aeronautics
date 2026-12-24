@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "extracting=false,facing=north": { "model": "immersive_aeronautics:block/blower" },
+    "extracting=false,facing=east": { "model": "immersive_aeronautics:block/blower", "y": 90 },
+    "extracting=false,facing=south": { "model": "immersive_aeronautics:block/blower", "y": 180 },
+    "extracting=false,facing=west": { "model": "immersive_aeronautics:block/blower", "y": 270 },
+    "extracting=true,facing=north": { "model": "immersive_aeronautics:block/blower_extract" },
+    "extracting=true,facing=east": { "model": "immersive_aeronautics:block/blower_extract", "y": 90 },
+    "extracting=true,facing=south": { "model": "immersive_aeronautics:block/blower_extract", "y": 180 },
+    "extracting=true,facing=west": { "model": "immersive_aeronautics:block/blower_extract", "y": 270 }
+  }
+}

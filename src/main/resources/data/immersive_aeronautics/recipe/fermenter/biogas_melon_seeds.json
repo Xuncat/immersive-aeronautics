@@ -1,0 +1,11 @@
+{
+  "type": "immersiveengineering:fermenter",
+  "energy": 6400,
+  "fluid": {
+    "amount": 100,
+    "id": "immersive_aeronautics:biogas"
+  },
+  "input": {
+    "item": "minecraft:melon_seeds"
+  }
+}

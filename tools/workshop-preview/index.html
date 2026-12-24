@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沉浸航空 · 工业设备造型预览</title>
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 44 36" width="46" height="38" aria-hidden="true"><path d="M1 8h32l-5 6H8zm9 9h16l-5 6h-5zm9 9 17-21h7L21 33z" fill="currentColor"/></svg><strong>沉浸航空</strong><span>工业设备造型预览</span></div>
+  <nav class="tabs" aria-label="查看模式">
+    <button id="solo">单机</button><button id="all">六机总览</button>
+  </nav>
+</header>
+<section id="detail">
+  <div class="toolbar">
+    <div class="heading"><i id="no"></i><h1></h1><span id="size" title="建议占地，宽 × 深 × 高"></span></div>
+    <div class="modes">
+      <button id="compare">现版对照</button>
+      <button id="clay">素模</button>
+      <button id="parts">部件</button>
+      <button id="flows">接口与分槽</button>
+    </div>
+  </div>
+  <div id="stage">
+    <figure id="old" hidden><img alt="现版游戏截图"><figcaption>现版 · 实机原图</figcaption></figure>
+    <section id="model">
+      <div class="tag">新方案 <b> / </b> <span id="finish">材质预览</span></div>
+      <div id="view"><canvas id="hero" aria-label="拖动旋转，滚轮缩放，按住 Shift 拖动平移" tabindex="0"></canvas><div id="points"></div></div>
+      <div class="controls">
+        <div class="views"><button data-cam="0">斜视</button><button data-cam="1">正面</button><button data-cam="2">左侧</button><button data-cam="3">右侧</button><button data-cam="4">背面</button><button data-cam="5">顶部</button></div>
+        <div class="zoom"><button id="out" aria-label="缩小">−</button><button id="reset" title="复位">100%</button><button id="in" aria-label="放大">＋</button></div>
+      </div>
+    </section>
+    <aside id="panel" hidden></aside>
+  </div>
+  <div class="caption"><h2 id="focus"></h2><span id="note"></span><small>拖动旋转　滚轮缩放　双击复位</small></div>
+  <nav id="tray" aria-label="六台设备"></nav>
+</section>
+<section id="gallery" hidden></section>
+<footer><span>方案草图　/　仅供造型与布局审阅</span><span>尺寸按宽 × 深 × 高标注，单位为方块</span></footer>
+</main>
+<script src="render.js"></script>
+<script src="parts.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

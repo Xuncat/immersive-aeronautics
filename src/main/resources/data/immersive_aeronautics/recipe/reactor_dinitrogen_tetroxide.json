@@ -1,0 +1,21 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:nitrogen_dioxide",
+      "amount": 200,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:dinitrogen_tetroxide",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 24,
+  "energy": 320,
+  "lining": "ptfe"
+}

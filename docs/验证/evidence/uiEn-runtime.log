@@ -1,0 +1,44 @@
+[server]
+[09:05:04] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE login uiEn
+[09:05:06] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE open TANK menu=InventoryMenu slots=46
+[09:05:09] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE open COMPRESSOR menu=MachineMenu slots=0
+[09:05:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE after clicks enabled=false ambient=true
+[09:05:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE open HEAT_EXCHANGER menu=MachineMenu slots=0
+[09:05:18] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE blocked mask 2
+[09:05:18] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE open REACTOR menu=MachineMenu slots=43
+[09:05:23] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE recipe selected immersive_aeronautics:reactor_ammonia
+[09:05:23] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE seat true
+[09:05:24] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE open SPACECRAFT menu=MachineMenu slots=0
+[09:05:28] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE flight in progress true
+[09:05:35] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE moon panel seat=true fuel=1050
+[09:05:35] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE open SPACECRAFT menu=MachineMenu slots=0
+[09:05:39] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE after return ResourceKey[minecraft:dimension / minecraft:overworld] seat=false fuel=1050
+BUILD SUCCESSFUL in 1m 29s
+[client]
+[09:05:04] [Render thread/INFO] [immersive_aeronautics/]: JEI registered 2 compression, 4 heat exchange and 12 reaction recipes
+[09:05:07] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-tank.png
+[09:05:09] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE panel COMPRESSOR 226x144 slots 0
+[09:05:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE button 43 110 true
+[09:05:11] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-compressor.png
+[09:05:12] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE button 133 14 true
+[09:05:13] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-paused.png
+[09:05:14] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE panel HEAT_EXCHANGER 226x144 slots 0
+[09:05:16] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-exchanger.png
+[09:05:17] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-tooltip.png
+[09:05:18] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE panel REACTOR 226x233 slots 43
+[09:05:19] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-auto.png
+[09:05:19] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE button 154 111 true
+[09:05:21] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-reactor.png
+[09:05:24] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE panel SPACECRAFT 226x144 slots 0
+[09:05:25] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-cockpit.png
+[09:05:26] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE button 125 126 true
+[09:05:35] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE panel SPACECRAFT 226x144 slots 0
+[09:05:36] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-moon.png
+[09:05:37] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE button 66 126 true
+[09:05:38] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE JEI air_separation count=4
+[09:05:39] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-air.png
+[09:05:40] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE JEI reaction count=12
+[09:05:42] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-reaction.png
+[09:05:42] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE JEI compression count=2
+[09:05:44] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE uiEn Saved screenshot as uiEn-chill.png
+BUILD SUCCESSFUL in 1m 15s

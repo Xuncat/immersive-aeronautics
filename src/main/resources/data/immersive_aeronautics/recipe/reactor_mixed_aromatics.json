@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_mixed_aromatics",
+      "materials": [
+        {
+          "kind": "fluid",
+          "value": "immersivepetroleum:naphtha"
+        },
+        {
+          "kind": "fluid",
+          "value": "immersivetechnology:hydrogen"
+        },
+        {
+          "kind": "item_tag",
+          "value": "immersive_aeronautics:reforming_catalysts"
+        }
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "lining": "pe",
+  "inputs": [
+    {
+      "fluid": "immersivepetroleum:naphtha",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:mixed_aromatics",
+      "amount": 600
+    },
+    {
+      "fluid": "immersivetechnology:hydrogen",
+      "amount": 300
+    }
+  ],
+  "catalyst": {
+    "tag": "immersive_aeronautics:reforming_catalysts"
+  },
+  "time": 120,
+  "energy": 256
+}

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:molten_polyethylene_from_ethylene",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:refinery"},
+        {"kind": "item_tag", "value": "c:plates/nickel"},
+        {"kind": "fluid_tag", "value": "immersive_aeronautics:ethylene"}
+      ]
+    }
+  ],
+  "type":"immersiveengineering:refinery",
+  "input0":{"amount":1000,"tag":"immersive_aeronautics:ethylene"},
+  "catalyst":{"tag":"c:plates/nickel"},
+  "result":{"amount":1000,"id":"immersive_aeronautics:molten_polyethylene"},
+  "time":80,
+  "energy":256
+}

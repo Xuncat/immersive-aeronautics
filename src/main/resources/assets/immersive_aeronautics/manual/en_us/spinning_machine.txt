@@ -1,0 +1,8 @@
+Spinning Machine
+Spinning a yarn
+Polyethylene hardens into a rather solid block in the Bottling Machine. Run it through a spinneret while it's still molten and you can draw it out into a very long, fine thread.<np>
+Arrange the 37 blocks as shown (5×3×3) with the belt running to the right. Use the Engineer's Hammer on the middle Redstone Engineering Block on the second layer of the left side. Supply power at the back and molten polyethylene at the bottom rear of the left side.<br>
+The filament is cooled in air, drawn out and wound onto a spool. Each spool takes 250 mB and 80 ticks at 64 FE/t. Collect it from the machine or let the belt carry it away.<np>
+Aramid is wet spun. Stop the machine with redstone and draw off any remaining polyethylene with a bucket at the inlet. Connect the spinning dope from a <link;immersive_aeronautics:chemical_reactor_ptfe;PTFE Reactor>. Each 250 mB sets into fibres which are drawn and wound into two bundles in 100 ticks at 96 FE/t.<br>
+Line up the rear outlet on the right with the centre of the <link;immersive_aeronautics:industrial_loom;Industrial Loom>'s left side to feed it directly.<np>
+The feed usually determines what gets spun. A recipe button appears only if there's a choice or you've already locked a recipe. Click through the choices while idle to return to automatic selection.

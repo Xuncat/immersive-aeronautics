@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "TPT",
+    " T "
+  ],
+  "key": {
+    "S": {
+      "item": "immersive_aeronautics:chemical_resistant_seal"
+    },
+    "P": {
+      "item": "immersive_aeronautics:plate_ptfe"
+    },
+    "T": {
+      "item": "immersive_aeronautics:ingot_titanium"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:oxygen_tank"
+  }
+}

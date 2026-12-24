@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "immersive_aeronautics:block/engine_block",
+    "top": "immersive_aeronautics:block/engine_block_top",
+    "bottom": "immersive_aeronautics:block/engine_block_bottom"
+  }
+}

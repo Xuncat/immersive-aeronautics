@@ -1,0 +1,16 @@
+refinery-part tick=2 original=34 restored=0 air=17 formed=17 drops=1 entities=1
+fermenter-part tick=2 original=19 restored=0 air=16 formed=3 drops=1 entities=1
+fermenter-part-sneak tick=2 original=19 restored=18 air=1 formed=0 drops=1 entities=1
+crusher-part tick=2 original=38 restored=0 air=17 formed=21 drops=1 entities=1
+fermenter-master tick=2 original=19 restored=0 air=16 formed=3 drops=1 entities=1
+refinery-part tick=30 original=34 restored=0 air=34 formed=0 drops=34 entities=17
+refinery-part extraVsTemplate={} clicked=Block{immersiveengineering:light_engineering}
+fermenter-part tick=30 original=19 restored=0 air=19 formed=0 drops=19 entities=13
+fermenter-part extraVsTemplate={} clicked=Block{immersiveengineering:light_engineering}
+fermenter-part-sneak tick=30 original=19 restored=18 air=1 formed=0 drops=1 entities=1
+fermenter-part-sneak extraVsTemplate=skip clicked=Block{immersiveengineering:light_engineering}
+crusher-part tick=30 original=38 restored=0 air=38 formed=0 drops=38 entities=18
+crusher-part extraVsTemplate={} clicked=Block{immersiveengineering:light_engineering}
+fermenter-master tick=30 original=19 restored=0 air=19 formed=0 drops=19 entities=13
+fermenter-master extraVsTemplate={} clicked=Block{minecraft:cauldron}
+[08:37:42] [Server thread/INFO] [minecraft/GameTestServer]: All 141 required tests passed :)

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "h": {
+      "tag": "c:ingots/heat_resistant_alloy"
+    },
+    "m": {
+      "tag": "c:dusts/molybdenum"
+    },
+    "s": {
+      "item": "immersive_aeronautics:chemical_resistant_seal"
+    }
+  },
+  "pattern": [
+    " h ",
+    "hmh",
+    " s "
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersive_aeronautics:engine_block"
+  }
+}

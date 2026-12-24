@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_nitric_oxide",
+      "materials": [
+        {"kind": "item_tag", "value": "immersive_aeronautics:oxidation_catalysts"}
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:ammonia",
+      "amount": 400,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersive_aeronautics:oxygen",
+      "amount": 500,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:nitrogen_monoxide",
+      "amount": 400,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 600,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 32,
+  "energy": 384,
+  "lining": "ptfe",
+  "catalyst": {
+    "tag": "immersive_aeronautics:oxidation_catalysts"
+  }
+}

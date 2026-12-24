@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:arcfurnace/alloy_aerospace",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:arc_furnace"},
+        {"kind": "item_tag", "value": "c:dusts/vanadium"},
+        {"kind": "item_tag", "value": "c:ingots/aluminum"},
+        {"kind": "item_tag", "value": "c:ingots/titanium"},
+        {"kind": "item_tag", "value": "c:ingots/aerospace_alloy"},
+        {"kind": "item_tag", "value": "c:slag"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:arc_furnace",
+  "additives": [
+    {
+      "tag": "c:dusts/vanadium"
+    },
+    {
+      "tag": "c:ingots/aluminum"
+    }
+  ],
+  "energy": 102400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/titanium"
+    },
+    "count": 4
+  },
+  "results": [
+    {
+      "basePredicate": {
+        "tag": "c:ingots/aerospace_alloy"
+      },
+      "count": 4
+    }
+  ],
+  "slag": {
+    "tag": "c:slag"
+  },
+  "time": 200
+}

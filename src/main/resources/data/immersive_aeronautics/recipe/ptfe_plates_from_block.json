@@ -1,0 +1,5 @@
+{
+  "type":"minecraft:crafting_shapeless",
+  "ingredients":[{"item":"immersive_aeronautics:ptfe"}],
+  "result":{"id":"immersive_aeronautics:plate_ptfe","count":4}
+}

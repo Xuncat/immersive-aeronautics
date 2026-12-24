@@ -1,0 +1,261 @@
+plugins {
+	id 'java-library'
+	id 'maven-publish'
+	id 'net.neoforged.moddev' version '2.0.150'
+	id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+sourceSets.main.resources {
+	// 数据生成器产出的资源
+	srcDir('src/generated/resources')
+
+	// 开发期资源不打进成品
+	exclude("**/*.bbmodel")                 // BlockBench 工程文件
+	exclude("src/generated/**/.cache")      // datagen 缓存
+}
+
+// 复用已验证环境的仓库入口；只改下载主机，保留 releases/mojang-meta 路径。
+// 可用 -Pneoforged_maven_host=maven.neoforged.net 切回官方主机。
+def neoForgedMavenHost = providers.gradleProperty('neoforged_maven_host').getOrElse('maven.neoforged.net')
+repositories.withType(MavenArtifactRepository).configureEach { repo ->
+	if (repo.url.host == 'maven.neoforged.net') {
+		repo.url = uri(repo.url.toString().replace('maven.neoforged.net', neoForgedMavenHost))
+	}
+}
+
+repositories {
+	maven {
+		name = 'JEI'
+		url = 'https://maven.blamejared.com'
+		content { includeGroup 'mezz.jei' }
+	}
+	// 沉浸工程与沉浸原油发布在 CurseForge maven 上
+	maven {
+		name = 'CurseForge'
+		url = 'https://www.cursemaven.com'
+		content {
+			includeGroup 'curse.maven'
+		}
+	}
+	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+		content {
+			includeGroup 'maven.modrinth'
+		}
+	}
+}
+
+base {
+	archivesName = mod_id
+}
+
+// 1.21.1 的 Mojang 发行版是 Java 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+	version = project.neo_version
+
+	parchment {
+		mappingsVersion = project.parchment_mappings_version
+		minecraftVersion = project.parchment_minecraft_version
+	}
+
+	runs {
+		client {
+			client()
+			gameDirectory = file('run/client')
+			if (providers.gradleProperty('rocket_fixture_world').isPresent()) {
+				programArguments.addAll '--quickPlaySingleplayer', providers.gradleProperty('rocket_fixture_world').get()
+			}
+			// 本地加载验收可用 -Psmoke_server=127.0.0.1:端口自动连接测试服。
+			if (providers.gradleProperty('smoke_server').isPresent()) {
+				programArguments.addAll '--quickPlayMultiplayer', providers.gradleProperty('smoke_server').get()
+			}
+			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+		}
+
+		server {
+			server()
+			gameDirectory = file(providers.gradleProperty('rocket_fixture_dir').getOrElse('run/server'))
+			if (providers.gradleProperty('rocket_fixture').isPresent()) {
+				systemProperty 'ia.rocketFixture', providers.gradleProperty('rocket_fixture').get()
+			}
+			programArgument '--nogui'
+			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+		}
+
+		gameTestServer {
+			type = 'gameTestServer'
+			gameDirectory = file('run/gametest')
+			systemProperty 'ia.textileFixtures', file('src/test/textile-pack/data/ia_test/recipe').absolutePath
+			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+		}
+		data {
+			data()
+			programArguments.addAll '--mod', project.mod_id, '--all',
+					'--output', file('src/generated/resources/').getAbsolutePath(),
+					'--existing', file('src/main/resources/').getAbsolutePath()
+		}
+
+		configureEach {
+			if (providers.gradleProperty('factory_smoke').isPresent()) {
+				systemProperty 'ia.factorySmoke', providers.gradleProperty('factory_smoke').get()
+				systemProperty 'ia.factorySmokeReload', String.valueOf(providers.gradleProperty('factory_smoke').get() == 'reload')
+			}
+			if (name == 'client' && !providers.gradleProperty('client_debug').isPresent()) {
+				logLevel = org.slf4j.event.Level.INFO
+			} else {
+				systemProperty 'forge.logging.markers', 'REGISTRIES'
+				logLevel = org.slf4j.event.Level.DEBUG
+			}
+		}
+	}
+
+	mods {
+		"${mod_id}" {
+			sourceSet(sourceSets.main)
+		}
+	}
+}
+
+configurations {
+	runtimeClasspath.extendsFrom localRuntime
+}
+
+// 默认逐个复用锁定版本的本地包，缺失时保留 Maven 坐标。显式指定目录时仍严格检查。
+def devRuntimeMods = providers.gradleProperty('dev_runtime_mods')
+def runtimeDir = file(devRuntimeMods.getOrElse('run/dependencies'))
+def runtimeMod = { String coordinate, String jarName ->
+	def jarFile = new File(runtimeDir, jarName)
+	if (jarFile.isFile()) return files(jarFile)
+	if (devRuntimeMods.isPresent()) throw new GradleException('缺少本地运行依赖: ' + jarFile)
+	return coordinate
+}
+
+dependencies {
+	// 沉浸工程（Immersive Engineering）—— 编译期需要它的 API
+	implementation ie_artifact
+	// JEI discovers the plugin on clients only. The server and ordinary clients do not require it.
+	def jeiVersion = '19.76.1.484'
+	def jeiJar = new File(runtimeDir, "jei-1.21.1-neoforge-${jeiVersion}.jar")
+	compileOnly(jeiJar.isFile() ? files(jeiJar) : "mezz.jei:jei-1.21.1-common-api:${jeiVersion}")
+	if (providers.gradleProperty('with_jei').isPresent()) {
+		def configJar = new File(runtimeDir, 'mezz_config-1.21.1-neoforge-0.7.1-standalone.jar')
+		if (jeiJar.isFile() && configJar.isFile()) {
+			localRuntime files(jeiJar, configJar)
+		} else if (devRuntimeMods.isPresent()) {
+			throw new GradleException('缺少本地运行依赖: ' + (jeiJar.isFile() ? configJar : jeiJar))
+		} else {
+			localRuntime "mezz.jei:jei-1.21.1-neoforge:${jeiVersion}"
+		}
+	}
+
+	// 沉浸原油（Immersive Petroleum）—— 硫磺粉、石油气、石蜡、沥青
+	localRuntime runtimeMod(ip_artifact, "ImmersivePetroleum-${minecraft_version}-${ip_version}.jar")
+
+	// 沉浸科技（Immersive Technology）—— 硫酸、氢、二氧化碳、硝酸、氯
+	localRuntime runtimeMod(it_artifact, "MCT-ImmersiveTechnology-${minecraft_version}-${it_version}.jar")
+
+	// 沉浸汇流（Immersive Convergence）—— 沉浸科技的硬依赖，共享 API
+	implementation runtimeMod(ic_artifact, "ImmersiveConvergence-${minecraft_version}-${ic_version}.jar")
+}
+
+// Development tests and smoke automation remain available to run configurations, not the release JAR.
+tasks.named('jar', Jar).configure {
+	exclude 'com/immersiveaeronautics/gametest/**'
+	exclude 'com/immersiveaeronautics/client/FactoryClientSmoke*'
+	exclude 'data/immersive_aeronautics/structure/empty.nbt'
+	exclude 'data/immersive_aeronautics/structure/line_lab.nbt'
+	// Keep historical layouts available to offline comparison tools only.
+	['industrial_compressor', 'industrial_heat_exchanger', 'industrial_loom', 'spinning_machine',
+	 'chemical_reactor_pe', 'chemical_reactor_ptfe', 'workshop_compressor', 'workshop_exchanger',
+	 'workshop_spinner', 'workshop_loom', 'workshop_reactor_pe', 'workshop_reactor_ptfe'].each { name ->
+		exclude "data/immersive_aeronautics/structure/multiblocks/${name}.nbt"
+	}
+}
+
+// 发版与合并前必须过。GameTest 失败时 runGameTestServer 以非零退出码结束，会把这里拖红。
+// 刻意不挂到 check 上：它要起一个真实服务端（约 40 秒），挂在 check 会把每次编译都拖慢。
+tasks.register('gateTests') {
+	group = 'verification'
+	description = '跑全部 GameTest（真实服务端），失败即红；发版前必须通过'
+	dependsOn 'runGameTestServer'
+}
+
+// 构建前静态检查：tools/check_*.py 全跑一遍（断链 / 资源引用 / 语言表 / 数据引用），
+// 任一失败就让 check 红。这些错法的共同点是「编译过、游戏照进、日志不响」，
+// 所以只能靠机器拦。没装 Python 时明确抛错，不许静默跳过。
+def pythonExe = providers.environmentVariable('PYTHON').getOrElse('python')
+tasks.register('checkStatic', Exec) {
+	group = 'verification'
+	description = '跑 tools/check_all.py，失败即中止'
+	workingDir = projectDir
+	environment 'PYTHONIOENCODING', 'utf-8'
+	commandLine pythonExe, 'tools/check_all.py'
+	doFirst {
+		try {
+			new ProcessBuilder(pythonExe, '--version').start().waitFor()
+		} catch (Exception ignored) {
+			throw new GradleException("构建前检查需要 python，但没找到可执行的 '" + pythonExe + "'。装 Python 3 或设 PYTHON 环境变量。")
+		}
+	}
+}
+tasks.named('check') { dependsOn 'checkStatic' }
+
+// 把 src/main/templates 里的 ${} 占位符展开成真正的 mods.toml
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+	// NeoForge accepts every version when the dependency has no versionRange field.
+	def rangeLine = { String property ->
+		providers.gradleProperty(property)
+				.map { range -> "versionRange=\"${range}\"".toString() }
+				.getOrElse('')
+	}
+	var replaceProperties = [
+			minecraft_version      : minecraft_version,
+			minecraft_version_range: minecraft_version_range,
+			neo_version            : neo_version,
+			loader_version_range   : loader_version_range,
+			mod_id                 : mod_id,
+			mod_name               : mod_name,
+			mod_license            : mod_license,
+			mod_version            : mod_version,
+			ie_version_range_line  : rangeLine('ie_version_range'),
+			ip_version_range_line  : rangeLine('ip_version_range'),
+			it_version_range_line  : rangeLine('it_version_range'),
+			ic_version_range_line  : rangeLine('ic_version_range'),
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from "src/main/templates"
+	into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+publishing {
+	publications {
+		register('mavenJava', MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+		maven {
+			url "file://${project.projectDir}/repo"
+		}
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+idea {
+	module {
+		downloadSources = true
+		downloadJavadoc = true
+	}
+}

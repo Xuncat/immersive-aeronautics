@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    " A ",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:sheetmetals/aerospace_alloy"
+    },
+    "A": {
+      "tag": "c:ingots/aerospace_alloy"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:aviation_frame"
+  }
+}

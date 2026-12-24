@@ -1,0 +1,7 @@
+trial=0 n=96 shift=false remain=23 assembled=23 drops=1 damage=1
+trial=0 n=97 shift=false remain=15 assembled=15 drops=1 damage=1
+trial=0 n=98 shift=false remain=7 assembled=7 drops=1 damage=1
+trial=0 n=99 shift=false remain=0 assembled=0 drops=1 damage=1
+trial=0 n=147 shift=false remain=0 assembled=0 drops=32 damage=1
+trial=1 n=96 shift=true remain=31 assembled=0 drops=1 damage=1
+trial=1 n=147 shift=true remain=31 assembled=0 drops=1 damage=1

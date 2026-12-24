@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " L ",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "immersive_aeronautics:composite_plating"
+    },
+    "L": {
+      "item": "immersive_aeronautics:suit_liner"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:space_leggings"
+  }
+}

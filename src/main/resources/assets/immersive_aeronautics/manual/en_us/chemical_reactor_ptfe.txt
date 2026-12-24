@@ -1,0 +1,9 @@
+PTFE Reactor
+A tougher lining
+Even polyethylene has its limits. Use PTFE for all eight lining blocks on layers two and three. Mixed linings won't work. The vessel now handles the old recipes, aramid spinning dope and rocket propellants.<np>
+Build the same 4×4×3 structure (48 blocks) as for the <link;immersive_aeronautics:chemical_reactor_pe;PE Reactor>. Use the Engineer's Hammer on the front right Redstone Engineering Block on layer two. Connect power at the top right. Items travel from left to right. The gold slot holds a reusable catalyst.<br>
+The blue inlet sorts fluids into separate 16-bucket tanks. To swap the fluid connections, finish the batch, empty the tanks and tap the desired outlet with the hammer.<np>
+Nitrogen dioxide alone forms dinitrogen tetroxide, the oxidizer for the Main Rocket. For fuel, add dimethylamine and water first or the nitrogen dioxide may react before they arrive!<br>
+You can also hold the reactor idle with redstone while filling it. The reaction using more kinds of ingredients takes precedence. Removing a required ingredient or catalyst resets progress.<np>
+Aramid spinning dope needs no catalyst. Feed 600 mB of mixed aromatics, 200 mB of ambient ammonia and 200 mB of Immersive Technology sulfuric acid through the blue inlet. After 160 ticks at 256 FE/t you'll have a bucket of dope.<br>
+Pipe it straight to the <link;immersive_aeronautics:spinning_machine;Spinning Machine> or carry it over in a Reinforced Coated Bucket.

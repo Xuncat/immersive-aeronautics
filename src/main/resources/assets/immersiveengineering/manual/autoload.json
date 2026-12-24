@@ -1,0 +1,60 @@
+{
+  "autoload_priority": 6,
+  "immersive_aeronautics:aeronautics": {
+    "category_weight": 110,
+    "entry_list": [
+      {
+        "source": "immersive_aeronautics:start",
+        "weight": 0
+      },
+      {
+        "source": "immersive_aeronautics:utilities",
+        "weight": 1
+      },
+      {
+        "source": "immersive_aeronautics:tank_overflow",
+        "weight": 2
+      },
+      {
+        "source": "immersive_aeronautics:industrial_compressor",
+        "weight": 3
+      },
+      {
+        "source": "immersive_aeronautics:industrial_heat_exchanger",
+        "weight": 4
+      },
+      {
+        "source": "immersive_aeronautics:chemical_reactor_pe",
+        "weight": 5
+      },
+      {
+        "source": "immersive_aeronautics:chemical_reactor_ptfe",
+        "weight": 6
+      },
+      {
+        "source": "immersive_aeronautics:spinning_machine",
+        "weight": 7
+      },
+      {
+        "source": "immersive_aeronautics:industrial_loom",
+        "weight": 8
+      },
+      {
+        "source": "immersive_aeronautics:spacecraft",
+        "weight": 9
+      },
+      {
+        "source": "immersive_aeronautics:booster",
+        "weight": 10
+      },
+      {
+        "source": "immersive_aeronautics:space_suit",
+        "weight": 11
+      },
+      {
+        "source": "immersive_aeronautics:lunar_habitat",
+        "weight": 12
+      }
+    ]
+  }
+}

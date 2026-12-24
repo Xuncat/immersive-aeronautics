@@ -1,0 +1,9 @@
+Insulated Tank Overflow
+Letting off steam
+For every bucket of oxygen you separate from air, you'll have to find room for nearly four buckets of nitrogen. If all you need is a little nitrogen for making ammonia, you can save yourself a fair bit of sheetmetal.<np>
+Pipe the nitrogen into the side of an Insulated Tank and connect the bottom to the reactor. Tap the blue ring on top twice with your Engineer's Hammer. It'll turn orange, then red. Leave the red end free. It won't take a pipe.<br>
+The first 12 buckets stay in the tank. Only further deliveries escape through the red end. Draw off a bucket and the next bucketful goes straight into storage. The vent can never empty the tank.<np>
+Right-click either end with the hammer to cycle through blue for input, orange for automatic output, red for overflow and an unmarked, closed end. To reach the underside, sneak while clicking the top. The four sides always work in both directions.<br>
+Only fluid that can mix with the stored contents can overflow. Pouring from a bucket never wastes any fluid.<np>
+Gases escape in puffs of coloured smoke and liquids drip away. Don't bother putting a bucket underneath, anything vented is gone for good!<br>
+A redstone signal shuts off both venting and automatic output. Once the tank fills up, the supply pipe will have to wait.

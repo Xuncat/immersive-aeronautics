@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "immersive_aeronautics:block/industrial_heat_exchanger_top",
+    "east": "immersive_aeronautics:block/industrial_heat_exchanger_side",
+    "north": "immersive_aeronautics:block/industrial_heat_exchanger_front",
+    "particle": "immersive_aeronautics:block/industrial_heat_exchanger_side",
+    "south": "immersive_aeronautics:block/industrial_heat_exchanger_top",
+    "up": "immersive_aeronautics:block/industrial_heat_exchanger_top",
+    "west": "immersive_aeronautics:block/industrial_heat_exchanger_side"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "immersive_aeronautics:block/ptfe",
+    "top": "immersive_aeronautics:block/ptfe_top",
+    "bottom": "immersive_aeronautics:block/ptfe_bottom"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GFG"
+  ],
+  "key": {
+    "G": {
+      "item": "immersive_aeronautics:gasket"
+    },
+    "F": {
+      "item": "immersive_aeronautics:glass_fiber"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:sealed_vent"
+  }
+}

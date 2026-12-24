@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "GSG",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "immersive_aeronautics:insulating_liner"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "immersive_aeronautics:tank_shell"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:insulated_tank",
+    "count": 4
+  }
+}

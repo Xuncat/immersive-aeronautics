@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:crafting/mesh_ladder",
+      "materials": [
+        {
+          "kind": "item",
+          "value": "immersiveengineering:metal_ladder_none"
+        },
+        {
+          "kind": "item",
+          "value": "immersiveengineering:metal_ladder_steel"
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "M",
+    "L"
+  ],
+  "key": {
+    "M": {
+      "item": "immersive_aeronautics:steel_mesh"
+    },
+    "L": {
+      "item": "immersiveengineering:metal_ladder_none"
+    }
+  },
+  "result": {
+    "id": "immersiveengineering:metal_ladder_steel",
+    "count": 3
+  }
+}

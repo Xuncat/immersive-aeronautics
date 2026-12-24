@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "tag": "c:plates/aerospace_alloy"
+    },
+    {
+      "tag": "c:plates/aerospace_alloy"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersive_aeronautics:reinforced_coated_bucket"
+  }
+}

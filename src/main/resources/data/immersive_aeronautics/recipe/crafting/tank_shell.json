@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    " G ",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "immersiveengineering:sheetmetal_steel"
+    },
+    "G": {
+      "item": "immersive_aeronautics:gasket"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:tank_shell"
+  }
+}

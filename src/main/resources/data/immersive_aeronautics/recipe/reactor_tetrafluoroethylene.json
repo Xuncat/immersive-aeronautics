@@ -1,0 +1,26 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:hydrofluoric_acid",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersive_aeronautics:biogas",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:tetrafluoroethylene",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 20,
+  "energy": 256,
+  "lining": "pe"
+}

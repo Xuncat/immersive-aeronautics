@@ -1,0 +1,24 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "time": 10,
+  "energy": 12,
+  "results": [],
+  "inputs": [],
+  "machine": "industrial_loom",
+  "items": [
+    {
+      "tag": "minecraft:wool",
+      "count": 2
+    },
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "item_results": [
+    {
+      "item": "immersiveengineering:hemp_fabric",
+      "count": 1
+    }
+  ]
+}

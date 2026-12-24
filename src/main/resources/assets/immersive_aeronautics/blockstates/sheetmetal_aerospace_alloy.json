@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "immersive_aeronautics:block/sheetmetal_aerospace_alloy"
+    }
+  }
+}

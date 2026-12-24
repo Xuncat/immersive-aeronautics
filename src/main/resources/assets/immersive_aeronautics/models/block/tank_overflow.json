@@ -1,0 +1,6 @@
+{
+  "parent": "immersive_aeronautics:block/tank_ring",
+  "textures": {
+    "mark": "minecraft:block/red_concrete"
+  }
+}

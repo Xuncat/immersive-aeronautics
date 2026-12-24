@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "p": {
+      "item": "immersive_aeronautics:plate_engineering_plastic"
+    }
+  },
+  "pattern": [
+    "p p",
+    "p p"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersive_aeronautics:plastic_bucket"
+  }
+}

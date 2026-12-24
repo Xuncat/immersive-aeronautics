@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:arcfurnace/ilmenite_ore",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:arc_furnace"},
+        {"kind": "item", "value": "immersiveengineering:coal_coke"},
+        {"kind": "item_tag", "value": "c:ores/titanium"},
+        {"kind": "item_tag", "value": "c:ingots/titanium"},
+        {"kind": "item_tag", "value": "c:slag"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:arc_furnace",
+  "additives": [
+    {
+      "item": "immersiveengineering:coal_coke"
+    }
+  ],
+  "energy": 102400,
+  "input": {
+    "tag": "c:ores/titanium"
+  },
+  "results": [
+    {
+      "basePredicate": {
+        "tag": "c:ingots/titanium"
+      },
+      "count": 2
+    }
+  ],
+  "slag": {
+    "tag": "c:slag"
+  },
+  "time": 200
+}

@@ -1,0 +1,29 @@
+# gradle
+.gradle/
+build/
+out/
+
+# neoforge
+run/
+run-data/
+src/generated/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# python（tools/check_*.py 的字节码缓存，不进库）
+__pycache__/
+*.pyc
+
+# misc
+*.log
+!docs/验证/evidence/*.log
+.DS_Store

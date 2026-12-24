@@ -1,0 +1,15 @@
+[21:39:13] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE set look route=6 clock=235 yaw=225.0
+[21:39:14] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE check look route=6 clock=244 player=225.0 camera=225.0
+[21:39:14] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE cabin free-look after launch
+[21:39:25] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-coast.png
+[21:39:48] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为loading-moon.png
+[21:39:48] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为loading-moon-moving.png
+[21:39:49] [IO-Worker-1/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-arrival.png
+[21:39:51] [IO-Worker-5/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-entry.png
+[21:39:54] [IO-Worker-5/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-reentry-cabin.png
+[21:39:57] [IO-Worker-5/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-levelled.png
+[21:40:00] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-landing.png
+[21:40:02] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE round trip restored hull and charged fuel once
+[21:40:04] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE original camera restored
+[21:40:04] [IO-Worker-5/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为home-restored.png
+BUILD SUCCESSFUL in 1m 18s

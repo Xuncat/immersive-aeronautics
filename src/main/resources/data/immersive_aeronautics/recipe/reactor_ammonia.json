@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_ammonia",
+      "materials": [
+        {"kind": "fluid", "value": "immersivetechnology:hydrogen"},
+        {"kind": "item_tag", "value": "immersive_aeronautics:ammonia_catalysts"}
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:nitrogen",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersivetechnology:hydrogen",
+      "amount": 300,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:ammonia",
+      "amount": 200,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 20,
+  "energy": 256,
+  "catalyst": {
+    "tag": "immersive_aeronautics:ammonia_catalysts"
+  },
+  "lining": "pe"
+}

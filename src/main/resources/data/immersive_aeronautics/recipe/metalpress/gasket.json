@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:metalpress/gasket",
+      "materials": [
+        {
+          "kind": "serializer",
+          "value": "immersiveengineering:metal_press"
+        }
+      ]
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "item": "immersive_aeronautics:plate_engineering_plastic"
+  },
+  "mold": "immersive_aeronautics:mold_seal",
+  "result": {
+    "basePredicate": {
+      "item": "immersive_aeronautics:gasket"
+    },
+    "count": 3
+  }
+}

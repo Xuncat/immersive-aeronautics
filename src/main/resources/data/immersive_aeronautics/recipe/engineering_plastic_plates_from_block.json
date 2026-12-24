@@ -1,0 +1,5 @@
+{
+  "type":"minecraft:crafting_shapeless",
+  "ingredients":[{"item":"immersive_aeronautics:engineering_plastic"}],
+  "result":{"id":"immersive_aeronautics:plate_engineering_plastic","count":4}
+}

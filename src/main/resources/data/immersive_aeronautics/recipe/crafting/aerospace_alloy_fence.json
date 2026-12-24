@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ipi",
+    "ipi"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:ingots/aerospace_alloy"
+    },
+    "p": {
+      "tag": "c:plates/aerospace_alloy"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:aerospace_alloy_fence",
+    "count": 6
+  }
+}

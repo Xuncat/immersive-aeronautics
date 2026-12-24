@@ -1,0 +1,20 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "time": 10,
+  "energy": 12,
+  "results": [],
+  "inputs": [
+    {
+      "tag": "minecraft:water",
+      "amount": 250,
+      "temperature": "cool"
+    }
+  ],
+  "machine": "spinning_machine",
+  "item_results": [
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ]
+}

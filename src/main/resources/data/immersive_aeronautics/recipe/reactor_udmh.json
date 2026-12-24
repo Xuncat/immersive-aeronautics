@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_udmh",
+      "materials": [
+        {"kind": "fluid", "value": "immersivetechnology:hydrogen"},
+        {"kind": "item_tag", "value": "immersive_aeronautics:hydrogenation_catalysts"}
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:nitrosodimethylamine",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersivetechnology:hydrogen",
+      "amount": 200,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:udmh",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 32,
+  "energy": 384,
+  "lining": "ptfe",
+  "catalyst": {
+    "tag": "immersive_aeronautics:hydrogenation_catalysts"
+  }
+}

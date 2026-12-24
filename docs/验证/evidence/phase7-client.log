@@ -1,0 +1,7 @@
+[21:27:36] [Render thread/INFO] [immersive_aeronautics/]: STAGE_precheck JEI=20 missing=40 names=[空气, 液空, 氮, 氧, 氩, 一氧化碳, 甲醇, 氨, 二甲胺, 四氧化二氮, 二甲肼, 亚硝基二甲胺, 沼气, 氢氟酸, 四氟乙烯, 乙烯, 熔融聚乙烯, 熔融聚四氟乙烯, 一氧化氮, 二氧化氮]
+[21:27:38] [IO-Worker-1/INFO] [immersive_aeronautics/]: STAGE_precheck 已将截图保存为precheck-jei.png
+Calculating task graph as configuration cache cannot be reused because the set of Gradle properties has changed: the value of 'stage_jei' was changed.
+[21:34:04] [IO-Worker-1/INFO] [immersive_aeronautics/]: STAGE_phase7 已将截图保存为phase7-world.png
+[21:34:05] [Render thread/INFO] [immersive_aeronautics/]: STAGE_phase7 JEI=20 missing=0 names=[空气, 液空, 氮, 氧, 氩, 一氧化碳, 甲醇, 氨, 二甲胺, 四氧化二氮, 二甲肼, 亚硝基二甲胺, 沼气, 氢氟酸, 四氟乙烯, 乙烯, 熔融聚乙烯, 熔融聚四氟乙烯, 一氧化氮, 二氧化氮]
+[21:34:07] [IO-Worker-1/INFO] [immersive_aeronautics/]: STAGE_phase7 已将截图保存为phase7-jei.png
+[21:34:09] [IO-Worker-1/INFO] [immersive_aeronautics/]: STAGE_phase7 已将截图保存为phase7-items.png

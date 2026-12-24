@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:crafting/insulating_liner",
+      "materials": [
+        {"kind": "item", "value": "immersivepetroleum:bitumen"}
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "immersive_aeronautics:glass_fiber"
+    },
+    {
+      "item": "immersive_aeronautics:glass_fiber"
+    },
+    {
+      "item": "immersivepetroleum:bitumen"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "immersive_aeronautics:insulating_liner"
+  }
+}

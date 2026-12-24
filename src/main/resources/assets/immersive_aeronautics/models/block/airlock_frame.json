@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "immersive_aeronautics:block/airlock_frame"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 4], "to": [2, 16, 12],
+      "faces": {
+        "north": { "texture": "#particle" },
+        "south": { "texture": "#particle" },
+        "west":  { "texture": "#particle", "cullface": "west" },
+        "east":  { "texture": "#particle" },
+        "up":    { "texture": "#particle", "cullface": "up" },
+        "down":  { "texture": "#particle", "cullface": "down" }
+      }
+    },
+    {
+      "from": [14, 0, 4], "to": [16, 16, 12],
+      "faces": {
+        "north": { "texture": "#particle" },
+        "south": { "texture": "#particle" },
+        "east":  { "texture": "#particle", "cullface": "east" },
+        "west":  { "texture": "#particle" },
+        "up":    { "texture": "#particle", "cullface": "up" },
+        "down":  { "texture": "#particle", "cullface": "down" }
+      }
+    }
+  ]
+}

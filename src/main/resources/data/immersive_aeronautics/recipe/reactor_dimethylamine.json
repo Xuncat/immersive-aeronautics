@@ -1,0 +1,31 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:methanol",
+      "amount": 200,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersive_aeronautics:ammonia",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:dimethylamine",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 200,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 20,
+  "energy": 256,
+  "lining": "pe"
+}

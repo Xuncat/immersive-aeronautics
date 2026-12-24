@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "VIC"
+  ],
+  "key": {
+    "V": {
+      "item": "immersive_aeronautics:sealed_vent"
+    },
+    "I": {
+      "item": "immersive_aeronautics:steel_impeller"
+    },
+    "C": {
+      "item": "immersiveengineering:coil_lv"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:blower"
+  }
+}

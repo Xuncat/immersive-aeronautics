@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "immersive_aeronautics:regolith",
+    "immersive_aeronautics:water_ice",
+    "immersive_aeronautics:mare_basalt",
+    "immersive_aeronautics:anorthosite",
+    "immersive_aeronautics:insulated_tank",
+    "immersive_aeronautics:blower",
+    "immersive_aeronautics:industrial_compressor",
+    "immersive_aeronautics:industrial_heat_exchanger",
+    "immersive_aeronautics:chemical_reactor",
+    "immersive_aeronautics:spinning_machine",
+    "immersive_aeronautics:industrial_loom",
+    "immersive_aeronautics:engineering_plastic",
+    "immersive_aeronautics:ptfe",
+    "immersive_aeronautics:formed_part",
+    "immersive_aeronautics:spacecraft",
+    "immersive_aeronautics:ilmenite_ore",
+    "immersive_aeronautics:deepslate_ilmenite_ore",
+    "immersive_aeronautics:aerospace_alloy_fence",
+    "immersive_aeronautics:sheetmetal_aerospace_alloy",
+    "immersive_aeronautics:cabin_wall",
+    "immersive_aeronautics:airlock_door",
+    "immersive_aeronautics:reinforced_aviation_glass",
+    "immersive_aeronautics:aviation_engineering",
+    "immersive_aeronautics:aviation_rs_engineering",
+    "immersive_aeronautics:engine_block",
+    "immersive_aeronautics:gas_nozzle"
+  ]
+}

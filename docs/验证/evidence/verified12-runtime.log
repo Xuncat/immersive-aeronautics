@@ -1,0 +1,22 @@
+[05:36:06] [Render thread/INFO] [immersive_aeronautics/]: JEI registered 2 compression, 4 heat exchange and 12 reaction recipes
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream minecraft:crafting entries=21
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream minecraft:tag_recipes/fluid entries=21
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream minecraft:tag_recipes/item entries=1
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersiveengineering:alloy entries=1
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersiveengineering:arc_furnace entries=3
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersiveengineering:bottling_machine entries=4
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersiveengineering:fermenter entries=6
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersiveengineering:metal_press entries=1
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersiveengineering:refinery entries=1
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersivepetroleum:cokerunit entries=0
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE matched immersive_aeronautics:ethylene_from_petroleum_gas -> immersivepetroleum:distillation by recipe instance
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersivepetroleum:distillation entries=1
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersivepetroleum:hydrotreater entries=0
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE matched immersive_aeronautics:electrolyze_water -> immersivetechnology:electrolytic_crucible_battery by recipe instance
+[05:36:10] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE upstream immersivetechnology:electrolytic_crucible_battery entries=1
+[05:36:18] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE click MutableBlockPos{x=239, y=127, z=-230} BLOCK SUCCESS
+[05:36:19] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE locked client {immersivepetroleum:projector_settings=>SettingsRecord[multiblock=com.immersiveaeronautics.multiblock.SpacecraftMultiblock@2b881ccd, pos=BlockPos{x=235, y=128, z=-230}, mode=PROJECTION, rotation=CLOCKWISE_90, isMirrored=true, isPlaced=false]}
+[05:36:23] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE JEI air_separation count=4
+[05:36:27] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE JEI compression count=2
+BUILD SUCCESSFUL in 1m 1s
+BUILD SUCCESSFUL in 1m 16s

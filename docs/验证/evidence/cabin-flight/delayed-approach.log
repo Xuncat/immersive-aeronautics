@@ -1,0 +1,30 @@
+[21:35:29] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE formed immersive_aeronautics:multiblocks/spacecraft
+[21:35:29] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE formed immersive_aeronautics:multiblocks/booster
+[21:35:29] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE formed immersive_aeronautics:multiblocks/booster
+[21:35:29] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE two real boosters attached
+[21:35:29] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE pilot seated
+[21:35:33] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE Earth departure accepted
+[21:35:35] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-countdown.png
+[21:35:39] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-liftoff.png
+[21:35:44] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-ascent-cabin.png
+[21:35:45] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE cabin free-look after launch
+[21:35:57] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-coast.png
+[21:36:19] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为loading-moon.png
+[21:36:20] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为loading-moon-moving.png
+[21:36:49] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE approach remains held beyond the old 30 second timeout
+[21:36:52] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-arrival.png
+[21:36:55] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-entry.png
+[21:36:57] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-reentry-cabin.png
+[21:37:00] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-levelled.png
+[21:37:03] [IO-Worker-4/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-landing.png
+[21:37:05] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE Moon landing restored seat and hull
+[21:37:08] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE Moon return accepted
+[21:37:10] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-countdown.png
+[21:37:14] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-liftoff.png
+[21:37:19] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-ascent-cabin.png
+[21:37:20] [Render thread/ERROR] [ne.ne.bu.EventBus/EVENTBUS]: Exception caught during firing event: CABIN_SMOKE cabin free-look after launch
+java.lang.IllegalStateException: CABIN_SMOKE cabin free-look after launch
+java.lang.IllegalStateException: CABIN_SMOKE cabin free-look after launch
+java.lang.IllegalStateException: CABIN_SMOKE cabin free-look after launch
+FAILURE: Build failed with an exception.
+BUILD FAILED in 2m 26s

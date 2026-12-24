@@ -1,0 +1,8 @@
+Industrial Heat Exchanger
+What's in a bucket of air?
+There's quite a bit of nitrogen in the way of anyone after the oxygen in air. Two trips through the Heat Exchanger will separate the two, with a little argon and carbon dioxide to spare.<np>
+Build the 7×3×3 structure as shown (60 blocks). Face the long side and use the Engineer's Hammer on the Redstone Engineering Block in the right front foot. Power connects at the back near the right end. The inlet on the left holds 8 buckets. Products leave on the right.<np>
+The blue connection at the back takes cryogenic ammonia or cryogenic Compound Refrigerant. Each batch returns 100 mB of the same refrigerant at ambient temperature through the orange connection. Leave a block between the pipes or they'll join up!<br>
+Run the return pipe to the gas inlet of a compressor and pipe the chilled gas back. A full return line will stop the machine.<np>
+Each pass cools the feed by one temperature tier. A bucket of air already at cryogenic temperature condenses into a bucket of liquid air. Pass this through once more for 750 mB of nitrogen, 200 mB of oxygen, 10 mB of argon and 40 mB of carbon dioxide.<br>
+Fit a Fluid Router to the outlet and give each gas somewhere to go. If the machine stops with the oxygen tank still half empty, have a look at the <link;immersive_aeronautics:tank_overflow;nitrogen tank>.

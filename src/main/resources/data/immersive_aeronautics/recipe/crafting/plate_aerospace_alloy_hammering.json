@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:crafting/plate_aerospace_alloy_hammering",
+      "materials": [
+        {
+          "kind": "item",
+          "value": "immersiveengineering:hammer"
+        },
+        {
+          "kind": "item_tag",
+          "value": "c:ingots/aerospace_alloy"
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/aerospace_alloy"
+    },
+    {
+      "item": "immersiveengineering:hammer"
+    }
+  ],
+  "result": {
+    "id": "immersive_aeronautics:plate_aerospace_alloy"
+  }
+}

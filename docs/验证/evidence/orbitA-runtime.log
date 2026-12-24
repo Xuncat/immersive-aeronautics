@@ -1,0 +1,13 @@
+[server]
+[01:37:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE login orbitA level=ResourceKey[minecraft:dimension / minecraft:overworld] ride=false seat=false pos=(240.0, 139.0, -219.0)
+[01:37:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE laterite center=[94572, 92645] radius=30 depletion=38 oreSamples=362/4096
+[01:37:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE existing veins=224 ilmenite=11
+[01:37:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=30 dim=minecraft:overworld player=(240.0, 139.0, -219.0) ride=false gravity=0.08 seat=false
+[01:37:15] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=60 dim=minecraft:overworld player=(240.0, 139.0, -219.0) ride=false gravity=0.08 seat=false
+[01:37:17] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=90 dim=minecraft:overworld player=(240.0, 139.0, -219.0) ride=false gravity=0.08 seat=false
+[01:37:17] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE seat=true depart=true
+[01:37:18] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=120 dim=minecraft:overworld player=(255.5, 158.15, -240.5) ride=true gravity=0.08 seat=false
+BUILD SUCCESSFUL in 59s
+[client]
+[01:37:14] [Render thread/INFO] [immersive_aeronautics/]: JEI registered 2 compression, 4 heat exchange and 12 reaction recipes
+BUILD SUCCESSFUL in 45s

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:bottling_ptfe_block",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:bottling_machine"},
+        {"kind": "item", "value": "immersiveengineering:mold_packing_4"},
+        {"kind": "fluid_tag", "value": "immersive_aeronautics:molten_ptfe"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:bottling_machine",
+  "fluid": {
+    "tag": "immersive_aeronautics:molten_ptfe",
+    "amount": 4000
+  },
+  "inputs": [
+    {
+      "item": "immersiveengineering:mold_packing_4"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "immersive_aeronautics:ptfe"
+    },
+    {
+      "id": "immersiveengineering:mold_packing_4"
+    }
+  ]
+}

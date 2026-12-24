@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "immersive_aeronautics:block/spinning_machine"
+    },
+    "facing=east": {
+      "model": "immersive_aeronautics:block/spinning_machine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "immersive_aeronautics:block/spinning_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "immersive_aeronautics:block/spinning_machine",
+      "y": 270
+    }
+  }
+}

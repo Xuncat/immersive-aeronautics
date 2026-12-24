@@ -1,0 +1,20 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "industrial_loom",
+  "inputs": [],
+  "results": [],
+  "items": [
+    {
+      "item": "immersive_aeronautics:aramid_fiber",
+      "count": 2
+    }
+  ],
+  "item_results": [
+    {
+      "item": "immersive_aeronautics:aramid_fabric",
+      "count": 1
+    }
+  ],
+  "time": 100,
+  "energy": 80
+}

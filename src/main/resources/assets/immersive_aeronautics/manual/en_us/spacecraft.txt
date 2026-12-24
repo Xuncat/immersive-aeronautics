@@ -1,0 +1,11 @@
+Main Rocket
+Save some for the trip home!
+Allow 6×32×10 blocks for the hull (804 blocks), 14 across with both <link;immersive_aeronautics:booster;Secondary Rocket Engines> fitted.<np>
+Build the hatch and fins as shown. On layer 16, look in through the hatch. Place two empty, unsealed treated wood crates along the right wall, one behind the other. Keep the middle 2×2 clear.<br>
+Use the Engineer's Hammer on the Aviation Redstone Engineering Block above the hatch. Either half of the orange-striped locker opens the 54-slot hold. Cargo travels with you and drops out on dismantling.<np>
+Connect dinitrogen tetroxide and UDMH to their respective blue inlets on the second layer at the back. Each tank holds 80 buckets. Right-click either inlet with an empty hand to check it. A comparator reads the lower of the two levels. The higher that reading, the faster the climb.<np>
+A test flight uses 8 buckets of each propellant by default. The rocket climbs 48 blocks and lands again. A trip to the Moon uses 24 buckets of each, and coming home takes another 24. Unless you've arranged to refuel on the Moon, put at least 48 buckets in each tank before leaving!<np>
+Keep the launch pad and air above it clear for your return. With the seat empty, sneak and right-click the redstone control with an empty hand to switch the rocket on or off. Remove any stop signal.<br>
+Open the hatch with an empty hand. Use the frame to close it. Right-click the seat, then the console. Only the pilot can select a route. Hover over it for shortages and flight time.<np>
+Ignition follows the countdown. Press Esc when prompted in an outside view to stay inside for the rest of the trip. Watch the heat shield gauge as the hull shakes on re-entry.<br>
+Once down, tap Sneak to stand. The Moon has a sixth of the usual gravity and no air. Put on your <link;immersive_aeronautics:space_suit;Space Suit> and check your oxygen before leaving. To fly home, sit down and select the return trip.

@@ -1,0 +1,24 @@
+[server]
+[10:15:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE login panel14
+[10:15:15] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE verified immersive_aeronautics:multiblocks/spacecraft master=BlockPos{x=323, y=143, z=-225} facing=south mirrored=false
+[10:15:15] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=315, y=136, z=-225} facing=south mirrored=false
+[10:15:15] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE verified immersive_aeronautics:multiblocks/industrial_compressor master=BlockPos{x=304, y=131, z=-216} facing=south mirrored=false
+[10:15:15] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE verified immersive_aeronautics:multiblocks/industrial_heat_exchanger master=BlockPos{x=310, y=131, z=-217} facing=south mirrored=false
+[10:15:15] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE verified immersive_aeronautics:multiblocks/chemical_reactor_pe master=BlockPos{x=316, y=131, z=-216} facing=south mirrored=false
+[10:15:15] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE verified immersive_aeronautics:multiblocks/chemical_reactor_ptfe master=BlockPos{x=321, y=131, z=-216} facing=south mirrored=false
+[10:15:15] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE verified immersive_aeronautics:multiblocks/industrial_compressor master=BlockPos{x=332, y=131, z=-211} facing=west mirrored=true
+[10:15:19] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE open true
+[10:15:21] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE close true
+BUILD SUCCESSFUL in 1m 14s
+[client]
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite hatch found=true 32x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite redstone found=true 16x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite mount found=true 16x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite compressor found=true 16x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite exchanger found=true 16x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite reactor found=true 16x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite fan found=true 16x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite vent found=true 16x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite power found=true 16x16
+[10:15:16] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE sprite level found=true 16x16
+BUILD SUCCESSFUL in 1m 3s

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {"from": [3, 16, 3], "to": [13, 16.02, 4], "faces": {"up": {"texture": "#mark", "cullface": "up"}}},
+    {"from": [3, 16, 12], "to": [13, 16.02, 13], "faces": {"up": {"texture": "#mark", "cullface": "up"}}},
+    {"from": [3, 16, 4], "to": [4, 16.02, 12], "faces": {"up": {"texture": "#mark", "cullface": "up"}}},
+    {"from": [12, 16, 4], "to": [13, 16.02, 12], "faces": {"up": {"texture": "#mark", "cullface": "up"}}}
+  ]
+}

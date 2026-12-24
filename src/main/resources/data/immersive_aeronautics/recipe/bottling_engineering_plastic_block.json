@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:bottling_engineering_plastic_block",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:bottling_machine"},
+        {"kind": "item", "value": "immersiveengineering:mold_packing_4"},
+        {"kind": "fluid_tag", "value": "immersive_aeronautics:molten_polyethylene"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:bottling_machine",
+  "fluid": {
+    "tag": "immersive_aeronautics:molten_polyethylene",
+    "amount": 4000
+  },
+  "inputs": [
+    {
+      "item": "immersiveengineering:mold_packing_4"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "immersive_aeronautics:engineering_plastic"
+    },
+    {
+      "id": "immersiveengineering:mold_packing_4"
+    }
+  ]
+}

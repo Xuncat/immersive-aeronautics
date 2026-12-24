@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:weaving/hemp_fabric",
+      "materials": [
+        {
+          "kind": "item_tag",
+          "value": "c:fiber_hemp"
+        },
+        {
+          "kind": "item",
+          "value": "immersiveengineering:hemp_fabric"
+        }
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "industrial_loom",
+  "inputs": [],
+  "results": [],
+  "items": [
+    {
+      "tag": "c:fiber_hemp",
+      "count": 6
+    }
+  ],
+  "item_results": [
+    {
+      "item": "immersiveengineering:hemp_fabric",
+      "count": 1
+    }
+  ],
+  "time": 60,
+  "energy": 48
+}

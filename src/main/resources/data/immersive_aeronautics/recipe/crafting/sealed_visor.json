@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "immersive_aeronautics:chemical_resistant_seal"
+    },
+    "G": {
+      "item": "immersive_aeronautics:reinforced_aviation_glass"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:sealed_visor"
+  }
+}

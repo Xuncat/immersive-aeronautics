@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "immersive_aeronautics:air",
+    "immersive_aeronautics:nitrogen",
+    "immersive_aeronautics:oxygen",
+    "immersive_aeronautics:argon",
+    "immersive_aeronautics:carbon_monoxide",
+    "immersive_aeronautics:ammonia",
+    "immersive_aeronautics:dimethylamine",
+    "immersive_aeronautics:biogas",
+    "immersive_aeronautics:tetrafluoroethylene",
+    "immersive_aeronautics:ethylene",
+    "immersive_aeronautics:nitrogen_monoxide",
+    "immersive_aeronautics:nitrogen_dioxide",
+    {
+      "id": "immersivetechnology:hydrogen",
+      "required": false
+    },
+    {
+      "id": "immersivetechnology:carbon_dioxide",
+      "required": false
+    },
+    {
+      "id": "immersivetechnology:chlorine",
+      "required": false
+    },
+    {
+      "id": "immersivepetroleum:petroleum_gas",
+      "required": false
+    }
+  ]
+}

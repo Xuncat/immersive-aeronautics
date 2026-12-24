@@ -1,0 +1,6 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "pattern":["PP","PP"],
+  "key":{"P":{"item":"immersive_aeronautics:plate_engineering_plastic"}},
+  "result":{"id":"immersive_aeronautics:engineering_plastic"}
+}

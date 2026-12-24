@@ -1,0 +1,13 @@
+[02:04:57] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE environment12 已将截图保存为environment12-landscape.png
+BUILD SUCCESSFUL in 1m 1s
+[02:04:54] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE initial dimension=minecraft:overworld health=20.0 gravity=0.1 modifiers=1 elapsed=0 dead=false
+[02:04:59] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE creative dimension=immersive_aeronautics:moon health=20.0 gravity=0.016666666666666663 modifiers=2 elapsed=0 dead=false
+[02:05:05] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE spectator dimension=immersive_aeronautics:moon health=20.0 gravity=0.016666666666666663 modifiers=2 elapsed=0 dead=false
+[02:05:10] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE adventure dimension=immersive_aeronautics:moon health=19.0 gravity=0.016666666666666663 modifiers=2 elapsed=11 dead=false
+[02:05:11] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE external_exit dimension=minecraft:overworld health=19.0 gravity=0.1 modifiers=1 elapsed=0 dead=false
+[02:05:16] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE post_484 dimension=immersive_aeronautics:moon health=1.0 gravity=0.016666666666666663 modifiers=2 elapsed=99 dead=false
+[02:05:17] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE post_490 dimension=immersive_aeronautics:moon health=0.0 gravity=0.1 modifiers=1 elapsed=0 dead=true
+[02:05:17] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE respawn dimension=minecraft:overworld health=20.0 gravity=0.08 modifiers=0 elapsed=0 dead=false
+[02:05:18] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE post_510 dimension=minecraft:overworld health=20.0 gravity=0.08 modifiers=0 elapsed=0 dead=false
+[02:05:19] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE post_539 dimension=minecraft:overworld health=20.0 gravity=0.08 modifiers=0 elapsed=0 dead=false
+BUILD SUCCESSFUL in 1m 20s

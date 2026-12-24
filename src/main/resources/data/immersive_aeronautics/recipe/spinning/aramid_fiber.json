@@ -1,0 +1,19 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "spinning_machine",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:aramid_spinning_dope",
+      "amount": 250
+    }
+  ],
+  "results": [],
+  "item_results": [
+    {
+      "item": "immersive_aeronautics:aramid_fiber",
+      "count": 2
+    }
+  ],
+  "time": 100,
+  "energy": 96
+}

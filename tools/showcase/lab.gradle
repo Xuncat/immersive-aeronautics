@@ -1,0 +1,34 @@
+// Opt-in only. Always start on a fresh, local flat world under build/.
+beforeProject { p ->
+    p.afterEvaluate {
+        if (p.extensions.findByName('neoForge') == null) return
+        def root = p.file('build/ia-lab-' + System.currentTimeMillis())
+        p.sourceSets.main.java.srcDir('tools/showcase')
+        p.neoForge.runs.server.gameDirectory = root
+        p.neoForge.runs.server.systemProperty 'ia.lab', root.absolutePath
+        if (p.providers.gradleProperty('workshop').isPresent())
+            p.neoForge.runs.server.systemProperty 'ia.workshop', 'true'
+        if (p.providers.gradleProperty('workshopPreview').isPresent())
+            p.neoForge.runs.server.systemProperty 'ia.workshopPreview', 'true'
+        p.tasks.named('runServer').configure {
+            doFirst {
+                if (new File(root, 'IA-02').exists()) throw new GradleException("Refusing to reuse " + root)
+                println 'IA_LAB_ROOT ' + root
+                root.mkdirs()
+                new File(root, 'server.properties').text = '''server-ip=127.0.0.1
+server-port=0
+level-name=IA-02
+level-type=minecraft:flat
+level-seed=2070107
+generate-structures=false
+gamemode=creative
+difficulty=normal
+spawn-protection=0
+enable-command-block=true
+view-distance=5
+simulation-distance=5
+'''
+            }
+        }
+    }
+}

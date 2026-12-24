@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.immersiveaeronautics.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["FlightCameraMixin", "FlightKeyMixin", "LevelStarsAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,15 @@
+[23:21:54] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_STAGE immersive_aeronautics:multiblocks/industrial_compressor NONE NONE formed=true
+[23:21:54] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_STAGE immersive_aeronautics:multiblocks/industrial_heat_exchanger NONE NONE formed=true
+[23:21:54] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_STAGE immersive_aeronautics:multiblocks/chemical_reactor_pe NONE NONE formed=true
+[23:21:54] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_STAGE immersive_aeronautics:multiblocks/chemical_reactor_ptfe NONE NONE formed=true
+[23:21:54] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_STAGE immersive_aeronautics:multiblocks/industrial_compressor CLOCKWISE_90 FRONT_BACK formed=true
+BUILD SUCCESSFUL in 1m 25s
+[23:21:56] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE factoryA 已将截图保存为factoryA-compressor.png
+[23:22:01] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE factoryA 已将截图保存为factoryA-exchanger.png
+[23:22:04] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE factoryA 已将截图保存为factoryA-pipe.png
+[23:22:08] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE factoryA 已将截图保存为factoryA-reactors.png
+[23:22:12] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE factoryA 已将截图保存为factoryA-ptfe.png
+[23:22:17] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE factoryA 已将截图保存为factoryA-back.png
+[23:22:21] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE factoryA 已将截图保存为factoryA-rotated.png
+[23:22:25] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE factoryA 已将截图保存为factoryA-return.png
+BUILD SUCCESSFUL in 1m 9s

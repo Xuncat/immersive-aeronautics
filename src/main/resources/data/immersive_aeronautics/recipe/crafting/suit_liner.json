@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "IPI",
+    " S "
+  ],
+  "key": {
+    "F": {
+      "tag": "immersive_aeronautics:suit_reinforcements"
+    },
+    "I": {
+      "item": "immersive_aeronautics:insulating_liner"
+    },
+    "P": {
+      "item": "immersive_aeronautics:plate_ptfe"
+    },
+    "S": {
+      "item": "immersive_aeronautics:chemical_resistant_seal"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:suit_liner"
+  }
+}

@@ -1,0 +1,57 @@
+[p19base2]
+[20:45:48] login launch minecraft:overworld (-15.5, 65.0, 21.5)
+[20:45:54] depart true
+[20:46:03] check 220 immersive_aeronautics:moon (302.5, 104.0, 304.5) seat=true riding=null
+BUILD SUCCESSFUL in 47s
+
+[p19reload]
+[20:53:20] login relogin immersive_aeronautics:moon (302.5, 104.0, 304.5)
+[20:53:23] check 60 immersive_aeronautics:moon (302.5, 104.0, 304.5) seat=true riding=null
+BUILD SUCCESSFUL in 33s
+
+[check19launch]
+[22:29:21] login launch minecraft:overworld (-22.5, 66.0, 25.5)
+[22:29:25] depart true
+[22:29:34] before close level.dat=immersive_aeronautics:moon
+[22:29:34] check 220 immersive_aeronautics:moon (302.5, 104.0, 304.5) seat=true riding=null
+BUILD SUCCESSFUL in 52s
+
+[check19exit]
+[22:46:01] login exit immersive_aeronautics:moon (302.5, 104.0, 304.5)
+[22:46:03] check 60 immersive_aeronautics:moon (302.5, 104.0, 304.5) seat=true riding=null
+[22:46:03] exit true
+BUILD SUCCESSFUL in 34s
+
+[check19home]
+[22:52:11] login home immersive_aeronautics:moon (303.5, 88.0, 298.5)
+[22:52:14] check 60 immersive_aeronautics:moon (303.5, 88.0, 298.5) seat=false riding=null
+[22:52:14] reboard=true
+[22:52:15] return=true at minecraft:overworld
+BUILD SUCCESSFUL in 33s
+
+[check19disp2]
+[23:22:00] login verify minecraft:overworld (365.5, 130.7, -206.7)
+[23:22:02] used 60 BlockPos{x=362, y=131, z=-210} SUCCESS
+[23:22:03] client 75 空气强化涂层金属桶 空气  1000 / 12000 mB  常温
+[23:22:04] used 90 BlockPos{x=362, y=131, z=-210} SUCCESS
+[23:22:04] client 105 空气强化涂层金属桶 空气  2000 / 12000 mB  常温
+[23:22:05] used 120 BlockPos{x=362, y=131, z=-210} SUCCESS
+[23:22:06] client 135 空气强化涂层金属桶 空气  3000 / 12000 mB  常温
+[23:22:07] used 150 BlockPos{x=365, y=132, z=-210} SUCCESS
+[23:22:07] client 165 空气强化涂层金属桶 空气  1000 / 16000 mB  常温
+[23:22:08] used 180 BlockPos{x=365, y=132, z=-210} SUCCESS
+[23:22:09] client 195 空气强化涂层金属桶 空气  2000 / 16000 mB  常温
+[23:22:10] used 210 BlockPos{x=365, y=132, z=-210} SUCCESS
+[23:22:10] client 225 空气强化涂层金属桶 空气  3000 / 16000 mB  常温
+[23:22:11] used 240 BlockPos{x=365, y=132, z=-210} SUCCESS
+[23:22:12] client 255 空气强化涂层金属桶 空气  4000 / 16000 mB  常温
+[23:22:13] creative filled 22
+[23:22:13] legacy 空气桶
+[23:22:13] model 空气桶 immersive_aeronautics:item/bucket_iron_gas
+[23:22:13] model 空气塑料桶 immersive_aeronautics:item/bucket_plastic_gas
+[23:22:13] model 空气强化涂层金属桶 immersive_aeronautics:item/bucket_coated_gas
+BUILD SUCCESSFUL in 42s
+
+[p19final]
+[23:22:48] All 134 required tests passed :)
+BUILD SUCCESSFUL in 23s

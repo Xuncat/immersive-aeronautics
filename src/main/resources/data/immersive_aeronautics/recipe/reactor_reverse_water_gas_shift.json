@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_reverse_water_gas_shift",
+      "materials": [
+        {"kind": "fluid", "value": "immersivetechnology:carbon_dioxide"},
+        {"kind": "fluid", "value": "immersivetechnology:hydrogen"}
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersivetechnology:carbon_dioxide",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersivetechnology:hydrogen",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:carbon_monoxide",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 20,
+  "energy": 256,
+  "lining": "pe"
+}

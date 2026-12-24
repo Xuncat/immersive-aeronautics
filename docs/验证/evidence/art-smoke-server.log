@@ -1,0 +1,7 @@
+[1512月2026 19:47:05.609] [Server thread/INFO] [immersive_aeronautics/]: ART_SMOKE_SERVER 场景已摆好 at BlockPos{x=32, y=200, z=32}
+[1512月2026 19:47:07.662] [Server thread/INFO] [immersive_aeronautics/]: ART_SMOKE_SERVER 阶段 1-正面 就绪
+[1512月2026 19:47:27.629] [Server thread/INFO] [immersive_aeronautics/]: ART_SMOKE_SERVER 阶段 2-斜向 就绪
+[1512月2026 19:47:47.628] [Server thread/INFO] [immersive_aeronautics/]: ART_SMOKE_SERVER 阶段 3-朝向组 就绪
+[1512月2026 19:48:07.631] [Server thread/INFO] [immersive_aeronautics/]: ART_SMOKE_SERVER 阶段 4-物品前9 就绪
+[1512月2026 19:48:27.629] [Server thread/INFO] [immersive_aeronautics/]: ART_SMOKE_SERVER 阶段 5-物品后5 就绪
+[1512月2026 19:48:42.626] [Server thread/INFO] [immersive_aeronautics/]: ART_SMOKE_SERVER 验收结束，停机

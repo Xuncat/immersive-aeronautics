@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "immersive_aeronautics:block/formed_part",
+    "side": "immersive_aeronautics:block/formed/vent",
+    "front": "immersive_aeronautics:block/formed/spinning_machine"
+  }
+}

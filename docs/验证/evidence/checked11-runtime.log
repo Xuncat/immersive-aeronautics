@@ -1,0 +1,54 @@
+[server]
+[01:51:12] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE assembled
+[01:51:13] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=40 location=minecraft:overworld (240.0, 139.0, -219.0) ride=false seat=false gravity=0.08 health=19.0
+[01:51:14] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=80 location=minecraft:overworld (255.5, 143.0, -240.5) ride=false seat=false gravity=0.08 health=20.0
+[01:51:16] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=120 location=minecraft:overworld (255.5, 156.25133333333332, -240.5) ride=true seat=false gravity=0.08 health=20.0
+[01:51:18] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=160 location=minecraft:overworld (255.5, 173.558, -240.5) ride=true seat=false gravity=0.08 health=20.0
+[01:51:20] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=200 location=minecraft:overworld (255.5, 187.13133333333334, -240.5) ride=true seat=false gravity=0.08 health=20.0
+[01:51:22] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=240 location=minecraft:overworld (255.5, 174.09999999999985, -240.5) ride=true seat=false gravity=0.08 health=20.0
+[01:51:24] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=280 location=minecraft:overworld (255.5, 148.09999999999962, -240.5) ride=true seat=false gravity=0.08 health=20.0
+[01:51:26] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=320 location=minecraft:overworld (256.35, 128.0, -232.0) ride=false seat=false gravity=0.08 health=20.0
+[01:51:28] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=360 location=minecraft:overworld (256.35, 128.0, -232.0) ride=false seat=false gravity=0.08 health=20.0
+[01:51:30] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=400 location=minecraft:overworld (256.35, 128.0, -232.0) ride=false seat=false gravity=0.08 health=20.0
+[01:51:30] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE restored 5000 5000 seat true
+[01:51:30] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE to moon true
+[01:51:32] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=440 location=minecraft:overworld (255.5, 160.47083333333333, -240.5) ride=true seat=false gravity=0.08 health=20.0
+[01:51:34] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=480 location=minecraft:overworld (255.5, 176.9375, -240.5) ride=true seat=false gravity=0.08 health=20.0
+[01:51:36] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=520 location=minecraft:overworld (255.5, 189.67083333333335, -240.5) ride=true seat=false gravity=0.08 health=20.0
+[01:51:38] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=560 location=immersive_aeronautics:moon (255.5, 109.0, -240.5) ride=false seat=true gravity=0.08 health=20.0
+[01:51:40] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=600 location=immersive_aeronautics:moon (255.5, 109.0, -240.5) ride=false seat=true gravity=0.08 health=20.0
+[01:51:42] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=640 location=immersive_aeronautics:moon (255.5, 109.0, -240.5) ride=false seat=true gravity=0.08 health=20.0
+[01:51:44] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=680 location=immersive_aeronautics:moon (255.5, 109.0, -240.5) ride=false seat=true gravity=0.08 health=20.0
+[01:51:45] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE exit true
+[01:51:46] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=720 location=immersive_aeronautics:moon (256.5, 93.0, -246.5) ride=false seat=false gravity=0.01333333333333333 health=20.0
+[01:51:48] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=760 location=immersive_aeronautics:moon (256.5, 93.0, -246.5) ride=false seat=false gravity=0.01333333333333333 health=20.0
+[01:51:50] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=791 location=immersive_aeronautics:moon (256.5, 93.0, -246.5) ride=false seat=false gravity=0.01333333333333333 health=19.0
+[01:51:50] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=800 location=immersive_aeronautics:moon (256.5, 93.0, -246.5) ride=false seat=false gravity=0.01333333333333333 health=19.0
+[01:51:52] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=832 location=immersive_aeronautics:moon (256.5, 93.0, -246.5) ride=false seat=false gravity=0.01333333333333333 health=19.0
+[01:51:52] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE use hull near=BlockPos{x=257, y=94, z=-245} result=CONSUME seated again true
+[01:51:52] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=840 location=immersive_aeronautics:moon (255.5, 109.0, -240.5) ride=false seat=true gravity=0.08 health=19.0
+[01:51:52] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE blocked return false stay true
+[01:51:54] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE return true
+[01:51:54] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=880 location=minecraft:overworld (256.35, 128.0, -232.0) ride=false seat=false gravity=0.08 health=19.0
+[01:51:56] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=920 location=minecraft:overworld (256.35, 128.0, -232.0) ride=false seat=false gravity=0.08 health=19.0
+[01:51:57] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE home 1000 1000 seated=false port=true
+BUILD SUCCESSFUL in 1m 47s
+[client]
+[01:51:12] [Render thread/INFO] [immersive_aeronautics/]: JEI registered 2 compression, 4 heat exchange and 12 reaction recipes
+[01:51:14] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-panel.png
+[01:51:18] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-flight.png
+[01:51:38] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-lunar.png
+[01:51:42] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-moonpanel.png
+[01:51:47] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-outside.png
+[01:51:55] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-home.png
+[01:51:58] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE handbook category 沉浸航空学
+[01:52:00] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-book.png
+[01:52:01] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE handbook category 沉浸航空学
+[01:52:03] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-industrial.png
+[01:52:03] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE JEI air_separation count=4
+[01:52:05] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-air.png
+[01:52:06] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE JEI reaction count=12
+[01:52:08] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-reaction.png
+[01:52:08] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE JEI compression count=2
+[01:52:10] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked11 已将截图保存为checked11-compress.png
+BUILD SUCCESSFUL in 1m 34s

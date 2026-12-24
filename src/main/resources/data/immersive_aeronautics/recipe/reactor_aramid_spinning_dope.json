@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_aramid_spinning_dope",
+      "materials": [
+        {
+          "kind": "fluid",
+          "value": "immersivetechnology:sulfuric_acid"
+        }
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "lining": "ptfe",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:mixed_aromatics",
+      "amount": 600
+    },
+    {
+      "fluid": "immersive_aeronautics:ammonia",
+      "amount": 200
+    },
+    {
+      "fluid": "immersivetechnology:sulfuric_acid",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:aramid_spinning_dope",
+      "amount": 1000
+    }
+  ],
+  "time": 160,
+  "energy": 256
+}

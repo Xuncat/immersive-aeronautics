@@ -1,0 +1,198 @@
+[1512月2026 14:01:07.018] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[1512月2026 14:01:07.023] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation Java HotSpot(TM) 64-Bit Server VM 21.0.11+9-LTS-211
+[1512月2026 14:01:07.025] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.11 by Oracle Corporation; OS Windows 10 arch amd64 version 10.0
+[1512月2026 14:01:07.159] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[1512月2026 14:01:07.231] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/USER_HOME/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[1512月2026 14:01:07.817] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 4 dependencies adding them to mods collection
+[1512月2026 14:01:07.820] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Immersive Aeronautics 0.1.0 (immersive_aeronautics)
+		Immersive Convergence 2.0.0-b124-release (immersiveconvergence)
+		Immersive Engineering 12.4.2-194 (immersiveengineering)
+		Immersive Petroleum 4.5.0-39 (immersivepetroleum)
+		Immersive Technology 3.0.0-b1520-alpha (immersivetechnology)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+[1512月2026 14:01:09.419] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[1512月2026 14:01:09.424] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[1512月2026 14:01:09.440] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[1512月2026 14:01:11.035] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[1512月2026 14:01:17.292] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[1512月2026 14:01:17.293] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[1512月2026 14:01:17.297] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[1512月2026 14:01:17.299] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[1512月2026 14:01:17.300] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[1512月2026 14:01:17.380] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[1512月2026 14:01:18.217] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: IT Starting
+[1512月2026 14:01:18.225] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: Starting Proxy Mod Construction
+[1512月2026 14:01:18.225] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: Registering IT Content!
+[1512月2026 14:01:18.238] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Registering IC API!
+[1512月2026 14:01:18.426] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_solid: W=1, H=4, L=3
+[1512月2026 14:01:18.503] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for advanced_coke_oven: W=3, H=4, L=3
+[1512月2026 14:01:18.510] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for alternator: W=3, H=3, L=4
+[1512月2026 14:01:18.512] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_liquid: W=1, H=4, L=3
+[1512月2026 14:01:18.513] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_tank: W=4, H=3, L=3
+[1512月2026 14:01:18.515] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for co2_collector: W=5, H=3, L=3
+[1512月2026 14:01:18.519] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for cooling_tower: W=11, H=14, L=11
+[1512月2026 14:01:18.534] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for distiller: W=3, H=3, L=3
+[1512月2026 14:01:18.536] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for electrolytic_crucible_battery: W=3, H=4, L=9
+[1512月2026 14:01:18.537] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for gas_turbine: W=5, H=4, L=12
+[1512月2026 14:01:18.540] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for heat_exchanger: W=5, H=3, L=3
+[1512月2026 14:01:18.541] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for melting_crucible: W=3, H=3, L=3
+[1512月2026 14:01:18.542] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for radiator: W=1, H=7, L=9
+[1512月2026 14:01:18.543] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for radiator_horizontal: W=7, H=1, L=9
+[1512月2026 14:01:18.543] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_collector: W=3, H=3, L=3
+[1512月2026 14:01:18.543] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Using full block shape for solar_collector.
+[1512月2026 14:01:18.544] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_melter: W=3, H=21, L=3
+[1512月2026 14:01:18.545] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_reflector: W=3, H=3, L=3
+[1512月2026 14:01:18.546] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Using full block shape for solar_reflector.
+[1512月2026 14:01:18.547] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_tower: W=3, H=21, L=3
+[1512月2026 14:01:18.548] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for steam_turbine: W=5, H=5, L=12
+[1512月2026 14:01:18.549] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for steel_sheetmetal_tank: W=5, H=9, L=6
+[1512月2026 14:01:18.550] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for stylenox: W=11, H=9, L=11
+[1512月2026 14:01:18.599] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: Initializing Packet Handler
+[1512月2026 14:01:18.625] [modloading-worker-0/INFO] [immersive_aeronautics/]: [immersive_aeronautics] 初始化完成
+[1512月2026 14:01:19.731] [Immersive Engineering Contributors Thread/INFO] [immersiveengineering/]: Attempting to download special revolvers from GitHub
+[1512月2026 14:01:19.768] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: HELLO FROM COMMON SETUP
+[1512月2026 14:01:19.919] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [immersiveengineering] Starting version check at https://raw.githubusercontent.com/BluSunrize/ImmersiveEngineering/1.21.1/changelog.json
+[1512月2026 14:01:19.957] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[1512月2026 14:01:20.031] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/PROJECT_ROOT/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[1512月2026 14:01:20.032] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/PROJECT_ROOT/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[1512月2026 14:01:21.548] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 2597 recipes
+[1512月2026 14:01:21.800] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2282 advancements
+[1512月2026 14:01:21.804] [main/INFO] [immersivepetroleum/]: Loading Reservoirs.
+[1512月2026 14:01:21.806] [main/INFO] [immersivepetroleum/]: Loading Distillation Recipes.
+[1512月2026 14:01:21.807] [main/INFO] [immersivepetroleum/]: Loading Coker Recipes.
+[1512月2026 14:01:21.808] [main/INFO] [immersivepetroleum/]: Loading High-Pressure Refinery Recipes.
+[1512月2026 14:01:21.820] [main/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded multiblock data for 51 machines
+[1512月2026 14:01:22.534] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[1512月2026 14:01:22.535] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[1512月2026 14:01:22.535] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[1512月2026 14:01:22.535] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[1512月2026 14:01:22.632] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on 127.0.0.1:25565
+[1512月2026 14:01:22.728] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using default channel type
+[1512月2026 14:01:22.766] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[1512月2026 14:01:22.766] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[1512月2026 14:01:22.766] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[1512月2026 14:01:22.766] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[1512月2026 14:01:22.793] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:naphtha as Portable Generator Fuel. (256RF/t 9mB/t)
+[1512月2026 14:01:22.793] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:gasoline as Portable Generator Fuel. (256RF/t 6mB/t)
+[1512月2026 14:01:22.794] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:benzol as Portable Generator Fuel. (256RF/t 6mB/t)
+[1512月2026 14:01:22.794] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:gasoline as Motorboat Fuel. (1 mB/t)
+[1512月2026 14:01:22.794] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:naphtha as Motorboat Fuel. (2 mB/t)
+[1512月2026 14:01:22.794] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:benzol as Motorboat Fuel. (2 mB/t)
+[1512月2026 14:01:22.822] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[1512月2026 14:01:23.698] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[1512月2026 14:01:23.929] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[1512月2026 14:01:24.000] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 302 ms
+[1512月2026 14:01:24.000] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (1.219s)! For help, type "help"
+[1512月2026 14:01:24.040] [Server thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [immersive_aeronautics]
+[1512月2026 14:01:24.065] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[1512月2026 14:01:24.069] [Server thread/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: HELLO FROM SERVER STARTING
+[1512月2026 14:01:24.109] [Server thread/INFO] [immersiveengineering/]: Finished recipe profiler for Arc Recycling, took 39 milliseconds
+[1512月2026 14:01:34.930] [NeoForge Version Check/WARN] [net.neoforged.fml.VersionChecker/]: Failed to process update information
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:949) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.openUrlString(VersionChecker.java:129) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.process(VersionChecker.java:162) ~[loader-4.0.45.jar%23102!/:4.0]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) [?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.run(VersionChecker.java:105) [loader-4.0.45.jar%23102!/:4.0]
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.ResponseTimerEvent.handle(ResponseTimerEvent.java:68) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(HttpClientImpl.java:1788) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1386) ~[java.net.http:?]
+Caused by: java.net.ConnectException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.ResponseTimerEvent.handle(ResponseTimerEvent.java:69) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(HttpClientImpl.java:1788) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1386) ~[java.net.http:?]
+[1512月2026 14:01:34.931] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [immersivepetroleum] Starting version check at https://raw.githubusercontent.com/TwistedGate/ImmersivePetroleum/changelogs/1.21.1/change.json
+[1512月2026 14:01:36.077] [Immersive Engineering Contributors Thread/INFO] [immersiveengineering/]: Could not load contributor+special revolver list.
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketInputRecord.read(SSLSocketInputRecord.java:489) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketInputRecord.readHeader(SSLSocketInputRecord.java:483) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketInputRecord.decode(SSLSocketInputRecord.java:160) ~[?:?]
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:111) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1505) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1420) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.afterConnect(HttpsClient.java:586) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:187) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1691) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1615) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223) ~[?:?]
+	at java.base/java.net.URL.openStream(URL.java:1325) ~[?:?]
+	at TRANSFORMER/immersiveengineering@12.4.2-194/blusunrize.immersiveengineering.ImmersiveEngineering$ThreadContributorSpecialsDownloader.run(ImmersiveEngineering.java:329) [immersive-engineering-231951-6733669.jar%23132!/:?]
+[1512月2026 14:01:49.931] [NeoForge Version Check/WARN] [net.neoforged.fml.VersionChecker/]: Failed to process update information
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:949) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.openUrlString(VersionChecker.java:129) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.process(VersionChecker.java:162) ~[loader-4.0.45.jar%23102!/:4.0]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) [?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.run(VersionChecker.java:105) [loader-4.0.45.jar%23102!/:4.0]
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.ResponseTimerEvent.handle(ResponseTimerEvent.java:68) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(HttpClientImpl.java:1788) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1386) ~[java.net.http:?]
+Caused by: java.net.ConnectException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.ResponseTimerEvent.handle(ResponseTimerEvent.java:69) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(HttpClientImpl.java:1788) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1386) ~[java.net.http:?]
+[1512月2026 14:02:07.808] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[/127.0.0.1:64168] logged in with entity id 4 at (34.5, 181.0, 37.5)
+[1512月2026 14:02:07.981] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[1512月2026 14:02:08.120] [Netty Server IO #1/INFO] [immersiveengineering/]: Recipes for potions: minecraft:long_leaping, minecraft:water_breathing, minecraft:awkward, minecraft:long_night_vision, minecraft:strong_regeneration, minecraft:long_strength, minecraft:strong_turtle_master, minecraft:long_poison, minecraft:night_vision, minecraft:strong_healing, minecraft:strong_leaping, minecraft:wind_charged, minecraft:invisibility, minecraft:long_turtle_master, minecraft:infested, minecraft:harming, minecraft:long_fire_resistance, minecraft:water, minecraft:long_invisibility, minecraft:long_slow_falling, minecraft:weakness, minecraft:long_slowness, minecraft:poison, minecraft:long_regeneration, minecraft:long_water_breathing, minecraft:slow_falling, minecraft:strong_slowness, minecraft:regeneration, minecraft:strong_strength, minecraft:long_swiftness, minecraft:strong_poison, minecraft:slowness, minecraft:strong_swiftness, minecraft:turtle_master, minecraft:healing, minecraft:strong_harming, minecraft:strength, minecraft:fire_resistance, minecraft:oozing, minecraft:weaving, minecraft:leaping, minecraft:long_weakness, minecraft:swiftness
+[1512月2026 14:02:08.131] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for advanced_coke_oven: W=3, H=4, L=3
+[1512月2026 14:02:08.134] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for alternator: W=3, H=3, L=4
+[1512月2026 14:02:08.135] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_liquid: W=1, H=4, L=3
+[1512月2026 14:02:08.136] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_solid: W=1, H=4, L=3
+[1512月2026 14:02:08.138] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_tank: W=4, H=3, L=3
+[1512月2026 14:02:08.141] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for co2_collector: W=5, H=3, L=3
+[1512月2026 14:02:08.163] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for cooling_tower: W=11, H=14, L=11
+[1512月2026 14:02:08.176] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for distiller: W=3, H=3, L=3
+[1512月2026 14:02:08.178] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for electrolytic_crucible_battery: W=3, H=4, L=9
+[1512月2026 14:02:08.183] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for gas_turbine: W=5, H=4, L=12
+[1512月2026 14:02:08.186] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for heat_exchanger: W=5, H=3, L=3
+[1512月2026 14:02:08.189] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for melting_crucible: W=3, H=3, L=3
+[1512月2026 14:02:08.192] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for radiator: W=1, H=7, L=9
+[1512月2026 14:02:08.193] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for radiator_horizontal: W=7, H=1, L=9
+[1512月2026 14:02:08.198] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_collector: W=3, H=3, L=3
+[1512月2026 14:02:08.198] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Using full block shape for solar_collector.
+[1512月2026 14:02:08.200] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_melter: W=3, H=21, L=3
+[1512月2026 14:02:08.204] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_reflector: W=3, H=3, L=3
+[1512月2026 14:02:08.205] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Using full block shape for solar_reflector.
+[1512月2026 14:02:08.208] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_tower: W=3, H=21, L=3
+[1512月2026 14:02:08.211] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for steam_turbine: W=5, H=5, L=12
+[1512月2026 14:02:08.214] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for steel_sheetmetal_tank: W=5, H=9, L=6
+[1512月2026 14:02:08.220] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for stylenox: W=11, H=9, L=11
+[1512月2026 14:02:09.821] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_SMOKE_SERVER scene formed at BlockPos{x=34, y=181, z=33}
+[1512月2026 14:02:09.822] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2411ms or 48 ticks behind
+[1512月2026 14:02:13.787] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_SMOKE_SERVER processed 300mB ammonia, occupied 150, opened menu
+[1512月2026 14:02:24.767] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_SMOKE_SERVER menu toggle received; server state synchronized
+[1512月2026 14:02:24.923] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[1512月2026 14:02:24.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[1512月2026 14:02:25.765] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[1512月2026 14:02:25.873] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[1512月2026 14:02:25.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[1512月2026 14:02:25.902] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[1512月2026 14:02:25.902] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[1512月2026 14:02:25.903] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[1512月2026 14:02:25.903] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[1512月2026 14:02:25.903] [Server thread/INFO] [immersive_aeronautics/]: FACTORY_SMOKE_SERVER saved real world with completed batch
+[1512月2026 14:02:32.812] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[1512月2026 14:02:32.813] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[1512月2026 14:02:32.813] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[1512月2026 14:02:32.879] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[1512月2026 14:02:32.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[1512月2026 14:02:32.913] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[1512月2026 14:02:32.939] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[1512月2026 14:02:32.940] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[1512月2026 14:02:32.940] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[1512月2026 14:02:32.940] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

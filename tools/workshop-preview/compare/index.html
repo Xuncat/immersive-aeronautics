@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六机接口布局对照 · 沉浸航空</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#232c30;--rust:#a84720;--dim:#515e60;--paper:#f6f6f1;--edge:#ccd0c9}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1700px;margin:auto;padding:clamp(12px,2vw,36px) 3vw}
+header,nav,.tools,.info,footer,.options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+header,footer,.tools{justify-content:space-between}
+header{border-left:7px solid var(--rust);padding-left:18px}
+small,footer{color:var(--dim);font-size:14px}
+h1{font-size:clamp(23px,2.4vw,34px);letter-spacing:.04em;margin:0}
+nav{border-bottom:1px solid var(--edge);margin:18px 0;gap:0}
+button{font:inherit;color:var(--ink);padding:7px 14px;cursor:pointer;border:1px solid var(--edge);background:none;border-radius:3px}
+button:hover{background:#e9e9df}button:focus-visible,input:focus-visible{outline:3px solid #2486bf;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:11px clamp(9px,1.65vw,28px);font-weight:bold}
+nav button[aria-pressed=true]{color:var(--rust);background:transparent;border-color:var(--rust)}
+.options{gap:7px}.options button{font-size:14px}
+input{accent-color:var(--rust)}
+label{cursor:pointer;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4%;margin:18px 0}
+figure{margin:0;min-width:0;border:1px solid var(--edge);background:radial-gradient(#d7d9d3 .85px,transparent 1px) 0 0/20px 20px}
+figcaption{display:flex;justify-content:space-between;gap:10px;align-items:center;color:white;background:var(--ink);padding:10px 17px}
+figure+figure figcaption{background:var(--rust)}
+canvas{display:block;width:100%;height:clamp(300px,min(37vw,53vh),660px);cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.info{justify-content:space-between;padding:0 0 16px;border-bottom:1px solid var(--edge);font-size:15px}
+.info strong{font-size:18px}
+.meta{display:flex;gap:8px 22px;flex-wrap:wrap}
+.meta b{color:var(--rust);margin-right:10px}
+footer{margin-top:14px}
+#angle{font:14px Consolas,monospace}
+@media(max-width:800px){
+  .pair{grid-template-columns:1fr;gap:10px}canvas{height:clamp(220px,32vh,375px)}
+  nav{margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:14px;padding:7px 0}
+  figcaption{padding:7px 12px}figcaption span{font-size:13px}
+  .options{gap:4px}.options button{padding:5px 8px}
+  #views{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  #views button:first-child{grid-column:span 2}
+  .tools .options:last-child{width:100%}.tools label{margin-right:auto}
+  .info strong{font-size:16px}header small:last-child{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>沉浸航空　 /　 工业多方块</small><h1>六机接口布局对照</h1></div><small>设计样图　 /　 同步视角　 /　 离线预览</small></header>
+<nav aria-label="设备"></nav>
+<div class="tools">
+ <div class="options" id="views">
+  <button>改动总览</button><button>接电面</button><button>红石面</button><button>左侧</button><button>右侧</button><button>背面</button><button>俯视</button>
+ </div>
+ <div class="options">
+  <label><input type="checkbox" id="mark" checked> 标出接口</label>
+  <button id="minus" aria-label="缩小">−</button><button id="reset">复位</button><button id="plus" aria-label="放大">＋</button>
+ </div>
+</div>
+<div class="pair">
+ <figure><figcaption><b>A　现版</b><span>底座中部接电与控制</span></figcaption><canvas aria-label="现版模型"></canvas></figure>
+ <figure><figcaption><b>B　改良样图</b><span id="machine"></span></figcaption><canvas aria-label="改良模型"></canvas></figure>
+</div>
+<div class="info"><strong id="note"></strong><div class="meta"><span><b>电力</b><span id="power"></span></span><span><b>红石</b><span id="control"></span></span></div></div>
+<footer><span>拖动旋转 · 滚轮缩放 · 按住 Shift 拖动平移 · 双击复位 · 方向键切换设备</span><span id="angle"></span></footer>
+<footer>蓝圈标出流体进料，金圈标出电力输入，红圈标出红石控制。接口为离线示意，游戏材质沿用沉浸工程。</footer>
+<footer><div class="options" id="save">保存对照图 <button>进料路径</button><button>控制与传动</button><button>供电位置（一）</button><button>供电位置（二）</button></div></footer>
+</main>
+<script src="../render.js"></script>
+<script src="../parts.js"></script>
+<script src="layout.js"></script>
+<script src="boards.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

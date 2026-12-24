@@ -1,0 +1,515 @@
+[1512月2026 16:59:16.327] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
+[1512月2026 16:59:16.331] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation Java HotSpot(TM) 64-Bit Server VM 21.0.11+9-LTS-211
+[1512月2026 16:59:16.333] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.11 by Oracle Corporation; OS Windows 10 arch amd64 version 10.0
+[1512月2026 16:59:16.456] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[1512月2026 16:59:16.517] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/USER_HOME/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[1512月2026 16:59:17.059] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 4 dependencies adding them to mods collection
+[1512月2026 16:59:17.062] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Immersive Aeronautics 0.1.0 (immersive_aeronautics)
+		Immersive Convergence 2.0.0-b124-release (immersiveconvergence)
+		Immersive Engineering 12.4.2-194 (immersiveengineering)
+		Immersive Petroleum 4.5.0-39 (immersivepetroleum)
+		Immersive Technology 3.0.0-b1520-alpha (immersivetechnology)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+[1512月2026 16:59:18.534] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[1512月2026 16:59:18.537] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[1512月2026 16:59:18.551] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[1512月2026 16:59:19.934] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[1512月2026 16:59:25.552] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[1512月2026 16:59:25.553] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[1512月2026 16:59:25.556] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[1512月2026 16:59:25.557] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[1512月2026 16:59:25.558] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[1512月2026 16:59:25.642] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[1512月2026 16:59:26.282] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: IT Starting
+[1512月2026 16:59:26.284] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: Starting Proxy Mod Construction
+[1512月2026 16:59:26.284] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: Registering IT Content!
+[1512月2026 16:59:26.287] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Registering IC API!
+[1512月2026 16:59:26.390] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_solid: W=1, H=4, L=3
+[1512月2026 16:59:26.460] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for advanced_coke_oven: W=3, H=4, L=3
+[1512月2026 16:59:26.465] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for alternator: W=3, H=3, L=4
+[1512月2026 16:59:26.466] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_liquid: W=1, H=4, L=3
+[1512月2026 16:59:26.467] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for boiler_tank: W=4, H=3, L=3
+[1512月2026 16:59:26.469] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for co2_collector: W=5, H=3, L=3
+[1512月2026 16:59:26.473] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for cooling_tower: W=11, H=14, L=11
+[1512月2026 16:59:26.484] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for distiller: W=3, H=3, L=3
+[1512月2026 16:59:26.485] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for electrolytic_crucible_battery: W=3, H=4, L=9
+[1512月2026 16:59:26.486] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for gas_turbine: W=5, H=4, L=12
+[1512月2026 16:59:26.487] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for heat_exchanger: W=5, H=3, L=3
+[1512月2026 16:59:26.488] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for melting_crucible: W=3, H=3, L=3
+[1512月2026 16:59:26.488] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for radiator: W=1, H=7, L=9
+[1512月2026 16:59:26.489] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for radiator_horizontal: W=7, H=1, L=9
+[1512月2026 16:59:26.489] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_collector: W=3, H=3, L=3
+[1512月2026 16:59:26.489] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Using full block shape for solar_collector.
+[1512月2026 16:59:26.490] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_melter: W=3, H=21, L=3
+[1512月2026 16:59:26.491] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_reflector: W=3, H=3, L=3
+[1512月2026 16:59:26.491] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Using full block shape for solar_reflector.
+[1512月2026 16:59:26.492] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for solar_tower: W=3, H=21, L=3
+[1512月2026 16:59:26.493] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for steam_turbine: W=5, H=5, L=12
+[1512月2026 16:59:26.493] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for steel_sheetmetal_tank: W=5, H=9, L=6
+[1512月2026 16:59:26.494] [modloading-worker-0/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for stylenox: W=11, H=9, L=11
+[1512月2026 16:59:26.533] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: Initializing Packet Handler
+[1512月2026 16:59:26.557] [modloading-worker-0/INFO] [immersive_aeronautics/]: [immersive_aeronautics] 初始化完成
+[1512月2026 16:59:27.584] [Immersive Engineering Contributors Thread/INFO] [immersiveengineering/]: Attempting to download special revolvers from GitHub
+[1512月2026 16:59:27.611] [modloading-worker-0/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: HELLO FROM COMMON SETUP
+[1512月2026 16:59:27.742] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [immersiveengineering] Starting version check at https://raw.githubusercontent.com/BluSunrize/ImmersiveEngineering/1.21.1/changelog.json
+[1512月2026 16:59:27.776] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[1512月2026 16:59:27.844] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/PROJECT_ROOT/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[1512月2026 16:59:27.844] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/PROJECT_ROOT/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[1512月2026 16:59:27.851] [main/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [immersive_aeronautics]
+[1512月2026 16:59:27.942] [Immersive Engineering Contributors Thread/INFO] [immersiveengineering/]: Could not load contributor+special revolver list.
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketInputRecord.read(SSLSocketInputRecord.java:489) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketInputRecord.readHeader(SSLSocketInputRecord.java:483) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketInputRecord.decode(SSLSocketInputRecord.java:160) ~[?:?]
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:111) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1505) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1420) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.afterConnect(HttpsClient.java:586) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:187) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1691) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1615) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223) ~[?:?]
+	at java.base/java.net.URL.openStream(URL.java:1325) ~[?:?]
+	at TRANSFORMER/immersiveengineering@12.4.2-194/blusunrize.immersiveengineering.ImmersiveEngineering$ThreadContributorSpecialsDownloader.run(ImmersiveEngineering.java:329) [immersive-engineering-231951-6733669.jar%23132!/:?]
+[1512月2026 16:59:27.951] [NeoForge Version Check/WARN] [net.neoforged.fml.VersionChecker/]: Failed to process update information
+javax.net.ssl.SSLHandshakeException: Remote host terminated the handshake
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:960) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.openUrlString(VersionChecker.java:129) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.process(VersionChecker.java:162) ~[loader-4.0.45.jar%23102!/:4.0]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) [?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.run(VersionChecker.java:105) [loader-4.0.45.jar%23102!/:4.0]
+Caused by: javax.net.ssl.SSLHandshakeException: Remote host terminated the handshake
+	at java.net.http/jdk.internal.net.http.common.SSLTube.checkForHandshake(SSLTube.java:595) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SSLTube$SSLTubeFlowDelegate.checkForHandshake(SSLTube.java:156) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.errorCommon(SSLFlowDelegate.java:388) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.onError(SubscriberWrapper.java:412) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadSubscription.signalCompletion(SocketTube.java:645) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(SocketTube.java:829) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(SocketTube.java:181) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(SequentialScheduler.java:207) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(SequentialScheduler.java:280) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(SequentialScheduler.java:233) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.signalReadable(SocketTube.java:782) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadEvent.signalEvent(SocketTube.java:965) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowEvent.handle(SocketTube.java:253) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.handleEvent(HttpClientImpl.java:1477) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.lambda$run$3(HttpClientImpl.java:1422) ~[java.net.http:?]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[?:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1422) ~[java.net.http:?]
+Caused by: java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:401) ~[?:?]
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:434) ~[?:?]
+	at java.net.http/jdk.internal.net.http.SocketTube.readAvailable(SocketTube.java:1178) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(SocketTube.java:841) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(SocketTube.java:181) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(SequentialScheduler.java:207) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(SequentialScheduler.java:280) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(SequentialScheduler.java:233) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.signalReadable(SocketTube.java:782) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadEvent.signalEvent(SocketTube.java:965) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowEvent.handle(SocketTube.java:253) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.handleEvent(HttpClientImpl.java:1477) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.lambda$run$3(HttpClientImpl.java:1422) ~[java.net.http:?]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[?:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1422) ~[java.net.http:?]
+[1512月2026 16:59:27.953] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [immersivepetroleum] Starting version check at https://raw.githubusercontent.com/TwistedGate/ImmersivePetroleum/changelogs/1.21.1/change.json
+[1512月2026 16:59:28.085] [NeoForge Version Check/WARN] [net.neoforged.fml.VersionChecker/]: Failed to process update information
+javax.net.ssl.SSLHandshakeException: Remote host terminated the handshake
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:960) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.openUrlString(VersionChecker.java:129) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.process(VersionChecker.java:162) ~[loader-4.0.45.jar%23102!/:4.0]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) [?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.run(VersionChecker.java:105) [loader-4.0.45.jar%23102!/:4.0]
+Caused by: javax.net.ssl.SSLHandshakeException: Remote host terminated the handshake
+	at java.net.http/jdk.internal.net.http.common.SSLTube.checkForHandshake(SSLTube.java:595) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SSLTube$SSLTubeFlowDelegate.checkForHandshake(SSLTube.java:156) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.errorCommon(SSLFlowDelegate.java:388) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.onError(SubscriberWrapper.java:412) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadSubscription.signalCompletion(SocketTube.java:645) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(SocketTube.java:829) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(SocketTube.java:181) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(SequentialScheduler.java:207) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(SequentialScheduler.java:280) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(SequentialScheduler.java:233) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.signalReadable(SocketTube.java:782) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadEvent.signalEvent(SocketTube.java:965) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowEvent.handle(SocketTube.java:253) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.handleEvent(HttpClientImpl.java:1477) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.lambda$run$3(HttpClientImpl.java:1422) ~[java.net.http:?]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[?:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1422) ~[java.net.http:?]
+Caused by: java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:401) ~[?:?]
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:434) ~[?:?]
+	at java.net.http/jdk.internal.net.http.SocketTube.readAvailable(SocketTube.java:1178) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(SocketTube.java:841) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(SocketTube.java:181) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(SequentialScheduler.java:207) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(SequentialScheduler.java:280) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(SequentialScheduler.java:233) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.signalReadable(SocketTube.java:782) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadEvent.signalEvent(SocketTube.java:965) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowEvent.handle(SocketTube.java:253) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.handleEvent(HttpClientImpl.java:1477) ~[java.net.http:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.lambda$run$3(HttpClientImpl.java:1422) ~[java.net.http:?]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[?:?]
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1422) ~[java.net.http:?]
+[1512月2026 16:59:29.393] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 2613 recipes
+[1512月2026 16:59:29.629] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2283 advancements
+[1512月2026 16:59:29.634] [main/INFO] [immersivepetroleum/]: Loading Reservoirs.
+[1512月2026 16:59:29.637] [main/INFO] [immersivepetroleum/]: Loading Distillation Recipes.
+[1512月2026 16:59:29.638] [main/INFO] [immersivepetroleum/]: Loading Coker Recipes.
+[1512月2026 16:59:29.639] [main/INFO] [immersivepetroleum/]: Loading High-Pressure Refinery Recipes.
+[1512月2026 16:59:29.651] [main/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded multiblock data for 51 machines
+[1512月2026 16:59:30.286] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:naphtha as Portable Generator Fuel. (256RF/t 9mB/t)
+[1512月2026 16:59:30.286] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:gasoline as Portable Generator Fuel. (256RF/t 6mB/t)
+[1512月2026 16:59:30.286] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:benzol as Portable Generator Fuel. (256RF/t 6mB/t)
+[1512月2026 16:59:30.286] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:gasoline as Motorboat Fuel. (1 mB/t)
+[1512月2026 16:59:30.286] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:naphtha as Motorboat Fuel. (2 mB/t)
+[1512月2026 16:59:30.286] [Server thread/INFO] [immersivepetroleum/FuelHandler/]: Added immersivepetroleum:benzol as Motorboat Fuel. (2 mB/t)
+[1512月2026 16:59:30.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[1512月2026 16:59:30.649] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[1512月2026 16:59:30.744] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 156 ms
+[1512月2026 16:59:30.757] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Started game test server
+[1512月2026 16:59:30.789] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[1512月2026 16:59:30.792] [Server thread/INFO] [mctmods.immersivetechnology.core.lib.Reference/]: HELLO FROM SERVER STARTING
+[1512月2026 16:59:30.849] [Server thread/INFO] [immersiveengineering/]: Finished recipe profiler for Arc Recycling, took 55 milliseconds
+[1512月2026 16:59:30.911] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 60 tests are now running at position -13088993, -59, -5414501!
+[1512月2026 16:59:31.830] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:0' (50 tests)...
+[1512月2026 16:59:31.870] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [                                                            ]
+[1512月2026 16:59:31.962] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Applying multiblock override for immersiveengineering:fermenter: json shape, 4 ports
+[1512月2026 16:59:31.962] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for fermenter: W=3, H=3, L=3
+[1512月2026 16:59:31.971] [Server thread/ERROR] [net.minecraft.world.entity.ai.village.poi.PoiSection/]: POI data mismatch: never registered at BlockPos{x=-13088903, y=-58, z=-5414495}
+[1512月2026 16:59:31.971] [Server thread/ERROR] [net.minecraft.world.entity.ai.village.poi.PoiSection/]: POI data mismatch: never registered at BlockPos{x=-13088903, y=-58, z=-5414494}
+[1512月2026 16:59:31.972] [Server thread/ERROR] [net.minecraft.world.entity.ai.village.poi.PoiSection/]: POI data mismatch: never registered at BlockPos{x=-13088902, y=-58, z=-5414495}
+[1512月2026 16:59:31.983] [Server thread/ERROR] [net.minecraft.world.entity.ai.village.poi.PoiSection/]: POI data mismatch: never registered at BlockPos{x=-13088902, y=-58, z=-5414494}
+[1512月2026 16:59:32.038] [Server thread/INFO] [com.immersiveconvergence.core.lib.ICLib/]: Loaded dimensions for electrolytic_crucible_battery: W=3, H=4, L=9
+[1512月2026 16:59:32.344] [Server thread/INFO] [immersiveengineering/]: Recipes for potions: minecraft:water_breathing, minecraft:healing, minecraft:poison, minecraft:weakness, minecraft:strong_turtle_master, minecraft:long_poison, minecraft:strong_harming, minecraft:long_slow_falling, minecraft:awkward, minecraft:strong_strength, minecraft:harming, minecraft:strong_regeneration, minecraft:swiftness, minecraft:long_weakness, minecraft:regeneration, minecraft:fire_resistance, minecraft:long_turtle_master, minecraft:slowness, minecraft:strong_poison, minecraft:long_regeneration, minecraft:long_night_vision, minecraft:long_fire_resistance, minecraft:leaping, minecraft:strong_healing, minecraft:slow_falling, minecraft:long_leaping, minecraft:long_strength, minecraft:weaving, minecraft:turtle_master, minecraft:long_swiftness, minecraft:water, minecraft:infested, minecraft:long_slowness, minecraft:oozing, minecraft:wind_charged, minecraft:strength, minecraft:invisibility, minecraft:strong_slowness, minecraft:long_water_breathing, minecraft:night_vision, minecraft:long_invisibility, minecraft:strong_leaping, minecraft:strong_swiftness
+[1512月2026 16:59:32.408] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++_++++++++++++++_+++++++++++++++++++++_++++++++          ]
+[1512月2026 16:59:32.451] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++_++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.484] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++_++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.511] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++_++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.536] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.552] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.566] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.580] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.592] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.602] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.612] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.622] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.631] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.639] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.645] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.653] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.660] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.668] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.675] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.684] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.691] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.701] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.724] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.732] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.740] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.747] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.753] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.761] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.767] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.778] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.785] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.792] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.799] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.805] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.812] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.820] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.826] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.831] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.836] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.843] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.848] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.853] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.859] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.865] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.871] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.877] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.882] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.887] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.892] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.897] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.902] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.906] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.912] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.918] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.926] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.931] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.936] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.941] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.946] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.951] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.956] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.961] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.966] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.971] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.976] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.982] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.988] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:32.995] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.003] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.009] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.017] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.022] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.027] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.032] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.037] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.038] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_OXYGEN_BLOCKAGE setup: H2=10000mB O2=5000mB
+[1512月2026 16:59:33.043] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.047] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.052] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.057] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.061] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.066] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.070] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.075] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.080] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.085] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.090] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.095] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.100] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.105] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.110] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.116] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.121] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.125] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.131] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.135] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.140] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.145] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.150] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.154] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.159] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.163] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.168] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.173] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.177] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.183] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.188] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.194] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.199] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.207] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.213] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.218] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.224] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.228] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.233] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.238] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.244] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.251] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.257] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.262] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.266] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.271] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.276] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.280] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.285] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.289] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.293] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.298] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.303] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.308] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.312] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.316] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.321] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.326] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.330] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.335] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.340] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.344] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.348] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.353] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.358] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.362] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.366] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.370] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.374] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.378] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.383] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.387] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.391] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.395] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.399] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.400] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_OXYGEN_BLOCKAGE both tanks full after ten batches: H2=10000mB O2=10000mB
+[1512月2026 16:59:33.404] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.409] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.414] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.419] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.424] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.428] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.432] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.436] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.440] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.444] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.448] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.452] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.456] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.460] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.464] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.464] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_OXYGEN_BLOCKAGE full O2 result: H2=2000mB O2=10000mB; hydrogen advanced while oxygen stayed full
+[1512月2026 16:59:33.468] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.472] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.476] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.480] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.484] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.487] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.491] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.495] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.499] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.503] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.506] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.510] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.514] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.518] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.522] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++_++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.522] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_OXYGEN_BLOCKAGE after drain: H2=4000mB O2=10000mB acceptedFE=7374848
+[1512月2026 16:59:33.636] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:1' (10 tests)...
+[1512月2026 16:59:33.764] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++          ]
+[1512月2026 16:59:33.997] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_BASELINE input before injection=0mB
+[1512月2026 16:59:34.004] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++ _+++]
+[1512月2026 16:59:34.009] [Server thread/ERROR] [net.minecraft.world.entity.ai.village.poi.PoiSection/]: POI data mismatch: never registered at BlockPos{x=-13088840, y=-58, z=-5414363}
+[1512月2026 16:59:34.009] [Server thread/ERROR] [net.minecraft.world.entity.ai.village.poi.PoiSection/]: POI data mismatch: never registered at BlockPos{x=-13088840, y=-58, z=-5414362}
+[1512月2026 16:59:34.009] [Server thread/ERROR] [net.minecraft.world.entity.ai.village.poi.PoiSection/]: POI data mismatch: never registered at BlockPos{x=-13088839, y=-58, z=-5414363}
+[1512月2026 16:59:34.009] [Server thread/ERROR] [net.minecraft.world.entity.ai.village.poi.PoiSection/]: POI data mismatch: never registered at BlockPos{x=-13088839, y=-58, z=-5414362}
+[1512月2026 16:59:34.022] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.031] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.038] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.047] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.054] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.060] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.065] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.070] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.075] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_+++__+++]
+[1512月2026 16:59:34.080] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++_+++]
+[1512月2026 16:59:34.084] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++_+++]
+[1512月2026 16:59:34.090] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++_+++]
+[1512月2026 16:59:34.095] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++_+++]
+[1512月2026 16:59:34.100] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++_+++]
+[1512月2026 16:59:34.105] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_BASELINE one batch: poweredTicks=302, inputBefore=0mB, acceptedFE=618496, netConsumedFE=616448, storedAfter=2048FE, H2=2000mB, O2=1000mB
+[1512月2026 16:59:34.106] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.110] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.115] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.119] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.123] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.127] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.133] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.138] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.142] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.147] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.152] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.156] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.160] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.164] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.168] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.173] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.176] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.180] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.184] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.188] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.192] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.196] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.201] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.205] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.209] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.215] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.219] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.224] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.228] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.232] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.236] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.240] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.244] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.249] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.253] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.257] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.261] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.265] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.269] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.273] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.277] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.281] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.285] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.289] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.292] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.297] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.300] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.304] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.308] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.312] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.315] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.319] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.322] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.326] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.329] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.333] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.336] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.339] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.343] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.347] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.350] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.352] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_BLOCKAGE stable full hydrogen output: H2=10000mB O2=5000mB tanks=immersivetechnology:hydrogen:10000/10000, immersive_aeronautics:oxygen:5000/10000
+[1512月2026 16:59:34.354] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.358] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.362] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.366] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.369] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.373] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.376] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.380] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.384] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.393] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.397] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.400] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.403] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.407] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.408] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_BLOCKAGE full-H2 batch result: H2=10000mB O2=6000mB; secondary output advanced while H2 remained full
+[1512月2026 16:59:34.410] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.413] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.417] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.420] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.423] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.426] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.429] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.433] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.436] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.440] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.445] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.449] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.454] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.457] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.460] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++]
+[1512月2026 16:59:34.462] [Server thread/INFO] [immersive_aeronautics/]: IA_ELECTROLYSIS_BLOCKAGE after drain: H2=10000mB O2=7000mB acceptedFE=4302848
+[1512月2026 16:59:34.462] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[1512月2026 16:59:34.463] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 60 GAME TESTS COMPLETE IN 3.551 s ======================
+[1512月2026 16:59:34.463] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: All 60 required tests passed :)
+[1512月2026 16:59:34.464] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================
+[1512月2026 16:59:34.470] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[1512月2026 16:59:34.470] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[1512月2026 16:59:34.470] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[1512月2026 16:59:34.758] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[1512月2026 16:59:34.998] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[1512月2026 16:59:35.004] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[1512月2026 16:59:35.024] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[1512月2026 16:59:35.025] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[1512月2026 16:59:35.025] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[1512月2026 16:59:35.025] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[1512月2026 16:59:35.039] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Game test server shutting down

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:blueprint/mold_seal",
+      "materials": [
+        {
+          "kind": "serializer",
+          "value": "immersiveengineering:blueprint"
+        },
+        {
+          "kind": "item_tag",
+          "value": "c:plates/steel"
+        },
+        {
+          "kind": "item",
+          "value": "immersiveengineering:wirecutter"
+        }
+      ]
+    }
+  ],
+  "type": "immersiveengineering:blueprint",
+  "category": "molds",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/steel"
+      },
+      "count": 3
+    },
+    {
+      "item": "immersiveengineering:wirecutter"
+    }
+  ],
+  "result": {
+    "id": "immersive_aeronautics:mold_seal"
+  }
+}

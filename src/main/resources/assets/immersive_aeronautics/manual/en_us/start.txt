@@ -1,0 +1,17 @@
+Immersive Aeronautics
+From pit to launch pad
+A rocket carries two large tanks. One holds fuel and the other holds oxidizer. An engine on the ground can draw all the air it needs, but a rocket has to take the means of burning its fuel along with it.<br>
+Fortunately, a good deal of what you'll need is already at hand in the mine and the refinery. Start by feeding some coke to the Arc Furnace.<np>
+Look for ilmenite between Y -64 and -8 in the Overworld with an iron pickaxe. An Excavator can also find it in Bauxite and Ilmenite Placer deposits. Smelt it with coke in the Arc Furnace for titanium.<br>
+Four titanium ingots, one vanadium dust and an aluminium ingot yield four Aerospace Alloy Ingots. Mining either uranium ore may turn up vanadium dust along with raw uranium. Silk Touch leaves it in the ore.<np>
+Hammer an ingot into a plate, or fit a plate mold to the <link;metal_press;Metal Press>. Engines need nickel, chromium, molybdenum dust from crushed copper ore and chemical-resistant seals.<br>
+An alloy ingot with alloy sheetmetal in all four corners gives an Aviation Engineering Frame. Add four steel mechanical components for four Aviation Engineering Blocks or four redstone dust for the redstone kind.<np>
+Distil petroleum gas into ethylene. A nickel plate in the Refinery catalyses the conversion of ethylene to molten polyethylene. Fit a block mold to the <link;bottling_machine;Bottling Machine> and cast eight blocks for the lining of your first <link;immersive_aeronautics:chemical_reactor_pe;Chemical Reactor>.<br>
+Switch to a plate mold and arrange four of the resulting plates in a diamond for eight gaskets. PTFE plates give chemical-resistant seals in the same way.<np>
+For larger orders, take three steel plates, wirecutters and the metal press molds blueprint to the Engineer's Workbench. Fit the resulting seal ring mold to the press. Each plate now gives three seals. The same mold takes either plastic.<br>
+Divert some molten polyethylene to a <link;immersive_aeronautics:spinning_machine;Spinning Machine> and you'll have yarn for your space suit as well.<np>
+Hover over the question mark beside a drawing for the bill of materials. An Immersive Petroleum Projector lets you turn or mirror the plan, lock it and build a layer at a time.<br>
+Use the Engineer's Hammer on the Redstone Engineering Block shown in each entry. If nothing happens, check the arrows on the conveyors too. Mirroring the plan swaps left and right.<np>
+Moving shop? Mine any part with a pickaxe to collect the lot in stages. Bare hands work slowly. With the wrong tool or none at all, you lose the block you break. In Creative you can break machines by hand without dropping materials.<br>
+Sneak to leave the rest in place. Replace one block and use the hammer again. Immersive Convergence's template mode always does this.<np>
+Running machines drop solid inputs, catalysts and products. Power and fluids are lost. Drain first to save fluids. Rockets require a pickaxe and a clear cabin and hatch.

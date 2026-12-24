@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:electrolyze_water",
+      "materials": [
+        {"kind": "serializer", "value": "immersivetechnology:electrolytic_crucible_battery"},
+        {"kind": "fluid", "value": "immersivetechnology:hydrogen"},
+        {"kind": "fluid_tag", "value": "minecraft:water"}
+      ]
+    }
+  ],
+  "type": "immersivetechnology:electrolytic_crucible_battery",
+  "energy": 327680,
+  "inputAmount": 1000,
+  "inputTag": "minecraft:water",
+  "result0": {
+    "amount": 2000,
+    "id": "immersivetechnology:hydrogen"
+  },
+  "result1": {
+    "amount": 1000,
+    "id": "immersive_aeronautics:oxygen"
+  },
+  "time": 160
+}

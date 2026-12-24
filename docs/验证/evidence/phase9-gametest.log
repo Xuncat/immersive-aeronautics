@@ -1,0 +1,9 @@
+[1512月2026 22:02:44.165] [main/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [immersive_aeronautics]
+[1512月2026 22:02:48.504] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Started game test server
+[1512月2026 22:02:48.700] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 95 tests are now running at position -13064305, -59, 11198494!
+[1512月2026 22:02:50.069] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:0' (50 tests)...
+[1512月2026 22:02:58.609] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:1' (45 tests)...
+[1512月2026 22:03:03.424] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 95 GAME TESTS COMPLETE IN 14.72 s ======================
+[1512月2026 22:03:03.425] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: All 95 required tests passed :)
+[1512月2026 22:03:03.425] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================
+[1512月2026 22:03:04.752] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Game test server shutting down

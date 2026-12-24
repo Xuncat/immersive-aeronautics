@@ -1,0 +1,9 @@
+{
+  "parent": "immersive_aeronautics:block/blower",
+  "display": {
+    "gui": {
+      "rotation": [15, 202, 0],
+      "scale": [0.8, 0.8, 0.8]
+    }
+  }
+}

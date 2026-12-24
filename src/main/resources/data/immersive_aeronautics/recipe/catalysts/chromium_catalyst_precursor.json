@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:catalysts/chromium_catalyst_precursor",
+      "materials": [
+        {"kind": "item", "value": "immersivetechnology:dust_chromium"}
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "lining": "pe",
+  "inputs": [
+    {"fluid": "minecraft:water", "amount": 250}
+  ],
+  "items": [
+    {"item": "immersivetechnology:dust_chromium", "count": 1},
+    {"item": "minecraft:clay_ball", "count": 1}
+  ],
+  "results": [],
+  "item_results": [
+    {"item": "immersive_aeronautics:chromium_catalyst_precursor", "count": 1}
+  ],
+  "time": 80,
+  "energy": 128
+}

@@ -1,0 +1,7 @@
+[1512月2026 20:34:20.105] [Server thread/INFO] [immersive_aeronautics/]: HULL_SERVER both templates formed
+[1512月2026 20:34:30.020] [Server thread/WARN] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev moved too quickly! 12.5,7.0,24.5
+[1512月2026 20:34:30.037] [Server thread/WARN] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev moved too quickly! 12.5,7.0,24.5
+[1512月2026 20:34:30.054] [Server thread/WARN] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev moved too quickly! 12.5,7.0,24.5
+[1512月2026 20:34:33.322] [Server thread/INFO] [immersive_aeronautics/]: HULL_SERVER occupied=true position=(87.5, 115.0, 87.5)
+[1512月2026 20:34:42.465] [Server thread/INFO] [immersive_aeronautics/]: HULL_SERVER occupied=false position=(87.5, 115.0, 93.5)
+[1512月2026 20:34:44.067] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server

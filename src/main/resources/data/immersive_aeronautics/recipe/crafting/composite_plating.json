@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "APA"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:plates/aerospace_alloy"
+    },
+    "P": {
+      "item": "immersive_aeronautics:plate_ptfe"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:composite_plating",
+    "count": 2
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:ammonia",
+      "amount": 500
+    },
+    {
+      "fluid": "immersive_aeronautics:argon",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:compound_refrigerant",
+      "amount": 600
+    }
+  ],
+  "time": 40,
+  "energy": 320,
+  "lining": "pe"
+}

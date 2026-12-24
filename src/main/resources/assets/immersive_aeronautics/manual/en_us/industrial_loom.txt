@@ -1,0 +1,11 @@
+Industrial Loom
+Warp and weft
+Once you have a few conveyor belts, you can put them to work weaving the fabric for more conveyor belts.<np>
+Build the 5×3×3 structure (45 blocks) with both belts running right. Use the Engineer's Hammer on the front left Redstone Engineering Block on layer two. Power goes in at the back, yarn on the left. Take fabric from the right or use the slots.<br>
+If several patterns fit, click through them while idle to return to automatic selection. The button only appears for a choice or a locked pattern.<np>
+Draw an Aerospace Alloy Ingot into two fine wires with a wire mold in the <link;metal_press;Metal Press>. One wire, two spools of polyethylene yarn and one glass fibre make two pieces of Aerospace Fabric in 120 ticks at 96 FE/t.<br>
+Two bundles of aramid fibre give one Aramid Fabric in 100 ticks at 80 FE/t. One bucket of dope makes enough for four suit liners. Either fabric works with insulation, PTFE plates and seals.<np>
+Centre a piece of Aramid Fabric over a row of iron ingot, redstone dust and iron ingot for eight basic conveyor belts. The Assembler can follow the same pattern.<br>
+Six industrial hemp fibres give one Tough Fabric in 60 ticks at 48 FE/t. Six pieces make a windmill sail in the Assembler. The fabric also comes in handy for insulated coils and gliders. You can still weave it by hand.<np>
+The loom will even weave steel! Draw a steel ingot into two wires and weave them into a sheet of mesh in 80 ticks at 64 FE/t.<br>
+Put a gasket on either side of the mesh and glass fibre above it for two sealed vents. A sheet of mesh above a metal ladder gives three steel scaffold covered ladders.

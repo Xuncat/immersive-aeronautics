@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:arcfurnace/alloy_heat_resistant",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:arc_furnace"},
+        {"kind": "item_tag", "value": "c:ingots/chromium"},
+        {"kind": "item_tag", "value": "c:ingots/nickel"},
+        {"kind": "item_tag", "value": "c:ingots/heat_resistant_alloy"},
+        {"kind": "item_tag", "value": "c:slag"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:arc_furnace",
+  "additives": [
+    {
+      "tag": "c:ingots/chromium"
+    }
+  ],
+  "energy": 51200,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/nickel"
+    },
+    "count": 2
+  },
+  "results": [
+    {
+      "basePredicate": {
+        "tag": "c:ingots/heat_resistant_alloy"
+      },
+      "count": 3
+    }
+  ],
+  "slag": {
+    "tag": "c:slag"
+  },
+  "time": 100
+}

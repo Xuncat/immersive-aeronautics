@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "h": {
+      "tag": "c:ingots/heat_resistant_alloy"
+    }
+  },
+  "pattern": [
+    "h",
+    "h"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersive_aeronautics:gas_nozzle"
+  }
+}

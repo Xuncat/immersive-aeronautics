@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:ammonia_from_meat",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:fermenter"},
+        {"kind": "item_tag", "value": "immersive_aeronautics:meat"}
+      ]
+    }
+  ],
+  "type":"immersiveengineering:fermenter",
+  "fluid":{"id":"immersive_aeronautics:ammonia","amount":300},
+  "input":{"tag":"immersive_aeronautics:meat"},
+  "energy":256
+}

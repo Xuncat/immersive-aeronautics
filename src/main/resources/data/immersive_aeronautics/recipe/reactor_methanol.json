@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_methanol",
+      "materials": [
+        {"kind": "fluid", "value": "immersivetechnology:hydrogen"},
+        {"kind": "item_tag", "value": "immersive_aeronautics:methanol_catalysts"}
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:carbon_monoxide",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersivetechnology:hydrogen",
+      "amount": 200,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:methanol",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 20,
+  "energy": 256,
+  "catalyst": {
+    "tag": "immersive_aeronautics:methanol_catalysts"
+  },
+  "lining": "pe"
+}

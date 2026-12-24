@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    " F ",
+    "R R"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "F": {
+      "item": "immersive_aeronautics:aviation_frame"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:aviation_rs_engineering",
+    "count": 4
+  },
+  "group": "immersive_aeronautics:aviation_rs_engineering"
+}

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:ethylene_from_petroleum_gas",
+      "materials": [
+        {"kind": "serializer", "value": "immersivepetroleum:distillation"},
+        {"kind": "fluid_tag", "value": "c:petroleum_gas"}
+      ]
+    }
+  ],
+  "type":"immersivepetroleum:distillation",
+  "input":{"amount":1000,"tag":"c:petroleum_gas"},
+  "results":[{"amount":1000,"id":"immersive_aeronautics:ethylene"}],
+  "time":80,
+  "energy":256
+}

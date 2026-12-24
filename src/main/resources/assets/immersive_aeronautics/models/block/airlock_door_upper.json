@@ -1,0 +1,7 @@
+{
+  "parent": "immersive_aeronautics:block/airlock_door_lower",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "panel": "immersive_aeronautics:block/airlock_door_upper"
+  }
+}

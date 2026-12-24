@@ -1,0 +1,42 @@
+[00:16:57] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE assembled
+[00:17:03] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE IE hammer formed main hull=true
+[00:17:03] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE formed both
+[00:17:23] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=560 hatch=false player=(256.35, 143.0, -233.4) seated=false
+[00:17:24] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=580 hatch=false player=(256.35, 143.0, -233.4) seated=false
+[00:17:25] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=600 hatch=true player=(256.35, 143.0, -233.4) seated=false
+[00:17:26] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=620 hatch=true player=(256.35, 143.0, -233.4) seated=false
+[00:17:27] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=640 hatch=true player=(256.35, 143.0, -233.64950801478918) seated=false
+[00:17:28] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=660 hatch=true player=(256.35, 143.0, -237.88929843295682) seated=false
+[00:17:29] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=680 hatch=true player=(256.35, 143.0, -239.44029851689427) seated=false
+[00:17:30] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=700 hatch=true player=(256.35, 143.0, -239.44029851689427) seated=false
+[00:17:31] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=720 hatch=false player=(256.35, 143.0, -239.44029851689427) seated=false
+[00:17:32] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=740 hatch=false player=(256.35, 143.0, -239.44029851689427) seated=false
+[00:17:33] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=760 hatch=false player=(256.35, 143.0, -239.44029851689427) seated=false
+[00:17:34] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=780 hatch=true player=(256.35, 143.0, -239.44029851689427) seated=false
+[00:17:35] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=800 hatch=true player=(256.35, 143.0, -239.44029851689427) seated=false
+[00:17:36] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=820 hatch=true player=(255.5, 143.0, -240.5) seated=true
+[00:17:37] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=840 hatch=true player=(255.5, 143.0, -240.5) seated=true
+[00:17:38] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=860 hatch=true player=(256.35, 143.0, -239.44029851689427) seated=false
+[00:17:39] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=880 hatch=true player=(256.35, 143.0, -237.32511651125034) seated=false
+[00:17:40] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=900 hatch=true player=(256.35, 143.0, -233.84055983898963) seated=false
+[00:17:41] [Server thread/INFO] [immersive_aeronautics/]: TEN_STAGE tick=920 hatch=true player=(256.35, 143.0, -233.83171813642912) seated=false
+BUILD SUCCESSFUL in 1m 36s
+[00:16:59] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-before.png
+[00:17:00] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE click MutableBlockPos{x=256, y=145, z=-238} BLOCK PASS
+[00:17:02] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-hammer.png
+[00:17:05] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-wide.png
+[00:17:10] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-booster.png
+[00:17:14] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-ports.png
+[00:17:19] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-linked.png
+[00:17:24] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-closed.png
+[00:17:25] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE click MutableBlockPos{x=256, y=144, z=-238} BLOCK SUCCESS
+[00:17:25] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-slide.png
+[00:17:26] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-open.png
+[00:17:30] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-inside.png
+[00:17:31] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE click MutableBlockPos{x=257, y=144, z=-238} BLOCK SUCCESS
+[00:17:33] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-shut.png
+[00:17:33] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE click MutableBlockPos{x=256, y=144, z=-239} BLOCK SUCCESS
+[00:17:35] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE click MutableBlockPos{x=256, y=144, z=-242} BLOCK SUCCESS
+[00:17:36] [IO-Worker-1/INFO] [immersive_aeronautics/]: TEN_STAGE checked10 已将截图保存为checked10-seat.png
+[00:17:37] [Render thread/INFO] [immersive_aeronautics/]: TEN_STAGE click MutableBlockPos{x=255, y=144, z=-242} BLOCK SUCCESS
+BUILD SUCCESSFUL in 1m 19s

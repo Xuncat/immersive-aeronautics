@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SMS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:sheetmetals/steel"
+    },
+    "M": {
+      "item": "immersiveengineering:component_steel"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:steel_impeller"
+  }
+}

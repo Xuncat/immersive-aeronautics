@@ -1,0 +1,93 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/insulated_tank"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/insulated_tank",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/insulated_tank",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/insulated_tank",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "top": "input"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/tank_input",
+        "x": 0
+      }
+    },
+    {
+      "when": {
+        "bottom": "input"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/tank_input",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "top": "output"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/tank_output",
+        "x": 0
+      }
+    },
+    {
+      "when": {
+        "bottom": "output"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/tank_output",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "top": "overflow"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/tank_overflow",
+        "x": 0
+      }
+    },
+    {
+      "when": {
+        "bottom": "overflow"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/tank_overflow",
+        "x": 180
+      }
+    }
+  ]
+}

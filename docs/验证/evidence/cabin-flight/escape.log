@@ -1,0 +1,40 @@
+[21:31:59] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE formed immersive_aeronautics:multiblocks/spacecraft
+[21:31:59] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE formed immersive_aeronautics:multiblocks/booster
+[21:31:59] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE formed immersive_aeronautics:multiblocks/booster
+[21:31:59] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE two real boosters attached
+[21:31:59] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE pilot seated
+[21:32:03] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE Earth departure accepted
+[21:32:05] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-countdown.png
+[21:32:09] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE Esc and held repeat return to cabin without opening a screen
+[21:32:09] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE second Esc opens the pause menu
+[21:32:09] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-liftoff.png
+[21:32:14] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-ascent-cabin.png
+[21:32:14] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE cabin free-look after launch
+[21:32:27] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-coast.png
+[21:32:49] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为loading-moon.png
+[21:32:52] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-arrival.png
+[21:32:55] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-entry.png
+[21:32:57] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-reentry-cabin.png
+[21:33:00] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-levelled.png
+[21:33:03] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE cabin preference survives the dimension handoff
+[21:33:03] [IO-Worker-3/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为5-landing.png
+[21:33:05] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE Moon landing restored seat and hull
+[21:33:08] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE Moon return accepted
+[21:33:10] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-countdown.png
+[21:33:14] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE Esc and held repeat return to cabin without opening a screen
+[21:33:14] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE second Esc opens the pause menu
+[21:33:14] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-liftoff.png
+[21:33:19] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-ascent-cabin.png
+[21:33:20] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE cabin free-look after launch
+[21:33:32] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-coast.png
+[21:33:54] [IO-Worker-2/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为loading-home.png
+[21:33:56] [IO-Worker-9/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-arrival.png
+[21:33:59] [IO-Worker-9/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-entry.png
+[21:34:01] [IO-Worker-9/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-reentry-cabin.png
+[21:34:04] [IO-Worker-9/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-levelled.png
+[21:34:07] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE cabin preference survives the dimension handoff
+[21:34:07] [IO-Worker-9/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为6-landing.png
+[21:34:09] [Server thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE round trip restored hull and charged fuel once
+[21:34:11] [Render thread/INFO] [immersive_aeronautics/]: CABIN_SMOKE original camera restored
+[21:34:11] [IO-Worker-9/INFO] [immersive_aeronautics/]: CABIN_SMOKE screenshot 已将截图保存为home-restored.png
+BUILD SUCCESSFUL in 2m 50s

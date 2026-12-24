@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "immersive_aeronautics:fluid/fluid_still"
+    },
+    {
+      "type": "single",
+      "resource": "immersive_aeronautics:fluid/fluid_flow"
+    },
+    {
+      "type": "single",
+      "resource": "immersive_aeronautics:fluid/gas_still"
+    },
+    {
+      "type": "single",
+      "resource": "immersive_aeronautics:fluid/gas_flow"
+    },
+    {
+      "type": "single",
+      "resource": "immersive_aeronautics:fluid/melt_still"
+    },
+    {
+      "type": "single",
+      "resource": "immersive_aeronautics:fluid/melt_flow"
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "minecraft:block/iron_ore",
+        "minecraft:block/deepslate_iron_ore"
+      ],
+      "palette_key": "immersive_aeronautics:palette/ore_key",
+      "permutations": {
+        "ia_ilmenite": "immersive_aeronautics:palette/ilmenite"
+      }
+    },
+    {
+      "type": "single",
+      "resource": "immersive_aeronautics:block/fluid_input"
+    }
+  ]
+}

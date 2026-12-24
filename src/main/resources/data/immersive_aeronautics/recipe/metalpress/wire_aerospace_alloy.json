@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:metalpress/wire_aerospace_alloy",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:metal_press"},
+        {"kind": "item", "value": "immersiveengineering:mold_wire"},
+        {"kind": "item_tag", "value": "c:ingots/aerospace_alloy"},
+        {"kind": "item", "value": "immersive_aeronautics:wire_aerospace_alloy"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/aerospace_alloy"
+  },
+  "mold": "immersiveengineering:mold_wire",
+  "result": {
+    "basePredicate": {"item": "immersive_aeronautics:wire_aerospace_alloy"},
+    "count": 2
+  }
+}

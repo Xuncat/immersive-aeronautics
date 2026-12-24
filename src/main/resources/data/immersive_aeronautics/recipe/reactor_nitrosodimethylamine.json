@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_nitrosodimethylamine",
+      "materials": [
+        {"kind": "fluid", "value": "immersivetechnology:nitric_acid"}
+      ]
+    }
+  ],
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:dimethylamine",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersive_aeronautics:nitrogen_dioxide",
+      "amount": 200,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:nitrosodimethylamine",
+      "amount": 100,
+      "temperature": "ambient"
+    },
+    {
+      "fluid": "immersivetechnology:nitric_acid",
+      "amount": 100,
+      "temperature": "ambient"
+    }
+  ],
+  "time": 24,
+  "energy": 320,
+  "lining": "ptfe"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{ "type": "minecraft:item", "name": "immersive_aeronautics:airlock_door" }],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "immersive_aeronautics:airlock_door",
+          "properties": { "half": "lower" }
+        },
+        { "condition": "minecraft:survives_explosion" }
+      ]
+    }
+  ]
+}

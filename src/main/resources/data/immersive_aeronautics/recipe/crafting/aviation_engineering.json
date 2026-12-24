@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MFM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "immersiveengineering:component_steel"
+    },
+    "F": {
+      "item": "immersive_aeronautics:aviation_frame"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:aviation_engineering",
+    "count": 4
+  }
+}

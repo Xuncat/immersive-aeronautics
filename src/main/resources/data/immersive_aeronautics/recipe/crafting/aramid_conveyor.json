@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:crafting/aramid_conveyor",
+      "materials": [
+        {
+          "kind": "item",
+          "value": "immersiveengineering:conveyor_basic"
+        },
+        {
+          "kind": "item_tag",
+          "value": "c:ingots/iron"
+        },
+        {
+          "kind": "item_tag",
+          "value": "c:dusts/redstone"
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "IRI"
+  ],
+  "key": {
+    "F": {
+      "item": "immersive_aeronautics:aramid_fabric"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "immersiveengineering:conveyor_basic",
+    "count": 8
+  }
+}

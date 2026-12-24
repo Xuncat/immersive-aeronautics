@@ -1,0 +1,18 @@
+[1512月2026 20:34:21.066] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT position (75.0, 108.0, 69.0) stage 16 0 0
+[1512月2026 20:34:24.071] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT position (75.0, 108.0, 69.0) stage 76 0 0
+[1512月2026 20:34:24.192] [IO-Worker-1/INFO] [immersive_aeronautics/]: HULL_CLIENT exterior 已将截图保存为hull-exterior.png
+[1512月2026 20:34:27.060] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT position (75.0, 108.0, 69.0) stage 136 0 0
+[1512月2026 20:34:30.056] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT position (87.5, 115.0, 93.5) stage 196 0 0
+[1512月2026 20:34:31.945] [IO-Worker-1/INFO] [immersive_aeronautics/]: HULL_CLIENT board 已将截图保存为hull-board.png
+[1512月2026 20:34:33.066] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT position (87.5, 115.0, 93.5) stage 196 60 0
+[1512月2026 20:34:33.269] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT use SUCCESS at MutableBlockPos{x=87, y=116, z=90} sneak=false
+[1512月2026 20:34:33.317] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT seated (87.5, 115.0, 87.5) yaw=180.0 pitch=0.0
+[1512月2026 20:34:35.796] [IO-Worker-1/INFO] [immersive_aeronautics/]: HULL_CLIENT view 已将截图保存为hull-view.png
+[1512月2026 20:34:36.064] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT position (87.5, 115.0, 87.5) stage 196 65 55
+[1512月2026 20:34:38.445] [IO-Worker-1/INFO] [immersive_aeronautics/]: HULL_CLIENT ground 已将截图保存为hull-ground.png
+[1512月2026 20:34:39.066] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT position (87.5, 115.0, 87.5) stage 196 65 115
+[1512月2026 20:34:41.037] [IO-Worker-1/INFO] [immersive_aeronautics/]: HULL_CLIENT seat 已将截图保存为hull-seat.png
+[1512月2026 20:34:42.055] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT position (87.5, 115.0, 87.5) stage 196 65 175
+[1512月2026 20:34:42.457] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT use SUCCESS at MutableBlockPos{x=87, y=116, z=86} sneak=true
+[1512月2026 20:34:42.609] [Render thread/INFO] [immersive_aeronautics/]: HULL_CLIENT returned (87.5, 115.0, 93.5) after 184 seated ticks, max vertical drift=0.0
+[1512月2026 20:34:43.983] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!

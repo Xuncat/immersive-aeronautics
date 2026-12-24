@@ -1,0 +1,12 @@
+Factory Wiring and Piping
+Blue in, orange out
+Wired up your new compressor only to find the pulley won't budge? Try a little ammonia. A piece of meat in the <link;fermenter;Fermenter> gives 300 mB, just enough to start one <link;immersive_aeronautics:industrial_compressor;Industrial Compressor>. Suitable seeds give 100 mB of biogas apiece. Draw off the last of the ethanol before changing feed.<np>
+For hydrogen and oxygen, the Electrolytic Crucible Battery from Immersive Technology splits one bucket of water into two buckets of hydrogen and one of oxygen. Fit tanks to both outlets even if you're only after one gas. With one outlet full, the battery can still use up water and waste that gas.<np>
+Power goes to the copper socket on the back of the compressor, heat exchanger, spinner and loom, or at the top right of either reactor. Blue marks inlets and orange marks outlets.<br>
+Fit a lever or redstone wire to the red socket. A signal lights it up and stops the machine. Right-click it with the Engineer's Screwdriver to reverse this. A comparator here measures progress.<np>
+Ingredients stay put until the batch is done. A power cut, lack of coolant or full outlet pauses work. Look for a red outline around a blocked outlet. Hover over a tank for contents and temperature, or the arrow for progress.<br>
+Stop the machine with redstone to take out ingredients and catalysts. A bucket can empty an inlet where pipes can't. Removing a required ingredient resets progress.<np>
+Put steel sheetmetal in the four corners and a gasket in the centre for a Sealed Tank Shell. Two glass fibres and bitumen give four liners. Fit liners above and below the shell and glass on either side for four Insulated Tanks.<br>
+Each holds 12 buckets and keeps them cold when mined. Use an empty hand or a comparator to check the level. Pipe into the sides or use the top inlet and bottom outlet. See <link;immersive_aeronautics:tank_overflow;Insulated Tank Overflow>.<np>
+One bucket holds 1000 mB. Iron, plastic and Reinforced Coated Buckets all hold water and air. If a fluid needs a particular container, you'll be told which to use. Point a bucket at a machine port or any face of a tank to read the amount inside.<br>
+Gas buckets are held upside down. Gas gauges fill from the top as well. Empty gases into a vessel or machine and keep different temperatures in separate tanks.

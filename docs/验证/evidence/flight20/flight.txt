@@ -1,0 +1,65 @@
+[backSave]
+[09:13:40] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 login backSave immersive_aeronautics:moon (318.5, 105.0, 304.5)
+[09:13:40] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 on moon (318.5, 105.0, 304.5) 65
+[09:13:43] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 return true
+[09:13:43] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 80 immersive_aeronautics:moon (318.5, 105.0, 304.5) riding 6/15
+[09:13:47] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 160 immersive_aeronautics:moon (318.5, 108.984375, 304.5) riding 6/95
+[09:13:51] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 240 immersive_aeronautics:moon (318.5, 128.01770833333333, 304.5) riding 6/175
+[09:13:55] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 320 immersive_aeronautics:moon (318.5, 143.31770833333331, 304.5) riding 6/255
+[09:13:59] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 400 immersive_aeronautics:moon (318.5, 153.0, 304.5) riding 6/335
+[09:14:03] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 480 immersive_aeronautics:moon (318.5, 153.0, 304.5) riding 6/415
+BUILD SUCCESSFUL in 55s
+
+[resume1]
+[09:14:37] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 login resume1 immersive_aeronautics:moon (318.5, 153.0, 304.5)
+[09:14:39] [Render thread/INFO] [immersive_aeronautics/]: CHECK19 ESC screen=net.minecraft.client.gui.screens.ReceivingLevelScreen@2af377af type=FIRST_PERSON clock=447
+[09:14:39] [Render thread/INFO] [immersive_aeronautics/]: CHECK19 ESC 2 screen=net.minecraft.client.gui.screens.ReceivingLevelScreen@2af377af clock=447
+[09:14:40] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 80 immersive_aeronautics:moon (318.5, 153.0, 304.5) riding 6/475
+[09:14:44] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 160 minecraft:overworld (302.5, 193.0, 304.5) riding 6/13
+[09:14:48] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 240 minecraft:overworld (302.5, 193.0, 304.5) riding 6/93
+[09:14:52] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 320 minecraft:overworld (302.5, 166.466875, 304.5) riding 6/173
+[09:14:56] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 400 minecraft:overworld (302.5, 146.366875, 304.5) riding 6/253
+[09:14:58] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 landed (303.5, 69.0, 298.5) com.immersiveaeronautics.machine.MachineBlockEntity@736dc747 material 18000
+[09:14:58] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 landed (303.5, 69.0, 298.5) com.immersiveaeronautics.machine.MachineBlockEntity@736dc747 material 18000
+[09:14:58] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 landed (303.5, 69.0, 298.5) com.immersiveaeronautics.machine.MachineBlockEntity@736dc747 material 18000
+BUILD SUCCESSFUL in 50s
+
+[film4]
+[09:16:04] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 login film4 minecraft:overworld (303.5, 69.0, 298.5)
+[09:16:07] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 80 minecraft:overworld (302.5, 145.0, 304.5) riding none
+[09:16:08] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 isPilot true running true contents 50000 50000
+[09:16:08] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 depart true
+[09:16:11] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 160 minecraft:overworld (302.5, 145.0, 304.5) riding 5/70
+[09:16:15] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 240 minecraft:overworld (302.5, 161.86373983739838, 304.5) riding 5/150
+[09:16:19] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 320 minecraft:overworld (302.5, 178.01463414634145, 304.5) riding 5/230
+[09:16:23] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 400 minecraft:overworld (302.5, 190.83544715447155, 304.5) riding 5/310
+[09:16:27] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 480 minecraft:overworld (302.5, 193.0, 304.5) riding 5/390
+[09:16:31] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 560 minecraft:overworld (302.5, 193.0, 304.5) riding 5/470
+[09:16:35] [IO-Worker-1/INFO] [immersive_aeronautics/]: CHECK19 snap 已将截图保存为p20-film4-load5.png
+[09:16:36] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 640 immersive_aeronautics:moon (318.5, 153.0, 304.5) riding 5/0
+[09:16:39] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 720 immersive_aeronautics:moon (318.5, 153.0, 304.5) riding 5/76
+[09:16:43] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 800 immersive_aeronautics:moon (318.5, 133.83, 304.5) riding 5/156
+[09:16:47] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 880 immersive_aeronautics:moon (318.5, 108.63, 304.5) riding 5/236
+[09:16:50] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 on moon (318.5, 105.0, 304.5) 972
+[09:16:51] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 960 immersive_aeronautics:moon (318.5, 105.0, 304.5) riding none
+[09:16:52] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 return true
+[09:16:55] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1040 immersive_aeronautics:moon (318.5, 105.0, 304.5) riding 6/68
+[09:16:59] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1120 immersive_aeronautics:moon (318.5, 122.01133333333334, 304.5) riding 6/148
+[09:17:03] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1200 immersive_aeronautics:moon (318.5, 138.57133333333334, 304.5) riding 6/228
+[09:17:07] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1280 immersive_aeronautics:moon (318.5, 151.398, 304.5) riding 6/308
+[09:17:11] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1360 immersive_aeronautics:moon (318.5, 153.0, 304.5) riding 6/388
+[09:17:13] [Render thread/INFO] [immersive_aeronautics/]: CHECK19 ESC screen=null type=FIRST_PERSON clock=419
+[09:17:13] [Render thread/INFO] [immersive_aeronautics/]: CHECK19 ESC 2 screen=net.minecraft.client.gui.screens.PauseScreen@7ac0799e clock=419
+[09:17:15] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1440 immersive_aeronautics:moon (318.5, 153.0, 304.5) riding 6/468
+[09:17:19] [IO-Worker-6/INFO] [immersive_aeronautics/]: CHECK19 snap 已将截图保存为p20-film4-load6.png
+[09:17:19] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1520 minecraft:overworld (302.5, 193.0, 304.5) riding 6/0
+[09:17:23] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1600 minecraft:overworld (302.5, 193.0, 304.5) riding 6/66
+[09:17:27] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1680 minecraft:overworld (302.5, 178.66750000000002, 304.5) riding 6/146
+[09:17:31] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1760 minecraft:overworld (302.5, 150.4675, 304.5) riding 6/226
+[09:17:34] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 landed (303.5, 69.0, 298.5) material 18000 18000
+[09:17:35] [Server thread/INFO] [immersive_aeronautics/]: CHECK19 server tick 1840 minecraft:overworld (303.5, 69.0, 298.5) riding none
+BUILD SUCCESSFUL in 2m 4s
+
+[p20gate]
+[09:16:54] [Server thread/INFO] [minecraft/GameTestServer]: All 141 required tests passed :)
+BUILD SUCCESSFUL in 39s

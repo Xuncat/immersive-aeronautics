@@ -6,7 +6,7 @@ import com.immersiveaeronautics.registry.IAContent;
 import com.immersiveaeronautics.registry.IADataComponents;
 import com.immersiveaeronautics.registry.IAFluids;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
+import com.immersiveaeronautics.registry.IASounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -105,7 +105,7 @@ public final class OxygenTankItem extends Item {
             player.getInventory().setChanged();
             int left = reserve(player);
             if (left == LOW || left == 0) {
-                player.playNotifySound(SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.PLAYERS, 1, left == 0 ? .5f : 1.5f);
+                player.playNotifySound((left == 0 ? IASounds.EMPTY : IASounds.WARNING).event, SoundSource.PLAYERS, .55f, 1);
                 player.displayClientMessage(Component.translatable(left == 0
                         ? "gui.immersive_aeronautics.no_oxygen" : "gui.immersive_aeronautics.low_oxygen"), true);
             }

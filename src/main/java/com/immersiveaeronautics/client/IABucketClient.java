@@ -144,13 +144,15 @@ public final class IABucketClient {
 
     @SubscribeEvent
     public static void registerColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, layer) -> 0xFF978E9D, IAContent.INGOT_NDFEB.get());
         // Reuse the installed IE sprites, including their shading and resource-pack overrides.
         event.register((stack, layer) -> 0xFFCBDFF8, IAContent.INGOT_TITANIUM.get());
         event.register((stack, layer) -> 0xFFA7B3BD, IAContent.INGOT_AEROSPACE_ALLOY.get(), IAContent.PLATE_AEROSPACE_ALLOY.get());
         event.register((stack, layer) -> 0xFFFFCA9C, IAContent.INGOT_HEAT_RESISTANT_ALLOY.get());
         event.register((stack, layer) -> 0xFFFFEBBA, IAContent.PLATE_PLASTIC.get());
         event.register((stack, layer) -> 0xFFE3F8FF, IAContent.PLATE_PTFE.get());
-        event.register((stack, layer) -> 0xFFB5A1CF, IAContent.DUST_VANADIUM.get());
+        event.register((stack, layer) -> 0xFF65C9FF, IAContent.DUST_APATITE.get());
+        event.register((stack, layer) -> 0xFFB5A1CF, IAContent.RAW_VANADIUM.get(), IAContent.DUST_VANADIUM.get());
         event.register((stack, layer) -> 0xFFC4D6DE, IAContent.DUST_MOLYBDENUM.get());
         event.register(IABucketClient::bucketColor,
                 Items.BUCKET, IAContent.PLASTIC_BUCKET.get(), IAContent.COATED_BUCKET.get());

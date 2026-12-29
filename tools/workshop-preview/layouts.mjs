@@ -14,6 +14,13 @@ export const workshopLayouts=[
     ['SSSLSSS','SSBHBSS','SSSRSSS'],
     ['.BPBPB.','PDDHDDP','SBBLBBS'],['.BPPPB.','BDDLDDB','SBBBBBS']]},
   // Keep the original rows above for saves with already formed workshop machines.
+  {name:'workshop_layout_settler',lining:'ptfe',layers:[
+    ['SSSSS','SLHLS','SSSSS'],['PPLPB','PIHIP','RIIGB'],['.LL..','LHL..','.....']]},
+  {name:'workshop_layout_settler_line',lining:'ptfe',layers:[
+    ['SSSSSSSSS','SLSSHLSSS','SSSSSSSSS'],
+    ['PBPSLSBPB','PICIHIIHP','RIBGBGBGL'],
+    ['PBHSSSSSS','BIBIIIIB.','BBBBBBBB.'],
+    ['..LSSSSSS','LHL......','.........']]},
   {name:'workshop_layout_compressor',layers:[
     ['SSBSS','SLHLS','SSBSS'],['RPBBB','PHHHP','BBBBB'],
     ['LSBBS','LLHLL','BLL..'],['BBDD.','BLDDP','..L..']]},
@@ -21,6 +28,8 @@ export const workshopLayouts=[
     ['PSLSS','SLHLS','SSBSS'],['BLBLT','RLHLL','..LBB'],['DLL..','PPLB.','BP...']]},
   ...['pe','ptfe'].map(id=>({name:'workshop_layout_reactor_'+id,lining:id==='pe'?'engineering_plastic':'ptfe',
     layers:[['SSHS','SLHS','SSLS'],['TIIT','ICHP','IIBR'],['IIBB','BCBL','PIBB'],['BPPP','BLLL','BBLP']]})),
+  {name:'workshop_layout_breeder',layers:[
+    ['SPSLS','SWLWS','SSSSS'],['BSPSB','TCHCT','RWGWB'],['.SPS.','.GLG.','.SBS.']]},
   {name:'workshop_layout_loom',layers:[
     ['SSLSS','SLHLS','SSSSS'],['BLLLB','TSHST','RLLLS'],['BSLSB','BSSSB','SBBBS']]},
   {name:'workshop_layout_exchanger',layers:[

@@ -20,7 +20,7 @@ final class WorkshopGeometry {
             IAMultiblocks.MOD_ID,"textures/block/formed/workshop_preview.png"));
 
     static void draw(WorkshopMultiblock template, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
-                     Direction outlet, float ticks, IndustrialGeometry.Surface cloth, float fraction) {
+                     Direction outlet, float ticks, IndustrialGeometry.Surface cloth, float fraction, boolean charged) {
         var target = buffers.getBuffer(METAL);
         double pick = ticks*Math.PI/12;
         float lift = (float)(2.25*Math.sin(pick)/16);
@@ -30,6 +30,10 @@ final class WorkshopGeometry {
         float[] belt=null;
         for (var group : MESHES.get(template.modelId())) {
             if (group.name.equals("conveyor")) { belt=group.vertices; continue; }
+            boolean phase=group.name.equals("settlerPhase");
+            if(!charged && (phase || group.name.equals("settlerBath") || group.name.equals("vatWater")))continue;
+            boolean plants=group.name.equals("seedlings");
+            if(plants && progress<=0)continue;
             pose.pushPose();
             int tint = switch (group.name) {
                 case "roll", "bobbin", "filament", "winding", "beam", "evenWarp", "oddWarp", "web" -> cloth.tint;
@@ -45,7 +49,6 @@ final class WorkshopGeometry {
                     if (!top) travel = 1-travel;
                     pose.translate(19.5*travel/16,(top?4.09:-4.09)*travel/16,0);
                 }
-                case "airDial" -> spin(pose,Axis.ZP,49.5,27,0,-progress*2.1f);
                 // Surface speeds follow the filament at about half a model pixel per tick.
                 case "drawingRoll" -> spin(pose,Axis.XP,0,23,26,angle(ticks,40));
                 case "idler" -> spin(pose,Axis.XP,0,17,26,angle(ticks,-36));
@@ -55,7 +58,9 @@ final class WorkshopGeometry {
                 case "traverse" -> pose.translate(traverse,0,0);
                 case "tensionBar" -> pose.translate(0,tension,0);
                 case "coupling" -> spin(pose,Axis.YP,22,0,24,angle(ticks,40));
-                case "reactorDial" -> spin(pose,Axis.ZP,51.5,17,0,-progress*2.1f);
+                case "settlerRotor" -> spin(pose,Axis.ZP,39,40,0,angle(ticks,-20));
+                case "lineRotor" -> spin(pose,Axis.ZP,40,56,0,angle(ticks,-20));
+                case "settlerPaddle" -> spin(pose,Axis.YP,23,0,24,angle(ticks,40));
                 case "roll" -> spin(pose,Axis.XP,0,23,40,angle(ticks,120));
                 case "beam" -> spin(pose,Axis.XP,0,32,9,angle(ticks,144));
                 case "shuttle" -> pose.translate(1.4*(1-Math.cos(pick)),0,0);
@@ -77,6 +82,9 @@ final class WorkshopGeometry {
                 float x=data[i];
                 if (winding && x>60/16f) x+=traverse;
                 float y = data[i+1];
+                if (plants) y=24.5f/16 + (y-24.5f/16)*(.18f+.82f*progress);
+                // Move just the lower edge of the upper phase, leaving the glass seals fixed.
+                if (phase && Math.abs(y*16-22)<.01f) y+=(2-4*progress)/16;
                 if (filament && Math.abs(y*16-21.5f)<.5f) y+=tension;
                 if (displacement!=0 && Math.abs(data[i+2]*16-(even?24:26))<1) y+=displacement;
                 target.addVertex(matrix,x,y,data[i+2]).setColor(tint)

@@ -1,0 +1,10 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "tag": "c:gems/apatite"
+  },
+  "result": {
+    "id": "immersive_aeronautics:dust_apatite"
+  }
+}

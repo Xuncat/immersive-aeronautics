@@ -1,0 +1,25 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "lining": "ptfe",
+  "catalyst": {"item": "immersive_aeronautics:ptfe_filter"},
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:rare_earth_solution",
+      "amount": 1000
+    },
+    {
+      "fluid": "immersive_aeronautics:ammonia",
+      "amount": 100
+    }
+  ],
+  "results": [],
+  "time": 80,
+  "energy": 256,
+  "item_results": [
+    {
+      "item": "immersive_aeronautics:rare_earth_precipitate",
+      "count": 1
+    }
+  ]
+}

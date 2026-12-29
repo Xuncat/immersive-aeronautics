@@ -1,0 +1,8 @@
+Permanent Magnets and Motors
+Dispensing with the field coil
+NdFeB permanent magnets allow a high-performance motor to fit into a small housing. Each 100 g batch of <link;immersive_aeronautics:rare_earths;rare earth metal> must contain at least 90 g of praseodymium and neodymium combined. Their ratio is immaterial.<np>
+Place the batch in the main Arc Furnace input with two iron ingots and one borax in the additive slots. Excavating hardened clay deposits in the Overworld yields borax on 10% of successful draws. Press the resulting NdFeB ingot in a <link;metal_press;Metal Press> fitted with a magnetic field mold.<np>
+<&motor>Fit a magnet on either side of a steel mechanical component and a low voltage wire coil above and below to make a High-Performance Motor.<np>
+<&generator>The motor can be fitted to an Immersive Petroleum portable generator. The resulting Portable Permanent Magnet Generator connects directly to the grid.<np>
+Feed fuel through the top or use a bucket to fill or drain the tank. In addition to diesel generator fuels, the machine accepts gasoline, benzol, naphtha, plant oil, ethanol and methanol. Right-click with an empty hand to check the reserve.<np>
+Attach one LV or MV wire directly to the rear terminal. A connector mounted on the casing cannot supply power. Equipment against the rear can also draw power directly. On the Moon both portable generators require a <link;immersive_aeronautics:lunar_habitat;sealed room with oxygen>.

@@ -36,6 +36,22 @@ public final class HabitatAir extends SavedData {
         return level.getDataStorage().get(FACTORY, KEY);
     }
 
+    /**
+     * The index includes permeable machine parts even though only air cells store oxygen.
+     * A breach drops the index immediately, before the remaining gas has finished venting.
+     * Reuse the blower/leak checks so outdoor engines never flood-fill the Moon every tick.
+     */
+    public static boolean hasSealedOxygen(ServerLevel level, BlockPos part) {
+        var air = existing(level);
+        if (air == null) return false;
+        var room = air.sealed.get(part);
+        return room != null && room.amount > 0 && room.loaded(level);
+    }
+
+    public static boolean allowsCombustion(ServerLevel level, BlockPos pos) {
+        return level.dimension() != com.immersiveaeronautics.flight.LunarRoutes.MOON || hasSealedOxygen(level, pos);
+    }
+
     public static void register() {
         NeoForge.EVENT_BUS.addListener(HabitatAir::tick);
         NeoForge.EVENT_BUS.addListener(HabitatAir::unload);
@@ -64,16 +80,26 @@ public final class HabitatAir extends SavedData {
 
     // Invalidate on actual server changes including commands, pistons and explosions.
     public static void changed(ServerLevel level, BlockPos pos, BlockState old, BlockState now) {
-        if (old.isAir() == now.isAir() && old.is(Chamber.AIRTIGHT) == now.is(Chamber.AIRTIGHT)) return;
+        if (old.isAir() == now.isAir() && old.is(Chamber.AIRTIGHT) == now.is(Chamber.AIRTIGHT)
+                && !HullPassage.dynamic(old) && !HullPassage.dynamic(now)) return;
         var air = existing(level);
         if (air == null) return;
         if (!now.isAir() && air.oxygen.remove(pos) != null) {
             air.unschedule(pos);
             air.setDirty();
         }
-        if (air.sealed.isEmpty()) return;
-        air.forget(air.sealed.get(pos));
-        for (var side : Chamber.SIDES) air.forget(air.sealed.get(pos.relative(side)));
+        air.invalidateBoundary(pos);
+    }
+
+    static void coverChanged(ServerLevel level, BlockPos pos) {
+        var air = existing(level);
+        if (air != null) air.invalidateBoundary(pos);
+    }
+
+    private void invalidateBoundary(BlockPos pos) {
+        if (sealed.isEmpty()) return;
+        forget(sealed.get(pos));
+        for (var side : Chamber.SIDES) forget(sealed.get(pos.relative(side)));
     }
 
     private void forget(Chamber room) {

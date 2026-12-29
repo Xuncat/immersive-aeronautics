@@ -172,8 +172,8 @@
 
 症状：14 篇验收文档链接 `../../build/phaseN-verified.jar`，干净 clone 里这些 jar 不存在，链接全断。
 根因：文档把构建产物当作可长期引用的证据，而产物本来就不进库。
-修法：`check_doc_refs` 把「指向 Git 忽略产物的链接」降级为 WARN 并逐次提醒；真要修得改成不链接产物，或把产物归档。
-状态：未修（欠账，只警告）
+修法：历史验收记录改用本地路径标识未入库的构建产物、依赖和日志，保留原有哈希与入库证据链接。
+状态：已修
 来源：docs/验证/第十九批.md
 
 # bug#21
@@ -183,3 +183,45 @@
 修法：六台机器共用 IndustrialBody 的固定件和八边形截面。主控和附属格使用同一坐标变换并按格裁切，传送带留出进料通道。industrialClearanceAllOrientations 对照模板空格、主控、选区与碰撞，并从通道内向上检测罩底，避免误测上层釜体。
 状态：已修，活动细件不逐帧改变碰撞。
 来源：docs/验证/工业多方块改进记录.md
+
+# bug#22
+
+症状：月面拆开主船后原地重组，无法返航。
+根因：精确发射台只存在旧主控的 EarthHome 中，重组得到全新的主控，缺少记录时起飞检查直接拒绝。
+修法：拆除前按维度和主控位置保存一次返航地址，原地成型取回。无地址时按维度比例计算水平坐标并检查地形、边界与净空。
+来源：src/main/java/com/immersiveaeronautics/gametest/RouteAndPortTests.java
+
+# bug#23
+
+症状：拆机后，管道向缓存的物品入口插入黏土球会报告成功，重组后的库存却为空。
+根因：旧入口仍引用已移除的库存，先前只在获取能力时检查机器。
+修法：每次传输核对附属格和原主控，失效后退回物品，拒绝流体与电力传输。重新查询接口后才可使用新机器。
+来源：src/main/java/com/immersiveaeronautics/gametest/RouteAndPortTests.java
+
+# bug#24
+
+症状：芳烃先到且超过 16 桶时占用第二槽，芳纶纺丝原液缺少硫酸的槽位。二氧化氮先到还可能提前反应。
+根因：同种流体满槽后继续搜索空槽，自动选方只知道现有原料。
+修法：同种同温流体满槽退回余量，空闲时可按配方 ID 锁定反应釜，缺料时等待。
+来源：src/main/java/com/immersiveaeronautics/gametest/RouteAndPortTests.java
+
+# bug#25
+
+症状：按手册投入荧石粉与硫酸无法生产氢氟酸。
+根因：配方误用荧石块的物品 ID。
+修法：每批改用 1 份荧石粉，覆盖整条 PTFE 链及中途拆机掉落。
+来源：src/main/java/com/immersiveaeronautics/gametest/PtfeChainTests.java
+
+# bug#26
+
+症状：首次按 8∶1 前往新的月面区块时，主世界发射前卡在落点高度查询。
+根因：沉浸原油给所有群系添加油藏扫描。实机线程栈显示服务端等待月面区块，两条生成线程分别持有油藏锁等待区块、等待同一把锁。
+修法：仅从月海和月陆的地下矿物阶段移除油藏扫描，保留主世界矿脉。测试同时检查平原保留扫描和两个月面群系无扫描。
+来源：src/main/resources/data/immersive_aeronautics/neoforge/biome_modifier/remove_lunar_reservoirs.json
+
+# bug#27
+
+症状：驾驶员已出舱、推进剂已抽空的主船仍拒绝拆除。
+根因：座椅由一个实体提供交互。舱内占用检查把空座椅也算作乘员，刚完成组装且尚未生成座椅的测试船没有触发此问题。
+修法：仅忽略本船的空座椅，实际乘员及其他实体仍阻止拆机。回归测试分别检查舱内有实体和仅剩空座椅两种状态。
+来源：src/main/java/com/immersiveaeronautics/multiblock/VehicleHatch.java

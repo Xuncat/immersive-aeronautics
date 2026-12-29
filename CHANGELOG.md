@@ -1,3 +1,49 @@
+# Immersive Aeronautics 0.3.0
+
+## Upgrading
+
+- Back up the entire world and configuration before upgrading. Keep germplasm crates with their world's saved data. Remove the previous mod JAR on both the server and clients.
+- If the Breeding Vat has its connections on the second layer, move the water pipe and power connection down one block. Facing the front, count from the left along the bottom of the rear wall. Water goes in column two and power in column four.
+- When coming from 0.2, check the Excavator settings and oxygen supply for lunar engines. The 0.3.0-beta.1 changes below are included in 0.3.0.
+
+## Machinery and documentation
+
+- The airlock slides sideways in 16 ticks. Its collision follows the moving panel. An open airlock maintains pressure, but a dismantled one vents the room.
+- The Mixer-Settler circulates one bucket in a dedicated chamber and draws extractant one stage at a time. Fresh feed from another deposit can queue independently. Hover over the impeller to inspect the circulating batch.
+- Enclosed both reactor conveyors, integrated workshop ports into their housings and updated the connected battery casing, electrical contacts and electrolyte flanges.
+- Redrew the NdFeB ingot, magnet, motor, germplasm indexer and chemical-resistant seal. Adjusted the outlines of both PTFE filters.
+- Rewrote the Chinese and English Engineer's Manual entries. JEI now shows separation, breeding and filter repair.
+
+## Agriculture and lunar industry
+
+- Sample sugar cane, industrial hemp, oak saplings and glow berries in the Gene Analyzer. Cross recorded parents in the Breeding Vat. Earth preserves inherited alleles. The Moon adds mutation rolls, including nine special traits. Field propagation retains the line. Garden cloches keep the parent and deliver ordinary produce plus any special yield.
+- Store recorded offspring in a Germplasm Crate fitted to an output cup or connected to the vat. Each genotype holds up to 64 samples across generations. Filter the archive by allele or trait and recover individual samples. Move crates within the same save and back up the entire world.
+- Added a two-tab progression guide with 55 advancements, personal breeding discoveries with offline credit, machine loops, airlock and flight sounds, and oxygen warnings with subtitles.
+- Added an optional development test world with equipped stations on Earth and the Moon. No test structures or starter supplies are added to normal worlds.
+- Upgrade the Immersive Petroleum portable generator with a high-performance motor. The new single-block generator supplies 512 FE/t, accepts diesel fuels, plant oil and alcohols, and retains fuel and charge when moved. Both portable generators require sealed, oxygenated rooms on the Moon.
+- Extract borax from Hardened Clay Pan deposits. Use iron, borax and a 100 g rare earth metal lot (at least 90% Pr and Nd combined) to make NdFeB alloy. Press it into permanent magnets for high-performance motors.
+- The Moon now has 14 game days of sunlight followed by 14 of darkness. Earth weather, sleep and day-time commands do not alter the lunar cycle.
+- Immersive Technology solar collectors track lunar sunlight and generate 1.5 times their configured output on the Moon, up to 192 FE/t by default. Reflectors stay linked overnight while solar towers and melters lose heat.
+
+# Immersive Aeronautics 0.3.0-beta.1
+
+- Build a solid cuboid of lead-acid cells and use the Engineer's Hammer to assemble it and configure individual faces. Cells share energy and electrolyte. Each holds up to 2,000 mB and stores up to 2,000,000 FE. The new production chain uses pressed lead grids, separators and a PTFE-lined reactor.
+- Lunar bases now support sealed fluid pipes, conveyors and wire feedthroughs. On the Moon, IE diesel generators require a sealed, oxygenated room.
+- Excavators can tap lunar water ice veins in the maria. Successful rolls yield 10% water ice and 90% regolith. Default size weights are 70%, 20%, 8% and 2% from small to giant.
+- PTFE reactor filters retain precipitate and residue, can break during processing and support automatic replacement.
+- Added a 9×3×4 mixer-settler with a draggable separation spectrum, selectable purity target, stage cap and cascade mode. KREEP assays follow the material through crushing, leaching, separation, precipitation and arc reduction. Both phases can be reprocessed.
+
+- Lunar maria and highlands now host KREEP veins. Core samples and excavated rock show the same persistent rare earth grade, shares of up to 15 elements, and shared uses defined by data pack tags. Successful rolls yield 90% rare earth-rich rock and 10% apatite.
+
+- Excavator veins now have four persistent sizes and refill every seven game days across dimensions. Wheels unload before stopping on depletion and resume when replenished. Carried core samples show reserves and a countdown. Server settings can restore IE behavior. Existing depletion counts are retained without rescaling.
+- The Excavator now yields Apatite on 10% of successful Ancient Seabed rolls and 5% of successful Dolomite rolls. Only calcite yields decrease. The Crusher turns one Apatite into one Apatite Dust.
+- Mining uranium ore for raw uranium now gives a 20% chance of one Raw Vanadium per block. Crush it into one Vanadium Dust. Crushing uranium ore directly gives a separate 20% chance of one Vanadium Dust while retaining the original uranium and lead yields.
+- Lunar travel now maps eight horizontal blocks on Earth to one on the Moon. An empty seat no longer prevents dismantling. Rebuilding at the same pad restores the exact return address. Ships without one search for a safe landing near the scaled coordinates.
+- Removed Immersive Petroleum reservoir scans from lunar mare and highland biomes to avoid a cross-dimension chunk loading stall during departure.
+- Detached machine ports reject transfers. Reactor inlets reserve one tank per fluid, and the panel can lock a recipe before the first ingredient arrives.
+- Hydrofluoric acid uses one glowstone dust per batch. Updated the manuals, tank limits and cockpit instructions.
+- The mod JAR includes the MIT license.
+
 # Immersive Aeronautics 0.2.1beta
 
 - Industrial machines can be broken by hand, including in Creative mode. In Survival, use a suitable pickaxe to recover the block you break. Sneak to leave the rest of the structure in place.

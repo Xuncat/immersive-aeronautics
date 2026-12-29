@@ -70,9 +70,13 @@ public final class IAMultiblocks {
     public static final SpacecraftMultiblock SPACECRAFT = SpacecraftMultiblock.spacecraft();
     static final String OLD_TEST_ID = MOD_ID + ":multiblocks/spacecraft_test";
     public static final SpacecraftMultiblock BOOSTER = SpacecraftMultiblock.booster();
-    public static final List<IndustrialMultiblock> TEMPLATES = List.of(COMPRESSOR, HEAT_EXCHANGER, SPINNER, LOOM, REACTOR_PE, REACTOR_PTFE, SPACECRAFT, BOOSTER);
-    public static final List<WorkshopMultiblock> WORKSHOP_TEMPLATES = List.of(COMPRESSOR, HEAT_EXCHANGER, SPINNER, LOOM, REACTOR_PE, REACTOR_PTFE);
-    private static final Map<String,IndustrialMultiblock> BY_ID = TEMPLATES.stream()
+    // The original ID is still in saved formation manifests. Never project or register it for new builds.
+    public static final WorkshopMultiblock LEGACY_SETTLER = WorkshopMultiblock.production("settler", MachineKind.SETTLER, 5, 3, true);
+    public static final WorkshopMultiblock SETTLER = WorkshopMultiblock.production("settler_line", MachineKind.SETTLER, 9, 4, true);
+    public static final WorkshopMultiblock BREEDER = WorkshopMultiblock.production("breeder", MachineKind.BREEDER, 5, 3, false);
+    public static final List<IndustrialMultiblock> TEMPLATES = List.of(COMPRESSOR, HEAT_EXCHANGER, SPINNER, LOOM, REACTOR_PE, REACTOR_PTFE, SETTLER, BREEDER, SPACECRAFT, BOOSTER);
+    public static final List<WorkshopMultiblock> WORKSHOP_TEMPLATES = List.of(COMPRESSOR, HEAT_EXCHANGER, SPINNER, LOOM, REACTOR_PE, REACTOR_PTFE, SETTLER, BREEDER);
+    private static final Map<String,IndustrialMultiblock> BY_ID = java.util.stream.Stream.concat(TEMPLATES.stream(), java.util.stream.Stream.of(LEGACY_SETTLER))
             .collect(Collectors.toUnmodifiableMap(t -> t.getUniqueName().toString(), t -> t));
     private static boolean initialized;
 
@@ -207,6 +211,7 @@ public final class IAMultiblocks {
                     || !part.masterPos().equals(masterPos)) return false;
         }
         if (!foundMaster || clickedIndex < 0) return false;
+        if (template == SPACECRAFT) ReturnPads.remember(server,machine);
         machine.getPersistentData().remove(FORMATION);
         machine.setFormed(false, false);
         if (miner == null) {
@@ -311,7 +316,15 @@ public final class IAMultiblocks {
         var player = event.getEntity();
         if (player.isSpectator() || !player.mayBuild() || !level.mayInteract(player, event.getPos())) return;
         ResourceLocation item = BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem());
-        if (!item.equals(ResourceLocation.fromNamespaceAndPath("immersiveengineering", "hammer"))) return;
+        boolean hammer = item.equals(ResourceLocation.fromNamespaceAndPath("immersiveengineering", "hammer"));
+        if ((hammer || item.equals(ResourceLocation.fromNamespaceAndPath("immersiveengineering", "voltmeter")))
+                && event.getFace() != null && level.getBlockEntity(event.getPos()) instanceof com.immersiveaeronautics.battery.BatteryEntity cell) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+            com.immersiveaeronautics.battery.BatteryBlock.interact(cell, event.getFace(), player, hammer);
+            return;
+        }
+        if (!hammer) return;
         if (level.getBlockEntity(event.getPos()) instanceof com.immersiveaeronautics.habitat.BlowerBlockEntity blower) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));

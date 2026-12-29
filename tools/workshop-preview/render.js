@@ -9,13 +9,16 @@ const V = {
 };
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const paints={
+  leaf:0x68773a, bud:0x929851, loam:0x493326,
+  liquor:0x536363, raffinate:0x8d836e, foam:0x757f7b, hazard:0xb39550,
+  pipeSteel:0x5e5c5b, wornCopper:0x805640, oxide:0x763c32, smoke:0x888d89,
   iron:0x505054, steel:0x646467, rim:0x858386, edging:0x626266, pale:0xa09d93, dark:0x343336,
   black:0x242326, plate:0x56565a, door:0x49494c, cast:0x444447, tank:0x66666a,
   nickel:0x858585, copper:0x995431, bronze:0x9f7443, brass:0xba8a4b, patina:0x683e2d,
   rust:0x813729, belt:0x86452d, wood:0x74402b, cotton:0xd4c6a2, yarn:0xebd7a9,
   strand:0xebd7a9, web:0xd4c6a2,
   glass:0x94b1bc, louver:0x28272a, red:0x9d281f, amber:0xd9813d, blue:0x467eaf,
-  dial:0xbec2ba, mesh:0x373638, recess:0x19181a, white:0xd8d7ce
+  mesh:0x373638, recess:0x19181a, white:0xd8d7ce
 };
 const swatches=new Map();
 function texture(kind,w,h,seed){
@@ -28,7 +31,21 @@ function texture(kind,w,h,seed){
     const hash=(Math.imul(x+357*y+(seed%5)*487,0x397a0a1d)>>>8)%15-7;
     let rgb=paints[kind], s=hash*.61;
     const top=y===0,left=x===0;
-    if(kind==='wood'){
+    if(kind==='liquor'||kind==='raffinate'){
+      // Quiet, broken reflections across the bath and a narrow meniscus in each glass.
+      const wave=(Math.floor((x+(y>>1))/4)+Math.floor(y/2)*3+seed%5)%7;
+      s=hash*.34+(wave===1?7:wave===4?-6:0);
+      if(edge===0)s-=10;
+      if(y===0 && x>0 && x<w-1)s+=22;
+    }else if(kind==='pipeSteel'||kind==='wornCopper'||kind==='oxide'){
+      const along=w>=h?x:y,span=Math.max(w,h);
+      s=hash*.5+((along+seed%5)%13===1?5:0);
+      if(span>6 && (along===0||along===span-1))s-=14;
+      if(kind==='oxide' && hash===-7)rgb=0x625959;
+    }else if(kind==='hazard'){
+      if((x+y)%6<3)rgb=0x2c2a29;
+      if(y===0)s+=16;
+    }else if(kind==='wood'){
       const u=x%6;
       s=hash+.75*((x*677+y%29)%17)-8 + [ -27,14,3,-4,1,-9 ][u]+((x/6|0)%3)*3;
       if((y===2||y===h-3)&&u===3)s=-32;
@@ -47,10 +64,6 @@ function texture(kind,w,h,seed){
       s+=([-17,-12,35][y%3])+(x===0||x===w-1?12:0);
     }else if(kind==='mesh'){
       s+=x%2?y%2?1:9:-16;
-    }else if(kind==='dial'){
-      const u=(x+.5)/w-.5,v=(y+.5)/h-.5;
-      if(v<.1&&Math.hypot(u,v)>.34&&(x+y)%2===0)rgb=0x292727;
-      if(v<0&&u>.25)rgb=0x9a3327;
     }else if(kind==='glass'){
       s+=x===0?33:x===1?-8:5;
     }else{
@@ -95,7 +108,7 @@ function mesh(){
     if(V.dot(n,V.sub(p[0],center))<0)n=V.mul(n,-1);
     let u=V.unit(axis),v=V.cross(n,u);
     if(V.dot(v,up)<0)v=V.mul(v,-1);
-    if(p.length>4||mat==='dial'){
+    if(p.length>4){
       u=Math.abs(n[0])>.99?[0,0,1]:[1,0,0];
       v=Math.abs(n[1])>.99?[0,0,1]:[0,1,0];
     }

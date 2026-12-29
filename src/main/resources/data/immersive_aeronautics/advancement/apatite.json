@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:root",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:apatite"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.apatite.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.apatite.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:apatite"
+          }
+        ]
+      }
+    }
+  }
+}

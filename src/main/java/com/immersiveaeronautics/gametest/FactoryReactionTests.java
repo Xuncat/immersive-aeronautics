@@ -22,11 +22,16 @@ public final class FactoryReactionTests {
     @GameTest(template="empty") public static void allReactionsHaveValidInputsAndComplete(GameTestHelper h){
         var recipes=h.getLevel().getRecipeManager().getAllRecipesFor(IARecipes.TYPE.get()).stream()
                 .filter(hdr->hdr.value().machine().equals("reactor")).toList();
-        h.assertTrue(recipes.size()==19,"fifteen production and four precursor recipes must load");
+        h.assertTrue(recipes.size()==24,"twenty production and four precursor recipes must load");
+        var assay=new com.immersiveaeronautics.excavator.RareEarthComposition(java.util.Map.of(com.immersiveaeronautics.excavator.RareEarth.ND,100000));
+        var component=com.immersiveaeronautics.registry.IADataComponents.RARE_EARTHS;
         for(var holder:recipes){var recipe=holder.value();var m=new MachineBlockEntity(h.absolutePos(new BlockPos(1,1,1)),IAContent.machineBlock(MachineKind.REACTOR).defaultBlockState());m.setLevel(h.getLevel());m.setFormed(true,true);
             for(int i=0;i<32;i++)m.energyPort().receiveEnergy(8192,false);
             for(int i=0;i<recipe.inputs().size();i++){var stack=recipe.inputs().get(i).stack();h.assertTrue(!stack.isEmpty(),"unknown recipe input in "+holder.id());m.inputTank(i).fill(stack,EXECUTE);}
             int itemSlot=0;for(var item:recipe.items())m.inventory().setStackInSlot(itemSlot++,item.stack());
+            if(holder.id().getPath().equals("reactor_kreep")) m.inventory().getStackInSlot(0).set(component,assay);
+            if(holder.id().getPath().equals("reactor_precipitation"))
+                m.inputTank(0).setFluid(com.immersiveaeronautics.excavator.Separation.liquor(assay));
             if(!recipe.catalyst().isEmpty()){
                 h.assertTrue(!recipe.catalystOptions().isEmpty(),"empty catalyst "+recipe.catalyst());
                 m.inventory().setStackInSlot(3,recipe.catalystOptions().getFirst());
@@ -34,10 +39,19 @@ public final class FactoryReactionTests {
             h.assertTrue(m.matchedReaction()==recipe,"automatically match "+holder.id());
             for(int tick=0;tick<recipe.time();tick++)m.tickServer();
             h.assertTrue(m.status().equals("done"),"complete "+holder.id()+" status "+m.status());
-            for(int i=0;i<recipe.itemResults().size();i++)
-                h.assertTrue(ItemStack.matches(m.inventory().getStackInSlot(i+4),recipe.itemResults().get(i).stack()),
+            if(recipe.usesFilter() && !recipe.results().isEmpty()){
+                h.assertTrue(m.inventory().getStackInSlot(4).isEmpty()
+                        && m.inventory().getStackInSlot(3).getOrDefault(IADataComponents.FILTER_RESIDUE,0)==900000,"first leach stores gangue");
+            }else for(int i=0;i<recipe.itemResults().size();i++){
+                var expected=recipe.itemResults().get(i).stack();
+                if(holder.id().getPath().equals("reactor_precipitation"))expected.set(component,assay);
+                h.assertTrue(ItemStack.matches(m.inventory().getStackInSlot(i+4),expected),
                         "wrong solid product for "+holder.id());
-            if(!recipe.catalyst().isEmpty())
+            }
+            if(recipe.usesFilter())
+                h.assertTrue(recipe.acceptsCatalyst(m.inventory().getStackInSlot(3)) ||
+                        m.inventory().getStackInSlot(3).is(IAContent.BROKEN_FILTER.get()),"completed batch retains filter");
+            else if(!recipe.catalyst().isEmpty())
                 h.assertTrue(recipe.acceptsCatalyst(m.inventory().getStackInSlot(3)),"catalyst retained for "+holder.id());
             for(int i=0;i<recipe.results().size();i++)h.assertTrue(m.outputTank(i).getFluidAmount()==recipe.results().get(i).amount(),"wrong product for "+holder.id()+" output "+i+" status "+m.status());
         }h.succeed();

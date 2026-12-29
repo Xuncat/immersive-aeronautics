@@ -94,7 +94,16 @@ public class IndustrialMultiblock extends TemplateMultiblock {
         if (level.isClientSide) return false;
         try {
             // IE tries several templates on the same trigger. A miss here is normal.
-            return super.createStructure(level, pos, side, player);
+            if (!super.createStructure(level, pos, side, player)) return false;
+            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                String id = switch (kind) {
+                    case HEAT_EXCHANGER -> "exchanger";
+                    case SPACECRAFT -> this == IAMultiblocks.BOOSTER ? "booster" : "hull";
+                    default -> kind.name().toLowerCase(java.util.Locale.ROOT);
+                };
+                com.immersiveaeronautics.flight.Milestones.award(serverPlayer, id);
+            }
+            return true;
         } catch (InvalidAssembly invalid) {
             if(player!=null)player.displayClientMessage(invalid.reason,false);
             return false;
@@ -182,6 +191,19 @@ public class IndustrialMultiblock extends TemplateMultiblock {
         return Rotation.valueOf(data.getString("Rotation")).rotate(Mirror.valueOf(data.getString("Mirror")).mirror(local));
     }
 
+    IndustrialPort portAt(MachineBlockEntity machine, BlockPos target) {
+        var data = machine.getPersistentData().getCompound(IAMultiblocks.FORMATION);
+        var origin = BlockPos.of(data.getLong("Origin"));
+        var mirror = Mirror.valueOf(data.getString("Mirror"));
+        var rotation = Rotation.valueOf(data.getString("Rotation"));
+        for (var entry : ports.entrySet()) {
+            if (!target.equals(withSettingsAndOffset(origin, entry.getKey(), mirror, rotation))) continue;
+            var port = entry.getValue();
+            return new IndustrialPort(port.type(), port.role(), rotation.rotate(mirror.mirror(port.face())));
+        }
+        return null;
+    }
+
     boolean changeOutlet(Level level, MachineBlockEntity machine, BlockPos clicked) {
         if (kind!=MachineKind.REACTOR) return false;
         var data=machine.getPersistentData().getCompound(IAMultiblocks.FORMATION);
@@ -218,6 +240,7 @@ public class IndustrialMultiblock extends TemplateMultiblock {
     public float getManualScale() {
         return switch (kind) {
             case HEAT_EXCHANGER -> 10;
+            case SETTLER -> 8;
             case REACTOR -> 12;
             default -> 13;
         };

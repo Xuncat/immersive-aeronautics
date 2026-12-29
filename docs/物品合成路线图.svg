@@ -107,15 +107,15 @@
 <rect x="66" y="526" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
 <text x="88" y="562" font-size="20" fill="#496679" font-weight="700" text-anchor="start">采矿</text>
 <text x="88" y="602" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">铀矿</text>
-<text x="88" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">沉浸工程铀矿伴生资源</text>
+<text x="88" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">手采伴生粗钒 20% · 斗轮出矿石</text>
 </g>
 <g id="node-0-va">
 <rect x="516" y="526" width="386" height="132" rx="14" fill="#ffffff" stroke="#a3c7df" stroke-width="2"/>
 <rect x="517" y="543" width="6" height="98" rx="3" fill="#176298" stroke="none" stroke-width="2"/>
 <use xlink:href="#i-powder" x="831" y="542"/>
-<text x="538" y="562" font-size="20" fill="#176298" font-weight="700" text-anchor="start">伴生掉落</text>
+<text x="538" y="562" font-size="20" fill="#176298" font-weight="700" text-anchor="start">粉碎机</text>
 <text x="538" y="602" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">钒粉</text>
-<text x="538" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">默认概率 50%</text>
+<text x="538" y="638" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">粗钒 1∶1 制粉 · 铀矿石副产 20%</text>
 </g>
 <g id="node-0-wire">
 <rect x="966" y="526" width="386" height="132" rx="14" fill="#e8f3fa" stroke="#176298" stroke-width="3"/>
@@ -388,7 +388,7 @@
 <rect x="66" y="1678" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>
 <use xlink:href="#i-drop" x="381" y="1694"/>
 <text x="88" y="1714" font-size="20" fill="#496679" font-weight="700" text-anchor="start">原料</text>
-<text x="88" y="1754" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">硫酸 + 荧石块</text>
+<text x="88" y="1754" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">硫酸 + 荧石粉</text>
 <text x="88" y="1790" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">硫酸由沉浸科技供给</text>
 </g>
 <g id="node-1-hf">
@@ -397,7 +397,7 @@
 <use xlink:href="#i-drop" x="831" y="1694"/>
 <text x="538" y="1714" font-size="20" fill="#067466" font-weight="700" text-anchor="start">PE 反应釜</text>
 <text x="538" y="1754" font-size="30" fill="#122e42" font-weight="700" text-anchor="start">氢氟酸 100</text>
-<text x="538" y="1790" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">硫酸 100 + 荧石块</text>
+<text x="538" y="1790" font-size="22" fill="#2c4658" font-weight="400" text-anchor="start">硫酸 100 + 荧石粉</text>
 </g>
 <g id="node-1-plates">
 <rect x="966" y="1678" width="386" height="132" rx="14" fill="#f1f5f7" stroke="#bdcdd6" stroke-width="2"/>

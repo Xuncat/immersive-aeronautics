@@ -1,0 +1,43 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "lining": "ptfe",
+  "catalyst": {"item": "immersive_aeronautics:ptfe_filter"},
+  "item_results": [{"item": "immersive_aeronautics:leach_residue", "count": 1}],
+  "inputs": [
+    {
+      "fluid": "immersivetechnology:sulfuric_acid",
+      "amount": 250
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:rare_earth_solution",
+      "amount": 1000
+    }
+  ],
+  "time": 120,
+  "energy": 256,
+  "items": [
+    {
+      "item": "immersive_aeronautics:kreep_dust",
+      "count": 1
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_kreep",
+      "materials": [
+        {
+          "kind": "fluid",
+          "value": "immersivetechnology:sulfuric_acid"
+        }
+      ]
+    }
+  ]
+}

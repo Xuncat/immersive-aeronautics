@@ -155,10 +155,10 @@ dependencies {
 	}
 
 	// 沉浸原油（Immersive Petroleum）—— 硫磺粉、石油气、石蜡、沥青
-	localRuntime runtimeMod(ip_artifact, "ImmersivePetroleum-${minecraft_version}-${ip_version}.jar")
+	implementation runtimeMod(ip_artifact, "ImmersivePetroleum-${minecraft_version}-${ip_version}.jar")
 
 	// 沉浸科技（Immersive Technology）—— 硫酸、氢、二氧化碳、硝酸、氯
-	localRuntime runtimeMod(it_artifact, "MCT-ImmersiveTechnology-${minecraft_version}-${it_version}.jar")
+	implementation runtimeMod(it_artifact, "MCT-ImmersiveTechnology-${minecraft_version}-${it_version}.jar")
 
 	// 沉浸汇流（Immersive Convergence）—— 沉浸科技的硬依赖，共享 API
 	implementation runtimeMod(ic_artifact, "ImmersiveConvergence-${minecraft_version}-${ic_version}.jar")
@@ -166,7 +166,9 @@ dependencies {
 
 // Development tests and smoke automation remain available to run configurations, not the release JAR.
 tasks.named('jar', Jar).configure {
+	from('LICENSE') { into 'META-INF' }
 	exclude 'com/immersiveaeronautics/gametest/**'
+	exclude 'com/immersiveaeronautics/battery/BatteryTests*'
 	exclude 'com/immersiveaeronautics/client/FactoryClientSmoke*'
 	exclude 'data/immersive_aeronautics/structure/empty.nbt'
 	exclude 'data/immersive_aeronautics/structure/line_lab.nbt'

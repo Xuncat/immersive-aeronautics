@@ -1,6 +1,11 @@
 package com.immersiveaeronautics.machine;
 
 import com.immersiveaeronautics.fluid.*;
+import com.immersiveaeronautics.genetics.CropDiscoveries;
+import com.immersiveaeronautics.genetics.GermplasmArchive;
+import com.immersiveaeronautics.genetics.Genome;
+import com.immersiveaeronautics.excavator.Separation;
+import com.immersiveaeronautics.excavator.FilterItem;
 import com.immersiveaeronautics.flight.LunarRoutes;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces;
@@ -39,26 +44,78 @@ import java.util.*;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.*;
 
-/** Inputs stay in the visible slots and tanks until the final paid tick. */
+/** The settler has a dedicated return tank for its current lot. Other inputs settle on completion. */
 public final class MachineBlockEntity extends BlockEntity implements MenuProvider, IEBlockInterfaces.IBlockOverlayText, IEBlockInterfaces.IConfigurableSides {
     public static final int CAPACITY=8000, BARREL_CAPACITY=12000;
     private static final int COOLANT_PER_BATCH=100;
     private final ThermalFluidTank[] input=tanks(3), output=tanks(4);
-    private final ThermalFluidTank coolant=new ThermalFluidTank(CAPACITY,this::markFluidDirty), returned=new ThermalFluidTank(CAPACITY,this::markFluidDirty);
+    private final ThermalFluidTank coolant=new ThermalFluidTank(CAPACITY,this::markFluidDirty), returned=new ThermalFluidTank(
+            kind()==MachineKind.SETTLER ? Separation.LOT : CAPACITY,this::markFluidDirty);
     private final MachineEnergy energy=new MachineEnergy();
+    private final MixerSettler settler=kind()==MachineKind.SETTLER?new MixerSettler():null;
+    public MixerSettler settler(){return settler;}
+    boolean adjustSettler(int id) {
+        if (settler==null || progress>0 && isRunning() || !settler.configure(id)) return false;
+        progress=0;
+        setChanged();
+        sync();
+        return true;
+    }
+    private UUID breeder;
+    void rememberBreeder(Player player) {
+        if (player instanceof ServerPlayer && !(player instanceof net.neoforged.neoforge.common.util.FakePlayer)
+                && !player.isSpectator() && !inventory.getStackInSlot(0).isEmpty() && !inventory.getStackInSlot(1).isEmpty()) {
+            breeder = player.getUUID();
+            setChanged();
+        }
+    }
+
+    void discovery(Genome child) {
+        if (breeder != null && child.expressed() != Genome.Mineral.NONE
+                && level instanceof ServerLevel server)
+            CropDiscoveries.earn(server.getServer(), breeder, child.expressed());
+    }
+
     private final ItemStackHandler inventory=new ItemStackHandler(7) {
-        @Override protected void onContentsChanged(int slot) { if(slot<4)feedChanged=true; setChanged(); }
+        @Override protected void onContentsChanged(int slot) {
+            if (slot<4) feedChanged=true;
+            if (kind()==MachineKind.BREEDER && slot<2) { progress=0; breeder=null; }
+            setChanged();
+        }
         @Override public boolean isItemValid(int slot,ItemStack stack) {
+            if (kind()==MachineKind.BREEDER) return BreedingVat.accepts(this,slot,stack);
             if (kind()==MachineKind.SPINNER) return false;
             if (kind()==MachineKind.LOOM) return slot<3 && acceptsThread(slot,stack);
+            if(kind()==MachineKind.REACTOR && stack.getItem() instanceof FilterItem){
+                if(!corrosionResistant || !stack.is(IAContent.FILTER.get()))return false;
+                if(slot!=FilterBatch.MOUNT && !(slot==FilterBatch.SPARE && FilterItem.clean(stack)))return false;
+                return recipeLock.isEmpty() || recipeChoices().stream().anyMatch(h->h.value().acceptsCatalyst(stack));
+            }
+            // Leave room for maintenance even if a dust conveyor runs faster than the reactor.
+            if(kind()==MachineKind.REACTOR && slot==FilterBatch.SPARE){
+                var locked=lockedRecipe();
+                if(getStackInSlot(FilterBatch.MOUNT).getItem() instanceof FilterItem
+                        || (locked!=null && locked.usesFilter()))return false;
+            }
+            if(kind()==MachineKind.REACTOR && !recipeLock.isEmpty())
+                return recipeChoices().stream().anyMatch(h->slot==3 ? h.value().acceptsCatalyst(stack)
+                        : slot<3 && h.value().items().stream().anyMatch(spec->spec.accepts(stack)));
             return slot<4 && (slot!=3 || isCatalyst(stack));
         }
-        @Override public int getSlotLimit(int slot) { return slot==3?1:64; }
+        @Override public int getSlotLimit(int slot) {
+            if (kind()==MachineKind.BREEDER) return slot==2?64:1;
+            return slot==3?1:64;
+        }
     };
     private final IItemHandler itemInput=new IItemHandler() {
-        public int getSlots(){return kind()==MachineKind.LOOM?3:4;} public ItemStack getStackInSlot(int slot){return inventory.getStackInSlot(slot);}
-        public int getSlotLimit(int slot){return inventory.getSlotLimit(slot);} public boolean isItemValid(int slot,ItemStack stack){return inventory.isItemValid(slot,stack);}
+        public int getSlots(){return kind()==MachineKind.LOOM || kind()==MachineKind.BREEDER?3:4;} public ItemStack getStackInSlot(int slot){return enabled()?inventory.getStackInSlot(slot):ItemStack.EMPTY;}
+        public int getSlotLimit(int slot){return inventory.getSlotLimit(slot);} public boolean isItemValid(int slot,ItemStack stack){return enabled() && inventory.isItemValid(slot,stack);}
         public ItemStack insertItem(int slot,ItemStack stack,boolean simulate) {
+            if(!enabled())return stack;
+            if(kind()==MachineKind.REACTOR && stack.is(IAContent.FILTER.get())){
+                int target=inventory.getStackInSlot(FilterBatch.MOUNT).isEmpty()?FilterBatch.MOUNT:FilterBatch.SPARE;
+                return inventory.insertItem(target,stack,simulate);
+            }
             // A recognized catalyst is routed to its dedicated, nonconsumable slot.
             if(kind()==MachineKind.REACTOR && isCatalyst(stack)) return inventory.insertItem(3,stack,simulate);
             return slot<3?inventory.insertItem(slot,stack,simulate):stack;
@@ -67,10 +124,14 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         public ItemStack extractItem(int slot,int amount,boolean simulate){return ItemStack.EMPTY;}
     };
     private final IItemHandler itemOutput=new IItemHandler() {
-        public int getSlots(){return kind().textile()?1:3;} public ItemStack getStackInSlot(int slot){return inventory.getStackInSlot(slot+4);}
-        public int getSlotLimit(int slot){return 64;} public boolean isItemValid(int slot,ItemStack stack){return false;}
+        public int getSlots(){return kind().textile()?1:3;} public ItemStack getStackInSlot(int slot){
+            if (!enabled()) return ItemStack.EMPTY;
+            var stack = inventory.getStackInSlot(slot+4);
+            return kind() == MachineKind.BREEDER && GermplasmArchive.isCrate(stack) ? ItemStack.EMPTY : stack;
+        }
+        public int getSlotLimit(int slot){return inventory.getSlotLimit(slot+4);} public boolean isItemValid(int slot,ItemStack stack){return false;}
         public ItemStack insertItem(int slot,ItemStack stack,boolean simulate){return stack;}
-        public ItemStack extractItem(int slot,int amount,boolean simulate){return inventory.extractItem(slot+4,amount,simulate);}
+        public ItemStack extractItem(int slot,int amount,boolean simulate){return getStackInSlot(slot).isEmpty()?ItemStack.EMPTY:inventory.extractItem(slot+4,amount,simulate);}
     };
     private boolean formed, corrosionResistant, running=true, ambientIntake;
     private String status="unformed";
@@ -158,13 +219,22 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         sync();
     }
     public ItemStackHandler inventory(){return inventory;}
-    public boolean canTakeItem(int slot){return slot>=4 || !isRunning();}
+    public boolean canTakeItem(int slot){
+        if(kind()==MachineKind.BREEDER && progress==0) return true;
+        return slot>=4 || !isRunning() || (slot==FilterBatch.MOUNT
+                && inventory.getStackInSlot(slot).is(IAContent.BROKEN_FILTER.get()));
+    }
     public ThermalFluidTank inputTank(int i){return input[i];}
     public ThermalFluidTank outputTank(int i){return output[i];}
     public ThermalFluidTank coolantTank(){return coolant;}
     public ThermalFluidTank returnTank(){return returned;}
     public int progress(){return progress;}
-    public int duration(){return active==null?0:active.time();}
+    public int duration(){
+        if(kind()==MachineKind.BREEDER)return BreedingVat.TICKS;
+        if(settler==null)return active==null?0:active.time();
+        var plan=settler.preview(settler.charge(this));
+        return plan==null?0:plan.ticks() + (returned.isEmpty()?0:progress/Separation.TICKS*Separation.TICKS);
+    }
     public String status(){return status;}
     private static Component hint(String key,Object... args) {
         return Component.translatable("status.immersive_aeronautics."+key,args);
@@ -189,15 +259,16 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             return hint("energy_gap",Math.max(0,requiredEnergy-energy.getEnergyStored()),requiredEnergy);
         if(status.equals("stock"))return Component.translatable("flight.immersive_aeronautics.stock",
                 input[0].getFluidAmount(),input[1].getFluidAmount());
-        if(!status.matches("[a-z]+"))return Component.literal(status);
-        return Component.translatable("status.immersive_aeronautics."+status,progress,active==null?0:active.time());
+        if(!status.matches("[a-z_]+"))return Component.literal(status);
+        return Component.translatable("status.immersive_aeronautics."+status,progress,duration());
     }
     private int lastSignal=-1;
     public int signal(){
         if(kind()==MachineKind.TANK)return fullness(input[0]);
         if(kind()==MachineKind.SPACECRAFT)
             return getPersistentData().contains("SeatPos")?Math.min(fullness(input[0]),fullness(input[1])):fullness(input[1]);
-        return !isRunning()||active==null?0:1+(int)(14L*progress/active.time());
+        if(kind()==MachineKind.BREEDER && progress==0)return 0;
+        return !isRunning()||duration()==0?0:1+(int)(14L*progress/duration());
     }
     private static int fullness(ThermalFluidTank tank){
         return tank.isEmpty()?0:1+(int)(14L*tank.getFluidAmount()/tank.getCapacity());
@@ -266,19 +337,24 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         return drops;
     }
 
-    private boolean enabled(){return kind()==MachineKind.TANK||formed;}
+    private boolean enabled(){return !isRemoved() && (kind()==MachineKind.TANK||formed);}
     public IFluidHandler fluidPort(String role){return fluidPort(role,false);}
     public IFluidHandler manualPort(String role){return fluidPort(role,true);}
     private IFluidHandler fluidPort(String role,boolean manual){
         return fluidPort(role,manual,()->true);
     }
-    public IFluidHandler fluidPort(String role,boolean manual,java.util.function.BooleanSupplier connected){
+    public IFluidHandler fluidPort(String role,boolean manual,java.util.function.BooleanSupplier connection){
+        java.util.function.BooleanSupplier connected=()->enabled() && connection.getAsBoolean();
         if(!enabled())return null;
+        if(settler!=null) return settler.port(this,role,connected,manual);
+        if(kind()==MachineKind.BREEDER)
+            return role.equals("input") ? new TankPort(new ThermalFluidTank[]{input[0]},connected,
+                    ()->connected.getAsBoolean() && manual && !isRunning(),BreedingVat::water) : null;
         if(kind().textile()){
             if(kind()!=MachineKind.SPINNER || !role.equals("input"))return null;
             return new TankPort(new ThermalFluidTank[]{input[0]},connected,
                     ()->connected.getAsBoolean() && manual && !isRunning(),
-                    stack->level!=null && textileChoices().stream().anyMatch(h->h.value().inputs().getFirst().accepts(stack)));
+                    stack->level!=null && recipeChoices().stream().anyMatch(h->h.value().inputs().getFirst().accepts(stack)));
         }
         if(thermalProcessor() && role.equals("input")) {
             // Only tank zero can supply a thermal recipe. Leave excess in the upstream pipe.
@@ -288,21 +364,33 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
                             && (!input[0].isEmpty() || input[1].isEmpty() && input[2].isEmpty()));
         }
         return switch(role){
-            case "input" -> new TankPort(input,connected,()->connected.getAsBoolean() && (kind()==MachineKind.TANK || manual && !isRunning()),s->true);
+            case "input" -> new TankPort(input,connected,()->connected.getAsBoolean() && (kind()==MachineKind.TANK || manual && !isRunning()),
+                    this::acceptsProcessFluid);
             case "output" -> new TankPort(output,()->false,connected,s->true);
-            case "coolant" -> new TankPort(new ThermalFluidTank[]{coolant},()->true,()->manual && !isRunning(),s->switch(kind()){
+            case "coolant" -> new TankPort(new ThermalFluidTank[]{coolant},connected,()->connected.getAsBoolean() && manual && !isRunning(),s->switch(kind()){
                 case COMPRESSOR -> acceptsCharge(s);
                 case HEAT_EXCHANGER -> acceptsExchangerCoolant(s);
                 default -> true;
             });
-            case "coolant_recovery" -> new TankPort(new ThermalFluidTank[]{coolant},()->false,()->manual && !isRunning(),s->true);
-            case "return" -> new TankPort(new ThermalFluidTank[]{returned},()->false,()->true,s->true);
-            case "oxidizer" -> new TankPort(new ThermalFluidTank[]{input[0]},()->true,()->true,s->s.getFluid()==IAFluids.get("dinitrogen_tetroxide"));
+            case "coolant_recovery" -> new TankPort(new ThermalFluidTank[]{coolant},()->false,()->connected.getAsBoolean() && manual && !isRunning(),s->true);
+            case "return" -> new TankPort(new ThermalFluidTank[]{returned},()->false,connected,s->true);
+            case "oxidizer" -> new TankPort(new ThermalFluidTank[]{input[0]},connected,connected,s->s.getFluid()==IAFluids.get("dinitrogen_tetroxide"));
             case "fuel" -> new TankPort(new ThermalFluidTank[]{input[1]},
-                    ()->IAMultiblocks.formedTemplate(this)!=IAMultiblocks.BOOSTER,()->true,s->s.getFluid()==IAFluids.get("udmh"));
+                    ()->connected.getAsBoolean() && IAMultiblocks.formedTemplate(this)!=IAMultiblocks.BOOSTER,connected,s->s.getFluid()==IAFluids.get("udmh"));
             default -> null;
         };
     }
+    private boolean acceptsProcessFluid(FluidStack stack){
+        if(kind()!=MachineKind.REACTOR)return true;
+        if(stack.getFluid()==IAFluids.get("rare_earth_solution")){
+            // Never pay for one assay with fragments of two different lots.
+            if(!Separation.solution(stack) || stack.has(IADataComponents.EXTRACTION_STAGE))return false;
+            for(var tank:input)if(tank.getFluid().getFluid()==stack.getFluid() && !tank.canMerge(stack))return false;
+        }
+        return recipeLock.isEmpty() || recipeChoices().stream()
+                .anyMatch(h->h.value().inputs().stream().anyMatch(spec->spec.accepts(stack)));
+    }
+
     public IItemHandler itemPort(String role){
         if(!enabled() || !kind().hasItemSlots())return null;
         if(role.equals("output"))return itemOutput;
@@ -310,41 +398,47 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     }
 
     // Persist the datapack ID, never a position in a view that may change on reload.
-    private String textileLock="";
-    public String textileLock(){return textileLock;}
+    private String recipeLock="";
+    public String recipeLock(){return recipeLock;}
 
-    /** Ordinary recipes are unambiguous. Keep an escape hatch for overlapping datapack recipes. */
-    public boolean needsTextileChoice(){
+    /** Reactors can be pinned before filling. Textiles only need a choice for overlapping recipes. */
+    public boolean needsRecipeChoice(){
+        if(kind()==MachineKind.REACTOR)return true;
         if(!kind().textile())return false;
-        if(!textileLock.isEmpty())return true;
+        if(!recipeLock.isEmpty())return true;
         if(active!=null || !hasReactionFeed())return false;
         if(isRunning())return status.equals("ambiguous");
         // Redstone replaces the diagnostic status with "stopped". Check the actual feeds, too.
         return reactions().stream().map(RecipeHolder::value).filter(this::textileCompatible).limit(2).count()>1;
     }
 
-    private List<RecipeHolder<FactoryRecipe>> textileChoices(){
-        if(textileLock.isEmpty())return reactions();
-        var id=net.minecraft.resources.ResourceLocation.tryParse(textileLock);
+    private List<RecipeHolder<FactoryRecipe>> recipeChoices(){
+        if(recipeLock.isEmpty())return reactions();
+        var id=net.minecraft.resources.ResourceLocation.tryParse(recipeLock);
         if(id==null)return List.of();
-        return level.getRecipeManager().getAllRecipesFor(IARecipes.TYPE.get()).stream()
-                .filter(h->h.id().equals(id) && forThisMachine(h.value()) && h.value().textileAvailable()).toList();
+        return level.getRecipeManager().byKey(id).stream()
+                .filter(h->h.value() instanceof FactoryRecipe r && forThisMachine(r)
+                        && (!kind().textile() || r.textileAvailable()) && (corrosionResistant || !r.lining().equals("ptfe")))
+                .map(h->new RecipeHolder<>(h.id(),(FactoryRecipe)h.value())).toList();
     }
-    public boolean cycleTextileLock(){
-        if(level==null || level.isClientSide || !kind().textile() || active!=null || !formed)return false;
+    public FactoryRecipe lockedRecipe(){
+        return recipeLock.isEmpty()?null:recipeChoices().stream().findFirst().map(RecipeHolder::value).orElse(null);
+    }
+    public boolean cycleRecipeLock(){
+        if(level==null || level.isClientSide || kind()==MachineKind.BREEDER || !kind().hasItemSlots() || active!=null || !enabled())return false;
         var choices=reactions();
         String next="";
-        if(textileLock.isEmpty() && !choices.isEmpty())next=choices.getFirst().id().toString();
+        if(recipeLock.isEmpty() && !choices.isEmpty())next=choices.getFirst().id().toString();
         else for(int i=0;i+1<choices.size();i++)
-            if(choices.get(i).id().toString().equals(textileLock))next=choices.get(i+1).id().toString();
-        textileLock=next;
+            if(choices.get(i).id().toString().equals(recipeLock))next=choices.get(i+1).id().toString();
+        recipeLock=next;
         setChanged();
         sync();
         return true;
     }
 
     private boolean acceptsThread(int slot,ItemStack stack){
-        return level!=null && textileChoices().stream().anyMatch(h->LoomPlan.accepts(h.value(),inventory,slot,stack));
+        return level!=null && recipeChoices().stream().anyMatch(h->LoomPlan.accepts(h.value(),inventory,slot,stack));
     }
 
     private boolean textileCompatible(FactoryRecipe recipe){
@@ -360,8 +454,8 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     private ReactionSuggestion textileSuggestion(){
         FactoryRecipe best=null;
         List<Component> hints=List.of();
-        var choices=textileChoices();
-        if(choices.isEmpty())return new ReactionSuggestion(null,List.of(hint(textileLock.isEmpty()?"unavailable":"lostlock")));
+        var choices=recipeChoices();
+        if(choices.isEmpty())return new ReactionSuggestion(null,List.of(hint(recipeLock.isEmpty()?"unavailable":"lostlock")));
         for(var holder:choices){
             var recipe=holder.value();
             if(!textileCompatible(recipe))continue;
@@ -377,9 +471,9 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     }
 
     private FactoryRecipe selectTextile(boolean report){
-        var choices=textileChoices();
+        var choices=recipeChoices();
         if(choices.isEmpty()){
-            if(report)status=textileLock.isEmpty()?"unavailable":"lostlock";
+            if(report)status=recipeLock.isEmpty()?"unavailable":"lostlock";
             return null;
         }
         if(!hasReactionFeed()){
@@ -524,6 +618,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     }
     private boolean fluidDirty;
     private void markFluidDirty(){
+        if(settler!=null && returned.isEmpty() && input[0].isEmpty())progress=0;
         fluidDirty=true;
         feedChanged=true;
         setChanged();
@@ -542,6 +637,14 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             input[i].setFluid(FluidStack.EMPTY);
             return;
         }
+    }
+
+    private boolean payStep() {
+        if(!energy.consume(requiredEnergy)) return false;
+        driveTicks=(driveTicks+1)%36000;
+        progress++;
+        setChanged();
+        return true;
     }
 
     public void tickServer(){
@@ -563,6 +666,18 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             powered=signal;
             sync();
         }
+        if(settler!=null || kind()==MachineKind.BREEDER) {
+            if (settler!=null && returned.isEmpty() && input[0].getFluidAmount()<Separation.LOT) progress=0;
+            if (powered!=inverted) status="stopped";
+            else {
+                int cost=settler!=null ? Separation.FE : BreedingVat.FE;
+                requiredEnergy=(int)Math.ceil(cost*com.immersiveaeronautics.IAConfig.ENERGY.get());
+                status=settler!=null ? settler.work(this,this::payStep) : BreedingVat.work(this,this::payStep);
+                if(status.equals("done")) progress=0;
+            }
+            maybeSync();
+            return;
+        }
         // Check withdrawals even while stopped. A new charge must not inherit the old work.
         if(active!=null && (!recipeStillAvailable() || feedChanged && allocate(active,null)==null)){
             clearBatch();
@@ -573,6 +688,15 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             status="stopped";
             maybeSync();
             return;
+        }
+        if(kind()==MachineKind.REACTOR && inventory.getStackInSlot(FilterBatch.MOUNT).is(IAContent.BROKEN_FILTER.get())){
+            if(!FilterBatch.replace(inventory)){
+                boolean spare=FilterItem.clean(inventory.getStackInSlot(FilterBatch.SPARE));
+                if(spare)blockedOutputs=1<<FilterBatch.REJECT;
+                status=spare?"filter_blocked":"filter_broken";
+                maybeSync();
+                return;
+            }
         }
         if(kind()==MachineKind.COMPRESSOR){
             if(ambientIntake&&input[0].isEmpty()&&com.immersiveaeronautics.multiblock.IAMultiblocks.isIntakeOpen(level,worldPosition))
@@ -603,16 +727,6 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         }
         requiredEnergy=energyCost(active);
         if(energy.consume(requiredEnergy)){
-            if ((level.getGameTime()+worldPosition.asLong())%40==0) {
-                var sound=switch(kind()){
-                    case COMPRESSOR->net.minecraft.sounds.SoundEvents.PISTON_EXTEND;
-                    case HEAT_EXCHANGER->net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH;
-                    case SPINNER->net.minecraft.sounds.SoundEvents.WOOL_HIT;
-                    case LOOM->net.minecraft.sounds.SoundEvents.UI_LOOM_TAKE_RESULT;
-                    default->net.minecraft.sounds.SoundEvents.BREWING_STAND_BREW;
-                };
-                level.playSound(null,worldPosition,sound,net.minecraft.sounds.SoundSource.BLOCKS,.28f,.74f);
-            }
             driveTicks=(driveTicks+1)%36000;
             progress++;status="working";setChanged();
             if(debit!=null)complete(debit);
@@ -659,7 +773,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     private boolean recipeStillAvailable(){
         if(!kind().hasItemSlots())return true;
         if(activeHolder!=null && level.getRecipeManager().byKey(activeHolder.id()).orElse(null)==activeHolder)return true;
-        activeHolder=reactions().stream().filter(h->(textileLock.isEmpty() || h.id().toString().equals(textileLock))
+        activeHolder=reactions().stream().filter(h->(recipeLock.isEmpty() || h.id().toString().equals(recipeLock))
                 && active.equals(h.value())).findFirst().orElse(null);
         return activeHolder!=null;
     }
@@ -688,7 +802,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         }
         if(kind().textile())return selectTextile(true);
         var reaction=matchedReaction();
-        if(reaction==null) status="recipe";
+        if(reaction==null) status=!recipeLock.isEmpty() && recipeChoices().isEmpty()?"lostlock":"recipe";
         return reaction;
     }
     private record FeedPlan(int[] fluids,int[] items) {}
@@ -729,12 +843,12 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             int wrong=-1;
             for(int i=0;i<input.length;i++){
                 var supplied=input[i].getFluid();
-                if(same(supplied,wanted)){
+                if(ingredient.accepts(supplied)){
                     int take=Math.min(need,remaining[i]);
                     need-=take;
                     remaining[i]-=take;
                 }else if(gaps!=null && !supplied.isEmpty() && supplied.getFluid()==wanted.getFluid()
-                        && r.inputs().stream().noneMatch(f->same(supplied,f.stack())))wrong=i;
+                        && r.inputs().stream().noneMatch(f->f.accepts(supplied)))wrong=i;
             }
             if(wrong>=0){
                 gaps.add(TemperatureTier.of(input[wrong].getFluid())==TemperatureTier.of(wanted)
@@ -753,7 +867,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             if(wanted.isEmpty())return null;
             int need=wanted.getCount();
             for(int i=0;i<3 && need>0;i++){
-                if(!ItemStack.isSameItemSameComponents(inventory.getStackInSlot(i),wanted))continue;
+                if(!spec.accepts(inventory.getStackInSlot(i)))continue;
                 int take=Math.min(need,counts[i]);
                 need-=take;
                 counts[i]-=take;
@@ -786,9 +900,18 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
 
     /** Use the same candidate for the missing-ingredient tooltip and catalyst preview. */
     public ReactionSuggestion reactionSuggestion(){
-        if(level==null || !kind().hasItemSlots() || active!=null || (!kind().textile() && !hasReactionFeed()))
+        if(level==null || !kind().hasItemSlots() || active!=null || (!kind().textile() && recipeLock.isEmpty() && !hasReactionFeed()))
             return new ReactionSuggestion(null,List.of());
         if(kind().textile())return textileSuggestion();
+        if(!recipeLock.isEmpty()){
+            var selected=lockedRecipe();
+            if(selected==null)return new ReactionSuggestion(null,List.of(hint("lostlock")));
+            var gaps=new ArrayList<Component>();
+            if(Arrays.stream(input).anyMatch(t->!t.isEmpty() && selected.inputs().stream()
+                    .noneMatch(spec->spec.accepts(t.getFluid()))))gaps.add(hint("mixed"));
+            matches(selected,gaps);
+            return new ReactionSuggestion(selected,gaps);
+        }
         List<Component> best=null;
         FactoryRecipe candidate=null;
         outer:for(var holder:level.getRecipeManager().getAllRecipesFor(IARecipes.TYPE.get())){
@@ -797,6 +920,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             for(var tank:input)if(!tank.isEmpty() && r.inputs().stream().noneMatch(f->f.stack().getFluid()==tank.getFluid().getFluid()))continue outer;
             for(int i=0;i<3;i++){
                 var item=inventory.getStackInSlot(i);
+                if(i==FilterBatch.SPARE && FilterItem.clean(item))continue;
                 if(!item.isEmpty() && r.items().stream().noneMatch(f->item.is(f.stack().getItem())))continue outer;
             }
             var gaps=new ArrayList<Component>();
@@ -814,11 +938,27 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             best.add(hint("suggestion",candidate.itemResults().getFirst().stack().getHoverName()));
         return new ReactionSuggestion(candidate,best);
     }
-    private static boolean same(FluidStack a,FluidStack b){
-        return !a.isEmpty()&&!b.isEmpty()&&FluidStack.isSameFluidSameComponents(TemperatureTier.apply(a,TemperatureTier.of(a)),TemperatureTier.apply(b,TemperatureTier.of(b)));
+    private FilterBatch filtration(FactoryRecipe recipe) {
+        if(!recipe.usesFilter())return null;
+        boolean leach=!recipe.results().isEmpty();
+        if(leach){
+            var liquor=resultFor(recipe,0);
+            return FilterBatch.plan(inventory,liquor.get(IADataComponents.RARE_EARTHS),true);
+        }
+        for(var tank:input)if(Separation.solution(tank.getFluid()))
+            return FilterBatch.plan(inventory,tank.getFluid().get(IADataComponents.RARE_EARTHS),false);
+        return FilterBatch.plan(inventory,null,false);
     }
     private boolean isCoolingRecipe(FactoryRecipe recipe){return kind()!=MachineKind.REACTOR&&recipe.inputs().size()==1&&recipe.results().size()==1&&recipe.inputs().get(0).fluid().equals(recipe.results().get(0).fluid());}
     private FluidStack resultFor(FactoryRecipe recipe,int index){
+        if(recipe.results().get(index).fluid().equals("immersive_aeronautics:rare_earth_solution")){
+            for(int slot=0;slot<3;slot++){
+                var dust=inventory.getStackInSlot(slot);
+                if(dust.is(IAContent.KREEP_DUST.get()) && dust.has(IADataComponents.RARE_EARTHS))
+                    return Separation.liquor(dust.get(IADataComponents.RARE_EARTHS));
+            }
+            return FluidStack.EMPTY;
+        }
         if(!isCoolingRecipe(recipe))return recipe.results().get(index).stack();
         FluidStack original=input[0].getFluid();
         return TemperatureTier.apply(original.copyWithAmount(recipe.results().get(index).amount()),TemperatureTier.of(recipe.results().get(index).stack()));
@@ -833,11 +973,11 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         if(!kind().hasItemSlots() || level==null || !hasReactionFeed()) return null;
         if(kind().textile())return selectTextile(false);
         // A shared ingredient alone can also have a recipe. Never consume it from a partial mix.
-        for(var holder:reactions()){
+        for(var holder:recipeChoices()){
             var r=holder.value();
             if(!matches(r,null)) continue;
             boolean mixed=false;
-            for(var tank:input) if(!tank.isEmpty() && r.inputs().stream().noneMatch(spec->same(tank.getFluid(),spec.stack()))) {
+            for(var tank:input) if(!tank.isEmpty() && r.inputs().stream().noneMatch(spec->spec.accepts(tank.getFluid()))) {
                 mixed=true;
                 break;
             }
@@ -855,7 +995,9 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     private boolean canOutput(FactoryRecipe r){
         blockedOutputs=0;
         for(int i=0;i<r.results().size();i++){FluidStack result=resultFor(r,i);if(result.isEmpty()||output[i].fill(result,SIMULATE)!=result.getAmount())blockedOutputs|=1<<i;}
-        for(int i=0;i<r.itemResults().size();i++){ItemStack result=r.itemResults().get(i).stack(),existing=inventory.getStackInSlot(i+4);if(result.isEmpty()||(!existing.isEmpty()&&!ItemStack.isSameItemSameComponents(existing,result))||existing.getCount()+result.getCount()>result.getMaxStackSize())blockedOutputs|=1<<(i+4);}
+        var filter=filtration(r);
+        if(filter!=null)blockedOutputs|=filter.blocked();
+        else for(int i=0;i<r.itemResults().size();i++){ItemStack result=r.itemResults().get(i).stack(),existing=inventory.getStackInSlot(i+4);if(result.isEmpty()||(!existing.isEmpty()&&!ItemStack.isSameItemSameComponents(existing,result))||existing.getCount()+result.getCount()>result.getMaxStackSize())blockedOutputs|=1<<(i+4);}
         return blockedOutputs==0;
     }
     private static boolean hasThermalFeed(FactoryRecipe recipe,FluidStack available){
@@ -868,14 +1010,20 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         // Cooling copies the source stack's custom components before the tank can empty.
         FluidStack[] products=new FluidStack[active.results().size()];
         for(int i=0;i<products.length;i++)products[i]=resultFor(active,i);
+        var filter=filtration(active);
+        var solids=new ItemStack[filter==null?active.itemResults().size():0];
+        for(int i=0;i<solids.length;i++) solids[i]=active.itemResults().get(i).stack();
         for(int i=0;i<debit.fluids.length;i++)if(debit.fluids[i]>0)input[i].drain(debit.fluids[i],EXECUTE);
         for(int i=0;i<debit.items.length;i++)if(debit.items[i]>0)inventory.extractItem(i,debit.items[i],false);
         if(kind()==MachineKind.HEAT_EXCHANGER){FluidStack back=TemperatureTier.apply(coolant.drain(COOLANT_PER_BATCH,EXECUTE),TemperatureTier.AMBIENT);returned.fill(back,EXECUTE);}
         for(int i=0;i<products.length;i++)output[i].fill(products[i],EXECUTE);
-        for(int i=0;i<active.itemResults().size();i++){ItemStack result=active.itemResults().get(i).stack();ItemStack current=inventory.getStackInSlot(i+4);if(current.isEmpty())inventory.setStackInSlot(i+4,result);else{ItemStack merged=current.copy();merged.grow(result.getCount());inventory.setStackInSlot(i+4,merged);}}
+        for(int i=0;i<solids.length;i++){
+            ItemStack current=inventory.getStackInSlot(i+4);
+            inventory.setStackInSlot(i+4,current.isEmpty()?solids[i]:current.copyWithCount(current.getCount()+solids[i].getCount()));
+        }
+        if(filter!=null)filter.settle(inventory,level.random.nextInt(1000));
         if(kind()==MachineKind.HEAT_EXCHANGER && active.results().size()==4 && level instanceof net.minecraft.server.level.ServerLevel world)
-            for(var player:world.players())if(!player.isSpectator() && worldPosition.closerToCenterThan(player.position(),16))
-                com.immersiveaeronautics.flight.Milestones.award(player,"air");
+            com.immersiveaeronautics.flight.Milestones.witness(world, worldPosition, "air");
         clearBatch();status="done";setChanged();
     }
     private void clearBatch(){
@@ -954,8 +1102,10 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             tag.put("Cargo", ContainerHelper.saveAllItems(new CompoundTag(), cargo.getItems(), lookup));
         super.saveAdditional(tag,lookup);tag.putBoolean("formed",formed);tag.putBoolean("resistant",corrosionResistant);tag.putBoolean("running",running);tag.putBoolean("ambient",ambientIntake);
         if(kind().industrial() && !migrateStopped) tag.putBoolean("inverted",inverted);
-        if(!textileLock.isEmpty())tag.putString("textileLock",textileLock);
+        if(!recipeLock.isEmpty())tag.putString("recipeLock",recipeLock);
+        if (breeder != null) tag.putUUID("Breeder", breeder);
         tag.putInt("driveTicks",driveTicks);
+        if(settler!=null)settler.save(tag);
         tag.putString("status",status);tag.putInt("progress",progress);
         tag.put("energy",energy.serializeNBT(lookup));tag.put("inventory",inventory.serializeNBT(lookup));
         saveTanks(tag,"inputs",input,lookup);saveTanks(tag,"outputs",output,lookup);tag.put("coolant",coolant.save(lookup));tag.put("returned",returned.save(lookup));
@@ -970,15 +1120,17 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         migrateStopped=kind().industrial() && !tag.contains("inverted") && tag.contains("running") && !running;
         powered=tag.getBoolean("powered");
         configureVehicleTanks(tag.getCompound("NeoForgeData"));
-        textileLock=tag.getString("textileLock");
-        if(!textileLock.isEmpty() && net.minecraft.resources.ResourceLocation.tryParse(textileLock)==null)
-            textileLock="immersive_aeronautics:invalid_lock";
+        recipeLock=tag.contains("recipeLock")?tag.getString("recipeLock"):tag.getString("textileLock");
+        if(!recipeLock.isEmpty() && net.minecraft.resources.ResourceLocation.tryParse(recipeLock)==null)
+            recipeLock="immersive_aeronautics:invalid_lock";
         status=tag.getString("status");progress=tag.getInt("progress");
         driveTicks=tag.getInt("driveTicks");
+        if(settler!=null)settler.load(tag);
         sampledAt=tag.getLong("sampledAt");
         blockedOutputs=tag.getInt("blockedOutputs");
         requiredEnergy=tag.getInt("requiredEnergy");
         if(tag.contains("energy"))energy.deserializeNBT(lookup,tag.get("energy"));inventory.deserializeNBT(lookup,tag.getCompound("inventory"));loadTanks(tag,"inputs",input,lookup);loadTanks(tag,"outputs",output,lookup);coolant.load(tag.getCompound("coolant"),lookup);returned.load(tag.getCompound("returned"),lookup);
+        breeder = tag.hasUUID("Breeder") ? tag.getUUID("Breeder") : null;
         active=tag.contains("active")?FactoryRecipe.CODEC.codec().parse(lookup.createSerializationContext(NbtOps.INSTANCE),tag.get("active")).getOrThrow():null;
         activeHolder=null;
         feedChanged=true;
@@ -988,6 +1140,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup){
         CompoundTag update=saveWithoutMetadata(lookup);
         update.remove("Cargo");
+        update.remove("Breeder");
         if(kind().industrial() && level!=null)update.putLong("sampledAt",level.getGameTime());
         update.putInt("blockedOutputs",blockedOutputs);
         update.putInt("requiredEnergy",requiredEnergy);
@@ -1004,7 +1157,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
     private final class MachineEnergy extends EnergyStorage {
         MachineEnergy(){super(MachineBlockEntity.this.kind()==MachineKind.REACTOR?512000:256000,8192,0);}
-        @Override public int receiveEnergy(int amount,boolean simulate){int got=super.receiveEnergy(amount,simulate);if(got>0&&!simulate)setChanged();return got;}
+        @Override public int receiveEnergy(int amount,boolean simulate){if(!enabled())return 0;int got=super.receiveEnergy(amount,simulate);if(got>0&&!simulate)setChanged();return got;}
         boolean consume(int amount){if(energy<amount)return false;energy-=amount;setChanged();return true;}
     }
 }

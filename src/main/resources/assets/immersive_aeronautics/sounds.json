@@ -1,0 +1,166 @@
+{
+  "airlock": {
+    "subtitle": "subtitles.immersive_aeronautics.airlock",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:airlock",
+        "preload": true
+      }
+    ]
+  },
+  "blower": {
+    "subtitle": "subtitles.immersive_aeronautics.blower",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:blower",
+        "preload": true
+      }
+    ]
+  },
+  "breeder": {
+    "subtitle": "subtitles.immersive_aeronautics.breeder",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:exchanger",
+        "pitch": 0.82,
+        "volume": 0.65,
+        "preload": true
+      }
+    ]
+  },
+  "breath": {
+    "subtitle": "subtitles.immersive_aeronautics.breath",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:breath",
+        "preload": true
+      }
+    ]
+  },
+  "compressor": {
+    "subtitle": "subtitles.immersive_aeronautics.compressor",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:compressor",
+        "preload": true
+      }
+    ]
+  },
+  "countdown": {
+    "subtitle": "subtitles.immersive_aeronautics.countdown",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:countdown",
+        "preload": true
+      }
+    ]
+  },
+  "empty": {
+    "subtitle": "subtitles.immersive_aeronautics.empty",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:empty",
+        "preload": true
+      }
+    ]
+  },
+  "exchanger": {
+    "subtitle": "subtitles.immersive_aeronautics.exchanger",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:exchanger",
+        "preload": true
+      }
+    ]
+  },
+  "generator": {
+    "subtitle": "subtitles.immersive_aeronautics.generator",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:generator",
+        "preload": true
+      }
+    ]
+  },
+  "ignition": {
+    "subtitle": "subtitles.immersive_aeronautics.ignition",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:ignition",
+        "preload": true
+      }
+    ]
+  },
+  "loom": {
+    "subtitle": "subtitles.immersive_aeronautics.loom",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:loom",
+        "preload": true
+      }
+    ]
+  },
+  "reactor": {
+    "subtitle": "subtitles.immersive_aeronautics.reactor",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:reactor",
+        "preload": true
+      }
+    ]
+  },
+  "release": {
+    "subtitle": "subtitles.immersive_aeronautics.release",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:release",
+        "preload": true
+      }
+    ]
+  },
+  "settler": {
+    "subtitle": "subtitles.immersive_aeronautics.settler",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:settler",
+        "preload": true
+      }
+    ]
+  },
+  "spinner": {
+    "subtitle": "subtitles.immersive_aeronautics.spinner",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:spinner",
+        "preload": true
+      }
+    ]
+  },
+  "thrust": {
+    "subtitle": "subtitles.immersive_aeronautics.thrust",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:thrust",
+        "preload": true
+      }
+    ]
+  },
+  "touchdown": {
+    "subtitle": "subtitles.immersive_aeronautics.touchdown",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:touchdown",
+        "preload": true
+      }
+    ]
+  },
+  "warning": {
+    "subtitle": "subtitles.immersive_aeronautics.warning",
+    "sounds": [
+      {
+        "name": "immersive_aeronautics:warning",
+        "preload": true
+      }
+    ]
+  }
+}

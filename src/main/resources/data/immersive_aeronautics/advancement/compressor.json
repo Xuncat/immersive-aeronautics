@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:tank",
+  "display": {
+    "icon": {
+      "id": "minecraft:piston"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.compressor.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.compressor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

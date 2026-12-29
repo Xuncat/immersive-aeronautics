@@ -137,6 +137,8 @@ public final class PortableBucket extends Item {
             if (!((BucketItem) Items.WATER_BUCKET).emptyContents(player, level, pos, hit)) return ItemStack.EMPTY;
             return withContents(bucket, FluidStack.EMPTY);
         }
+        // A world fluid block cannot carry an assay or an unfinished extraction stage.
+        if (fluid.has(com.immersiveaeronautics.registry.IADataComponents.RARE_EARTHS)) return ItemStack.EMPTY;
         if (!state.isAir() || !IAFluids.placeable(fluid.getFluid())) return ItemStack.EMPTY;
         if (!level.isClientSide && !level.setBlock(pos, fluid.getFluid().defaultFluidState().createLegacyBlock(), Block.UPDATE_ALL))
             return ItemStack.EMPTY;

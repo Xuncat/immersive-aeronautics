@@ -392,55 +392,6 @@ def t_seat():
 # ==========================================================================
 # 方块 —— 工程块（IE：3 px 框 + 不对称机械细节 + 黄铜 / 青 / 红）
 # ==========================================================================
-def t_aviation_engineering():
-    """航空工程块：IE heavy_engineering 语汇。左侧黄铜面板带青色指示，右侧管路。"""
-    c = Canvas()
-    ie_eng_frame(c, seed=101)
-    recess(c, 3, 3, 12, 12, v=40, seed=102)
-    # 左：黄铜面板 + 青色指示灯（IE 工程块的标志组合）
-    brass_block(c, 3, 7, 7, 11)
-    c.rect(4, 8, 6, 10, CYAN)
-    c.px(4, 8, CYAN_L)
-    c.px(6, 10, CYAN_D)
-    # 右上：管路
-    c.hline(8, 12, 4, g(132))
-    c.hline(8, 12, 5, g(88))
-    c.vline(9, 4, 6, g(132))
-    c.vline(10, 4, 6, g(88))
-    # 右下：散热格栅
-    for y in (8, 10):
-        c.hline(9, 12, y, g(120))
-    c.hline(9, 12, 9, g(58))
-    c.hline(9, 12, 11, g(58))
-    # 左上：凹槽
-    recess(c, 4, 4, 7, 5, v=18, seed=103)
-    return c
-
-
-def t_aviation_rs_engineering():
-    """航空红石工程块：IE redstone_engineering 语汇，纯红走线。"""
-    c = Canvas()
-    ie_eng_frame(c, frame=LFRAME, frame_d=LFRAME_D, seed=111)
-    recess(c, 3, 3, 12, 12, v=58, seed=112)
-    # 红色走线：外环 + 中心方块（IE redstone_engineering 的八角环）
-    for (x, y) in ((5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4),
-                   (4, 5), (4, 6), (4, 7), (4, 8), (4, 9), (4, 10),
-                   (11, 5), (11, 6), (11, 7), (11, 8), (11, 9), (11, 10),
-                   (5, 11), (6, 11), (7, 11), (8, 11), (9, 11), (10, 11)):
-        c.px(x, y, RED)
-    for (x, y) in ((5, 4), (4, 5), (11, 5), (5, 11), (10, 11), (11, 10)):
-        c.px(x, y, RED_L)
-    for (x, y) in ((10, 4), (4, 10), (11, 10), (10, 11)):
-        c.px(x, y, RED_D)
-    c.rect(7, 7, 8, 8, RED)
-    c.px(7, 7, RED_L)
-    c.px(8, 8, RED_D)
-    # 引出线
-    c.vline(7, 5, 6, RED_D)
-    c.hline(9, 10, 7, RED_D)
-    return c
-
-
 def t_engine_block():
     """高温发动机方块：燃烧室 + 活塞，非对称布置。"""
     c = Canvas()
@@ -525,20 +476,6 @@ def _tank_top():
     return c
 
 
-def _compressor_front():
-    c = Canvas()
-    ie_eng_frame(c, seed=211)
-    recess(c, 3, 3, 12, 12, v=42, seed=212)
-    # 进气口：黑圆 + 四角铜件（IE dynamo_front）
-    for (x0, y0) in ((3, 3), (10, 3), (3, 10), (10, 10)):
-        c.rect(x0, y0, x0 + 2, y0 + 2, COPPER)
-        c.px(x0, y0, COPPER_L)
-        c.px(x0 + 2, y0 + 2, COPPER_D)
-    c.fill_mask(disc_mask(7.5, 7.5, 3.2), g(0))
-    c.fill_mask(disc_mask(7.5, 7.5, 1.6), g(52))
-    return c
-
-
 def _compressor_side():
     c = Canvas()
     ie_eng_frame(c, seed=213)
@@ -554,17 +491,6 @@ def _compressor_top():
     ie_eng_frame(c, seed=215)
     recess(c, 3, 3, 12, 12, v=48, seed=216)
     concentric(c, 7, 7, (4, 3, 1), 128, 84)
-    return c
-
-
-def _hex_front():
-    c = Canvas()
-    ie_eng_frame(c, seed=221)
-    # 翅片凹槽（IE radiator 实测 inner=28：几乎全黑的深槽 + 极暗的翅片）
-    recess(c, 3, 3, 12, 12, v=20, seed=222)
-    for y in range(4, 12, 2):
-        c.hline(4, 11, y, g(52))
-        c.hline(4, 11, y + 1, g(26))
     return c
 
 
@@ -598,27 +524,6 @@ def _hex_top():
     return c
 
 
-def _reactor_front():
-    c = Canvas()
-    ie_eng_frame(c, seed=231)
-    recess(c, 3, 3, 12, 12, v=40, seed=232)
-    # 观察窗
-    c.rect(4, 4, 11, 11, g(132))
-    c.vline(4, 4, 11, g(168))
-    c.vline(11, 4, 11, g(92))
-    c.hline(4, 11, 11, g(92))
-    c.rect(5, 5, 10, 10, g(0))
-    c.rect(5, 7, 10, 10, GREEN)
-    c.hline(5, 10, 7, GREEN_L)
-    c.hline(5, 10, 10, GREEN_D)
-    for (x, y) in ((6, 9), (9, 8), (7, 10)):
-        c.px(x, y, GREEN_L)
-    # 搅拌轴
-    c.vline(7, 5, 8, g(120))
-    c.hline(6, 8, 9, g(150))
-    return c
-
-
 def _reactor_side():
     c = Canvas()
     ie_storage(c, base=104, seed=233)
@@ -640,29 +545,6 @@ def _reactor_top():
     c.rect(6, 6, 9, 9, COPPER)
     c.px(6, 6, COPPER_L)
     c.px(9, 9, COPPER_D)
-    return c
-
-
-def _craft_front():
-    """飞船主控正面：控制台。屏幕 + 按钮，不放居中图标。"""
-    c = Canvas()
-    ie_eng_frame(c, frame=LFRAME, frame_d=LFRAME_D, seed=241)
-    recess(c, 3, 3, 12, 12, v=34, seed=242)
-    # 屏幕
-    c.rect(4, 4, 10, 8, g(12))
-    for (x, y) in ((5, 7), (6, 6), (7, 6), (8, 5), (9, 6)):
-        c.px(x, y, CYAN_L)
-    c.px(9, 7, CYAN)
-    c.px(5, 5, CYAN)
-    # 按钮排
-    for (x0, col, col_l) in ((4, RED, RED_L), (6, BRASS, BRASS_L),
-                             (8, CYAN, CYAN_L), (10, g(168), g(210))):
-        c.rect(x0, 10, x0 + 1, 11, col)
-        c.px(x0, 10, col_l)
-    # 天线
-    c.rect(11, 4, 12, 6, g(110))
-    c.px(11, 4, g(150))
-    c.px(12, 5, CYAN)
     return c
 
 
@@ -820,9 +702,7 @@ TEXTURES = [
     ("block/formed_part.png", t_formed_part),
     ("block/seat.png", t_seat),
 
-    # 工程方块
-    ("block/aviation_engineering.png", t_aviation_engineering),
-    ("block/aviation_rs_engineering.png", t_aviation_rs_engineering),
+    # 航空工程块和四种机器的正面由 generate-bank-panels.mjs 维护。
     ("block/engine_block.png", t_engine_block),
     ("block/gas_nozzle.png", t_gas_nozzle),
 
@@ -830,16 +710,12 @@ TEXTURES = [
     ("block/insulated_tank_front.png", _tank_front),
     ("block/insulated_tank_side.png", _tank_side),
     ("block/insulated_tank_top.png", _tank_top),
-    ("block/industrial_compressor_front.png", _compressor_front),
     ("block/industrial_compressor_side.png", _compressor_side),
     ("block/industrial_compressor_top.png", _compressor_top),
-    ("block/industrial_heat_exchanger_front.png", _hex_front),
     ("block/industrial_heat_exchanger_side.png", _hex_side),
     ("block/industrial_heat_exchanger_top.png", _hex_top),
-    ("block/chemical_reactor_front.png", _reactor_front),
     ("block/chemical_reactor_side.png", _reactor_side),
     ("block/chemical_reactor_top.png", _reactor_top),
-    ("block/spacecraft_front.png", _craft_front),
     ("block/spacecraft_side.png", _craft_side),
     ("block/spacecraft_top.png", _craft_top),
 

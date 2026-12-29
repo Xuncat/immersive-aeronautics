@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:blower",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:cabin_wall"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.habitat.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.habitat.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

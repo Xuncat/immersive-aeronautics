@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" T ", "GEC", "WLW"],
+  "key": {
+    "T": {"item": "immersiveengineering:electron_tube"},
+    "G": {"item": "minecraft:tinted_glass"},
+    "E": {"item": "immersiveengineering:component_electronic"},
+    "C": {"item": "immersiveengineering:sheetmetal_steel"},
+    "W": {"item": "immersiveengineering:treated_wood_horizontal"},
+    "L": {"item": "immersiveengineering:light_engineering"}
+  },
+  "result": {"id": "immersive_aeronautics:gene_analyzer"}
+}

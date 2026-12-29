@@ -20,10 +20,9 @@ class TankPort implements IFluidHandler {
     @Override public boolean isFluidValid(int tank, FluidStack stack) { return fillAllowed.getAsBoolean() && filter.test(stack) && tanks[tank].isFluidValid(0,stack); }
     @Override public int fill(FluidStack stack, FluidAction action) {
         if (stack.isEmpty() || !fillAllowed.getAsBoolean() || !filter.test(stack)) return 0;
-        // Prefer the existing fluid, so unrelated empty slots remain available.
-        for (ThermalFluidTank tank:tanks) if (!tank.getFluid().isEmpty()) {
-            int filled=tank.fill(stack,action); if(filled>0) return filled;
-        }
+        // A full reagent must not spill into the slot reserved for a different feed.
+        for (ThermalFluidTank tank:tanks)
+            if (!tank.isEmpty() && tank.canMerge(stack)) return tank.fill(stack,action);
         for (ThermalFluidTank tank:tanks) if(tank.getFluid().isEmpty()) {
             int filled=tank.fill(stack,action); if(filled>0) return filled;
         }

@@ -1,0 +1,6 @@
+{
+  "analyzer": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/gene_analyzer"
+  }
+}

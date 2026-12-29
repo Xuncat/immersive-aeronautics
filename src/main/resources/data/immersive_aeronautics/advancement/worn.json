@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:filter",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:broken_ptfe_filter"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.worn.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.worn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:broken_ptfe_filter"
+          }
+        ]
+      }
+    }
+  }
+}

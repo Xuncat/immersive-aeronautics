@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:crop_glowstone",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:dust_apatite"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.crop_apatite.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.crop_apatite.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

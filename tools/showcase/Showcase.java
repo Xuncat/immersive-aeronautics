@@ -61,23 +61,24 @@ import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 /** Generates a standalone save. Only lab.gradle adds this source directory. */
 @EventBusSubscriber(modid = ImmersiveAeronautics.MOD_ID)
 public final class Showcase {
+    private static final boolean LUNAR = Boolean.getBoolean("ia.lunarLab");
     private static final int EARTH = -59, MOON = 69;
     private static final boolean PREVIEW = Boolean.getBoolean("ia.workshopPreview");
     private static final boolean WORKSHOP = PREVIEW || Boolean.getBoolean("ia.workshop");
     private static final String START = "execute as @p[distance=..6] in ";
-    private static final String HOME = START + "minecraft:overworld run tp @s 0.5 -59 9.5 180 8";
-    private static final String LUNA = START + "immersive_aeronautics:moon run tp @s 0.5 69 -2.5 180 6";
+    static final String HOME = START + "minecraft:overworld run tp @s 0.5 -59 9.5 180 8";
+    static final String LUNA = START + "immersive_aeronautics:moon run tp @s 0.5 69 -2.5 180 6";
     private static Path world;
     private static int ticks;
     private static CompoundTag visitor;
     private static boolean verified;
-    private static ServerLevel level;
+    static ServerLevel level;
     private static int y;
-    private static FakePlayer builder;
+    static FakePlayer builder;
     private static BlockPos ice;
     private static final List<MachineBlockEntity> ready = new ArrayList<>();
 
-    private static void require(boolean ok, Object what) {
+    static void require(boolean ok, Object what) {
         if (!ok) throw new IllegalStateException("IA lab: " + what);
     }
 
@@ -87,7 +88,7 @@ public final class Showcase {
         String root = System.getProperty("ia.lab");
         if (root == null || !server.isDedicatedServer()) return;
         world = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        require(world.equals(Path.of(root, "IA-02")) && server.overworld().getGameTime() < 100, world);
+        require(world.equals(Path.of(root, LUNAR ? "IA-03" : "IA-02")) && server.overworld().getGameTime() < 100, world);
         var rules = server.getGameRules();
         for (var rule : List.of(GameRules.RULE_DAYLIGHT, GameRules.RULE_WEATHER_CYCLE,
                 GameRules.RULE_DOMOBSPAWNING, GameRules.RULE_DOFIRETICK, GameRules.RULE_COMMANDBLOCKOUTPUT))
@@ -97,6 +98,17 @@ public final class Showcase {
         select(server.overworld(), EARTH);
         level.setDayTime(5500);
         level.setDefaultSpawnPos(pos(0, 9), 180);
+        if (LUNAR) {
+            require(!WORKSHOP, "choose only one lab");
+            server.getWorldData().overworldData().setGameTime(168000);
+            floor(25, -23, 14);
+            LunarLab.earth();
+            prepareVisitor();
+            select(Objects.requireNonNull(server.getLevel(LunarRoutes.MOON)), MOON);
+            habitat();
+            LunarLab.moon();
+            return;
+        }
         if (WORKSHOP) {
             workshop();
             prepareVisitor();
@@ -143,9 +155,9 @@ public final class Showcase {
                 l.setChunkForced(x, z, true);
     }
 
-    private static BlockPos pos(int x, int z) { return new BlockPos(x, y, z); }
-    private static void put(BlockPos p, Block b) { level.setBlockAndUpdate(p, b.defaultBlockState()); }
-    private static Block ie(String name) {
+    static BlockPos pos(int x, int z) { return new BlockPos(x, y, z); }
+    static void put(BlockPos p, Block b) { level.setBlockAndUpdate(p, b.defaultBlockState()); }
+    static Block ie(String name) {
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("immersiveengineering:" + name)).orElseThrow();
     }
 
@@ -175,7 +187,7 @@ public final class Showcase {
     }
 
     // Two-sided, waxed station cards. Keep lines short for the Chinese game font.
-    private static void label(BlockPos p, String... lines) {
+    static void label(BlockPos p, String... lines) {
         put(p, DARK_OAK_SIGN);
         var sign = (SignBlockEntity) level.getBlockEntity(p);
         var text = new SignText().setHasGlowingText(true).setColor(DyeColor.WHITE);
@@ -186,7 +198,7 @@ public final class Showcase {
         sign.setChanged();
     }
 
-    private static void title(int x, double h, int z, String color, String text) {
+    static void title(int x, double h, int z, String color, String text) {
         var server = level.getServer();
         var source = server.createCommandSourceStack().withLevel(level).withSuppressedOutput();
         String tag = "{billboard:\"center\",alignment:\"center\",line_width:320,shadow:1b,view_range:0.36f,background: -1440863731,"
@@ -195,7 +207,7 @@ public final class Showcase {
                 "summon minecraft:text_display " + (x + .5) + " " + (y + h) + " " + (z + .5) + " " + tag);
     }
 
-    private static void button(int x, int z, Block color, String command, String... lines) {
+    static void button(int x, int z, Block color, String command, String... lines) {
         var p = pos(x, z);
         put(p.below(), COMMAND_BLOCK);
         var block = (CommandBlockEntity) level.getBlockEntity(p.below());
@@ -208,7 +220,7 @@ public final class Showcase {
         label(p.north().above(), lines);
     }
 
-    private static ItemStack item(String name) {
+    static ItemStack item(String name) {
         int split = name.indexOf('*');
         int count = split < 0 ? 1 : Integer.parseInt(name.substring(split + 1));
         String key = split < 0 ? name : name.substring(0, split);
@@ -218,7 +230,7 @@ public final class Showcase {
         return new ItemStack(BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(key)).orElseThrow(), count);
     }
 
-    private static void bin(int x, int z, String name, Object... goods) {
+    static void bin(int x, int z, String name, Object... goods) {
         var p = pos(x, z);
         put(p, BARREL);
         var barrel = (BarrelBlockEntity) level.getBlockEntity(p);
@@ -233,11 +245,11 @@ public final class Showcase {
     }
 
     private static FluidStack fluid(String name, int amount) { return new FluidStack(IAFluids.get(name), amount); }
-    private static ItemStack bucket(String name) {
+    static ItemStack bucket(String name) {
         return PortableBucket.withContents(item("reinforced_coated_bucket"), fluid(name, 1000));
     }
 
-    private static void power(BlockPos p, Direction face) {
+    static void power(BlockPos p, Direction face) {
         var at = p.relative(face);
         require(level.isEmptyBlock(at), "occupied FE " + at);
         var port = level.getCapability(Capabilities.EnergyStorage.BLOCK, p, face);
@@ -260,7 +272,7 @@ public final class Showcase {
         return Objects.requireNonNull(level.getBlockEntity(base.offset(t.getMasterFromOriginOffset())));
     }
 
-    private static MachineBlockEntity ia(IndustrialMultiblock t, int x, int z, boolean lifted, boolean lever) {
+    static MachineBlockEntity ia(IndustrialMultiblock t, int x, int z, boolean lifted, boolean lever) {
         var base = pos(x, z);
         if (lifted) {
             for (int i = 0; i < t.getSize(level).getX(); ++i)
@@ -304,7 +316,7 @@ public final class Showcase {
         return master.getHelper().getState();
     }
 
-    private static void fill(MachineBlockEntity m, String name, int amount) {
+    static void fill(MachineBlockEntity m, String name, int amount) {
         require(m.fluidPort("input").fill(fluid(name, amount), EXECUTE) == amount, name);
     }
 
@@ -500,7 +512,7 @@ public final class Showcase {
         return stack;
     }
 
-    private static void supplies(int x, int z) {
+    static void supplies(int x, int z) {
         bin(x, z, "航天服四件|胸甲满氧|另有低氧胸甲|空瓶用于合成",
                 "space_helmet", suit(1000), "space_leggings space_boots", OxygenTankItem.full(),
                 suit(120), "space_suit oxygen_tank", OxygenTankItem.full(), "ie:hammer mc:diamond_pickaxe mc:bucket*8 mc:cooked_beef*32");
@@ -547,7 +559,8 @@ public final class Showcase {
     }
 
     private static void habitat() {
-        floor(15, -14, 11);
+        if (LUNAR) floor(25, -18, 14);
+        else floor(15, -14, 11);
         for (int x = -4; x <= 4; ++x) for (int z = -8; z <= 0; ++z) for (int h = -1; h <= 3; h++) {
             boolean wall = Math.abs(x) == 4 || z == -8 || z == 0;
             if (!wall && h > -1 && h < 3) continue;
@@ -589,6 +602,7 @@ public final class Showcase {
         button(-4, 7, ORANGE_CONCRETE, "gamemode creative @p[distance=..6]", "恢复创造", "免耗氧");
         bin(3, 7, "舱外备件|拆窗或拆门|可恢复密封", "airlock_door blower cabin_wall*32 reinforced_aviation_glass*16 ie:hammer",
                 OxygenTankItem.full(), "mc:diamond_pickaxe mc:bucket*8");
+        if (LUNAR) return;
         compressor(-13, -7);
         bin(-11, -2, "月面压缩机|环境进气禁用|左接口补气", bucket("air"), bucket("air"), bucket("air"));
         engineering("squeezer", 8, -7);
@@ -625,7 +639,11 @@ public final class Showcase {
         var server = event.getServer();
         var moon = server.getLevel(LunarRoutes.MOON);
         var earth = server.overworld();
-        if (WORKSHOP) {
+        if (LUNAR) {
+            require(ready.size() == 10, "eight vats, settler and reactor");
+            require(HabitatAir.get(moon).oxygenAt(pos(0, -3).above()) > 0, "no air");
+            LunarLab.verify(earth, moon);
+        } else if (WORKSHOP) {
             require(ready.size() == 6, "six stations");
         } else {
             require(earth.getBlockState(new BlockPos(-26, EARTH, -8)).is(ie("workbench")), "bench");
@@ -655,9 +673,10 @@ public final class Showcase {
         var file = world.resolve("level.dat");
         var root = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
         var data = root.getCompound("Data");
-        data.putString("LevelName", PREVIEW ? "沉浸航空  |  六机改良版 · 供料与控制" :
+        data.putString("LevelName", LUNAR ? "沉浸航空 0.3  |  地月联合试验场" : PREVIEW ? "沉浸航空  |  六机改良版 · 供料与控制" :
                 WORKSHOP ? "沉浸航空  |  六机试验场  α8" : "沉浸航空 0.2  |  月面与工业试验场  α1–8");
         data.putBoolean("allowCommands", true);
+        if (LUNAR) visitor.putFloat("Health", 20F);
         data.put("Player", visitor);
         NbtIo.writeCompressed(root, file);
         ImmersiveAeronautics.LOGGER.info("IA_LAB_READY {}", world);

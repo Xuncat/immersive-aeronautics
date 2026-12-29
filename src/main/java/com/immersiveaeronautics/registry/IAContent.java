@@ -2,12 +2,19 @@ package com.immersiveaeronautics.registry;
 
 import com.immersiveaeronautics.ImmersiveAeronautics;
 import com.immersiveaeronautics.machine.*;
+import com.immersiveaeronautics.generator.MagnetGeneratorBlock;
+import com.immersiveaeronautics.generator.MagnetGeneratorEntity;
+import com.immersiveaeronautics.battery.BatteryBlock;
+import com.immersiveaeronautics.battery.BatteryEntity;
 import com.immersiveaeronautics.habitat.AirlockDoorBlock;
+import com.immersiveaeronautics.habitat.AirlockDoorEntity;
 import com.immersiveaeronautics.habitat.BlowerBlock;
 import com.immersiveaeronautics.habitat.BlowerBlockEntity;
 import com.immersiveaeronautics.habitat.HabitatAir;
 import com.immersiveaeronautics.habitat.RoomBreathing;
 import com.immersiveaeronautics.item.OxygenTankItem;
+import com.immersiveaeronautics.excavator.KreepOreItem;
+import com.immersiveaeronautics.excavator.FilterItem;
 import com.immersiveaeronautics.item.SpaceGearItem;
 import com.immersiveaeronautics.fluid.PortableBucket;
 import com.immersiveaeronautics.fluid.BucketRules;
@@ -24,6 +31,10 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.*;
+import com.immersiveaeronautics.genetics.AnalyzerBlock;
+import com.immersiveaeronautics.genetics.AnalyzerMenu;
+import com.immersiveaeronautics.genetics.GermplasmCrate;
+import com.immersiveaeronautics.genetics.GermplasmMenu;
 import java.util.EnumMap;
 import java.util.function.Supplier;
 
@@ -72,7 +83,24 @@ public final class IAContent {
     public static final DeferredBlock<Block> DEEPSLATE_ILMENITE_ORE=ore("deepslate_ilmenite_ore");
     public static final DeferredItem<Item> PLATE_PLASTIC=ITEMS.registerSimpleItem("plate_engineering_plastic");
     public static final DeferredItem<Item> PLATE_PTFE=ITEMS.registerSimpleItem("plate_ptfe");
+    public static final DeferredItem<FilterItem> FILTER=
+            ITEMS.registerItem("ptfe_filter", FilterItem::new);
+    public static final DeferredItem<FilterItem> BROKEN_FILTER=
+            ITEMS.registerItem("broken_ptfe_filter", FilterItem::new);
+    public static final DeferredItem<Item> LEACH_RESIDUE=ITEMS.registerSimpleItem("leach_residue");
     public static final DeferredItem<Item> INGOT_TITANIUM=ITEMS.registerSimpleItem("ingot_titanium");
+    public static final DeferredItem<Item> APATITE=ITEMS.registerSimpleItem("apatite");
+    public static final DeferredItem<KreepOreItem> KREEP_ORE=ITEMS.registerItem("kreep_ore", KreepOreItem::new);
+    public static final DeferredItem<KreepOreItem> KREEP_DUST=ITEMS.registerItem("kreep_dust", KreepOreItem::new);
+    public static final DeferredItem<KreepOreItem> PRECIPITATE=ITEMS.registerItem("rare_earth_precipitate", KreepOreItem::new);
+    public static final DeferredItem<KreepOreItem> RARE_EARTH_METAL=ITEMS.registerItem("rare_earth_metal", KreepOreItem::new);
+    public static final DeferredItem<Item> BORAX=ITEMS.registerSimpleItem("borax");
+    public static final DeferredItem<Item> INGOT_NDFEB=ITEMS.registerSimpleItem("ingot_ndfeb");
+    public static final DeferredItem<Item> MAGNET_MOLD=ITEMS.registerSimpleItem("mold_magnet");
+    public static final DeferredItem<Item> NDFEB_MAGNET=ITEMS.registerSimpleItem("ndfeb_magnet");
+    public static final DeferredItem<Item> HIGH_PERFORMANCE_MOTOR=ITEMS.registerSimpleItem("high_performance_motor");
+    public static final DeferredItem<Item> DUST_APATITE=ITEMS.registerSimpleItem("dust_apatite");
+    public static final DeferredItem<Item> RAW_VANADIUM=ITEMS.registerSimpleItem("raw_vanadium");
     public static final DeferredItem<Item> DUST_VANADIUM=ITEMS.registerSimpleItem("dust_vanadium");
     public static final DeferredItem<Item> DUST_MOLYBDENUM=ITEMS.registerSimpleItem("dust_molybdenum");
     public static final DeferredItem<Item> IRON_CATALYST_PRECURSOR=ITEMS.registerSimpleItem("iron_catalyst_precursor");
@@ -92,7 +120,9 @@ public final class IAContent {
     public static final DeferredItem<BlockItem> AEROSPACE_FENCE_ITEM=ITEMS.registerSimpleBlockItem("aerospace_alloy_fence",AEROSPACE_FENCE);
     public static final DeferredBlock<Block> CABIN_WALL=material("cabin_wall");
     public static final DeferredBlock<AirlockDoorBlock> AIRLOCK_DOOR=BLOCKS.register("airlock_door",
-            () -> new AirlockDoorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR)));
+            () -> new AirlockDoorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR).dynamicShape()));
+    public static final Supplier<BlockEntityType<AirlockDoorEntity>> AIRLOCK_ENTITY=ENTITIES.register("airlock_door",
+            () -> BlockEntityType.Builder.of(AirlockDoorEntity::new, AIRLOCK_DOOR.get()).build(null));
     static { ITEMS.registerItem("airlock_door", props -> new DoubleHighBlockItem(AIRLOCK_DOOR.get(), props)); }
     public static final DeferredBlock<Block> REINFORCED_AVIATION_GLASS=glass("reinforced_aviation_glass");
     public static final DeferredBlock<Block> AVIATION_ENGINEERING=material("aviation_engineering");
@@ -124,6 +154,38 @@ public final class IAContent {
     public static final DeferredItem<PortableBucket> COATED_BUCKET=ITEMS.registerItem("reinforced_coated_bucket",PortableBucket::new);
     public static final DeferredBlock<Block> ENGINE_BLOCK=material("engine_block");
     public static final DeferredBlock<Block> GAS_NOZZLE=material("gas_nozzle");
+    public static final DeferredItem<Item> LEAD_GRID = ITEMS.registerSimpleItem("lead_grid");
+    public static final DeferredItem<Item> BATTERY_SEPARATOR = ITEMS.registerSimpleItem("battery_separator");
+    public static final DeferredItem<Item> ELECTRODE_PACK = ITEMS.registerSimpleItem("electrode_pack");
+    public static final DeferredItem<Item> BATTERY_CASE = ITEMS.registerSimpleItem("battery_case");
+    public static final DeferredBlock<MagnetGeneratorBlock> MAGNET_GENERATOR = BLOCKS.register("magnet_generator",
+            () -> new MagnetGeneratorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .strength(3.5f, 6).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    static { ITEMS.registerSimpleBlockItem("magnet_generator", MAGNET_GENERATOR); }
+    public static final Supplier<BlockEntityType<MagnetGeneratorEntity>> MAGNET_GENERATOR_ENTITY =
+            ENTITIES.register("magnet_generator", () -> BlockEntityType.Builder.of(
+                    MagnetGeneratorEntity::new, MAGNET_GENERATOR.get()).build(null));
+    public static final DeferredItem<Item> GERMPLASM_INDEX = ITEMS.registerSimpleItem("germplasm_index");
+    public static final DeferredBlock<GermplasmCrate> GERMPLASM_CRATE = BLOCKS.register("germplasm_crate", () ->
+            new GermplasmCrate(BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(3, 6)
+                    .noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    static { ITEMS.registerItem("germplasm_crate", p -> new BlockItem(GERMPLASM_CRATE.get(), p.stacksTo(1))); }
+    public static final Supplier<BlockEntityType<GermplasmCrate.Cabinet>> GERMPLASM_ENTITY =
+            ENTITIES.register("germplasm_crate", () -> BlockEntityType.Builder.of(
+                    GermplasmCrate.Cabinet::new, GERMPLASM_CRATE.get()).build(null));
+    public static final Supplier<MenuType<GermplasmMenu>> GERMPLASM_MENU = MENUS.register("germplasm_crate", () ->
+            IMenuTypeExtension.create((id, inventory, buf) -> new GermplasmMenu(id, inventory, buf.readBlockPos())));
+    public static final DeferredBlock<AnalyzerBlock> GENE_ANALYZER = BLOCKS.register("gene_analyzer", () ->
+            new AnalyzerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3, 5).noOcclusion()));
+    static { ITEMS.registerSimpleBlockItem("gene_analyzer", GENE_ANALYZER); }
+    public static final Supplier<MenuType<AnalyzerMenu>> ANALYZER_MENU = MENUS.register("gene_analyzer", () ->
+            IMenuTypeExtension.create((id, inventory, buf) -> new AnalyzerMenu(id, inventory, buf.readBlockPos())));
+    public static final DeferredBlock<BatteryBlock> BATTERY = BLOCKS.register("lead_acid_cell", () -> new BatteryBlock(
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 6)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    static { ITEMS.registerSimpleBlockItem("lead_acid_cell", BATTERY); }
+    public static final Supplier<BlockEntityType<BatteryEntity>> BATTERY_ENTITY = ENTITIES.register("lead_acid_cell",
+            () -> BlockEntityType.Builder.of(BatteryEntity::new, BATTERY.get()).build(null));
     public static final DeferredBlock<BlowerBlock> BLOWER=BLOCKS.register("blower", () -> new BlowerBlock(
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 6).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
@@ -168,6 +230,10 @@ public final class IAContent {
         bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,IAContent::capabilities);
     }
     private static void capabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, MAGNET_GENERATOR_ENTITY.get(), MagnetGeneratorEntity::fuelPort);
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, MAGNET_GENERATOR_ENTITY.get(), MagnetGeneratorEntity::outputPort);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BATTERY_ENTITY.get(), BatteryEntity::fluidPort);
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BATTERY_ENTITY.get(), BatteryEntity::energyPort);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BLOWER_ENTITY.get(), BlowerBlockEntity::gasPort);
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BLOWER_ENTITY.get(), BlowerBlockEntity::energyPort);
         event.registerItem(Capabilities.FluidHandler.ITEM,(stack,context)->new OxygenTankItem.Handler(stack),
@@ -178,6 +244,7 @@ public final class IAContent {
         event.registerItem(Capabilities.FluidHandler.ITEM,(stack,context)->stack.has(IADataComponents.BUCKET_CONTENTS.get())
                 ?new PortableBucket.Handler(stack):null, Items.BUCKET);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,MACHINE_ENTITY.get(),(be,side)->be.directFluidPort(side));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GERMPLASM_ENTITY.get(), (be, side) -> be);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,MACHINE_ENTITY.get(),(be,side)->be.directItemPort(side));
     }
     private IAContent() {}

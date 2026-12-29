@@ -1,0 +1,10 @@
+{
+  "motor": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/high_performance_motor"
+  },
+  "generator": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/magnet_generator"
+  }
+}

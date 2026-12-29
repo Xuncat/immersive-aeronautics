@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:metalpress/lead_grid",
+      "materials": [
+        {"kind": "serializer", "value": "immersiveengineering:metal_press"},
+        {"kind": "item", "value": "immersiveengineering:mold_plate"},
+        {"kind": "item_tag", "value": "c:plates/lead"},
+        {"kind": "item", "value": "immersive_aeronautics:lead_grid"}
+      ]
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:plates/lead"
+  },
+  "mold": "immersiveengineering:mold_plate",
+  "result": {
+    "basePredicate": {"item": "immersive_aeronautics:lead_grid"},
+    "count": 2
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "immersive_aeronautics:air",
+  "parent": "immersive_aeronautics:hull",
   "display": {
     "icon": {
       "id": "immersive_aeronautics:aviation_rs_engineering"

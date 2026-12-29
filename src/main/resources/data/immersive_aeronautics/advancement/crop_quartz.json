@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:habitat",
+  "display": {
+    "icon": {
+      "id": "minecraft:sugar_cane"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.crop_quartz.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.crop_quartz.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

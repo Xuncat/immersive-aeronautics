@@ -1,1 +1,10 @@
-{}
+{
+  "door": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/airlock_door"
+  },
+  "fan": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/blower"
+  }
+}

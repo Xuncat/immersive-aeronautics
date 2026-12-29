@@ -69,6 +69,9 @@ public record FactoryRecipe(String machine, List<FluidSpec> inputs, List<FluidSp
         if (time < 1 || energy < 1 || !List.of("pe", "ptfe").contains(lining))
             throw new IllegalArgumentException("Invalid factory recipe settings");
     }
+    public boolean usesFilter() {
+        return catalyst.equals("immersive_aeronautics:ptfe_filter");
+    }
     public boolean needsCompound() {
         return machine.equals("compressor") && inputs.size()==1 && results.size()==1
                 && inputs.getFirst().temperature().equals("ambient") && results.getFirst().temperature().equals("cryogenic");
@@ -114,6 +117,9 @@ public record FactoryRecipe(String machine, List<FluidSpec> inputs, List<FluidSp
             if (actual.isEmpty()) return false;
             boolean type=fluid.startsWith("#") ? actual.is(TagKey.create(Registries.FLUID,key(fluid)))
                     : actual.getFluid()==BuiltInRegistries.FLUID.get(key(fluid));
+            if (fluid.equals("immersive_aeronautics:rare_earth_solution"))
+                return type && com.immersiveaeronautics.excavator.Separation.solution(actual)
+                        && !actual.has(com.immersiveaeronautics.registry.IADataComponents.EXTRACTION_STAGE);
             return type && FluidStack.isSameFluidSameComponents(
                     TemperatureTier.apply(actual,TemperatureTier.of(actual)),make(actual.getFluid()));
         }
@@ -151,6 +157,8 @@ public record FactoryRecipe(String machine, List<FluidSpec> inputs, List<FluidSp
         }
         public boolean accepts(ItemStack actual) {
             if(actual.isEmpty())return false;
+            if (item.equals("immersive_aeronautics:kreep_dust"))
+                return actual.is(stack().getItem()) && actual.has(com.immersiveaeronautics.registry.IADataComponents.RARE_EARTHS);
             return item.startsWith("#") ? actual.is(TagKey.create(Registries.ITEM,key(item)))
                     && ItemStack.isSameItemSameComponents(actual,new ItemStack(actual.getItem()))
                     : ItemStack.isSameItemSameComponents(actual,stack());

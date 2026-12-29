@@ -1,0 +1,18 @@
+{
+  "type": "immersiveengineering:arc_furnace",
+  "additives": [
+    {
+      "item": "immersiveengineering:coal_coke"
+    }
+  ],
+  "energy": 102400,
+  "input": {
+    "item": "immersive_aeronautics:rare_earth_precipitate"
+  },
+  "results": [
+    {
+      "id": "immersive_aeronautics:rare_earth_metal"
+    }
+  ],
+  "time": 200
+}

@@ -174,6 +174,7 @@ public final class SpacecraftMultiblock extends IndustrialMultiblock {
         formation.putBoolean("FacetedHull", true);
         formation.putBoolean("PairedMounts", true);
         if (hasCabin) {
+            if(level instanceof net.minecraft.server.level.ServerLevel server) ReturnPads.restore(server,machine);
             formation.putBoolean("CargoHull", true);
             formation.putLong("HatchMin", withSettingsAndOffset(origin, new BlockPos(2,15,6), mirror, rotation).asLong());
             formation.putLong("HatchMax", withSettingsAndOffset(origin, new BlockPos(3,16,7), mirror, rotation).asLong());

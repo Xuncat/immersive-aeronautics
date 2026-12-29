@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:metal",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:ndfeb_magnet"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.magnet.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.magnet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:ndfeb_magnet"
+          }
+        ]
+      }
+    }
+  }
+}

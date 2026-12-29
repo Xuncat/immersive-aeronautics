@@ -1,0 +1,8 @@
+Gene Analyzer
+Seed selection
+The Gene Analyzer measures crop traits and predicts the offspring of two samples. It accepts sugar cane, industrial hemp, oak and glow berries.<np>
+<&analyzer>Place a cane, hemp seed, oak sapling or glow berry in either slot. Keep a sheet of paper in the inventory and press the sampling button.<np>
+Ordinary crops have no record until sampled. Recorded specimens can be examined again without paper but cannot be sampled a second time. Closing the analyzer returns the specimens. Place two of the same crop in the slots to compare them. The column on the right shows the range of offspring. Hover over a row for combinations and odds.<np>
+The first seven rows each show two alleles for one trait. Their values range from -5 to 5. The mean determines the effect. An unmarked allele appears as -- and counts as zero. Red values reduce the corresponding effect.<np>
+For instance, a plant with a yield reading of -2/2 gives a normal harvest. Each offspring still inherits either -2 or 2 from this plant and one value from the other parent. The analyzer shows ordinary inheritance. A <link;immersive_aeronautics:breeding_vat;Breeding Vat> on the Moon also allows for mutation.<np>
+The last row, M, describes <link;immersive_aeronautics:crop_traits;mineral production>. The allele to the left of the slash determines the visible trait. Either allele can be inherited. Ordinary samples start at --/-- in this row. An oak marked --/Au bears ordinary apples but can pass on the gold allele.

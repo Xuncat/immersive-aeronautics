@@ -1,9 +1,6 @@
 Industrial Compressor
-Give it some air!
-To separate oxygen from the air, you'll first have to turn the air into a liquid. The Industrial Compressor does the first part of the cooling.<np>
-Build the 5×4×3 structure as shown (53 blocks) and right-click the Redstone Engineering Block on the second layer at the back left with your Engineer's Hammer. Both the power connection and the refrigerant inlet are at the back.<br>
-Charge the latter with 300 mB of ammonia. The same ammonia circulates through the machine over and over again.<np>
-Gas enters on the left and leaves on the right. For a free supply of air, switch on the air intake and leave the block beside the inlet empty. Fitting a pipe here lets you supply other gases instead.<br>
-The inlet holds 8 buckets. Each pass takes 20 ticks and cools up to a bucket of gas. With ammonia it takes two passes to go from ambient to cool to cryogenic. Two compressors in series will keep a <link;immersive_aeronautics:industrial_heat_exchanger;Heat Exchanger> supplied.<np>
-Once you've separated some argon, you can dispense with the second compressor. React 100 mB of argon with 500 mB of ambient ammonia to make 600 mB of Compound Refrigerant.<br>
-Stop the compressor, draw off the old charge and put in 300 mB of the new one. A single pass now takes ambient gas all the way to cryogenic temperatures, using 3840 FE per bucket instead of 5120.
+Keep the intake clear
+The Industrial Compressor cools gases. Two ammonia compressors in series supply cryogenic air to the <link;immersive_aeronautics:industrial_heat_exchanger;Industrial Heat Exchanger>.<np>
+Build the 53 blocks shown in the 5×4×3 plan. Use the Engineer's Hammer on the rear left redstone engineering block in the second layer. Power and refrigerant enter at the rear. Gas flows from left to right. Charge the machine with 300 mB of ammonia. This charge circulates internally.<np>
+Enable ambient intake on the panel and leave the block in front of the inlet clear to draw air. A pipe can supply gas instead. The inlet holds eight buckets and the machine processes up to one bucket in 20 ticks. Ammonia cools ambient gas to cool on the first pass and to cryogenic on the second.<np>
+A reactor combines 500 mB of ambient ammonia and 100 mB of argon into 600 mB of compound refrigerant. Stop the compressor, drain the ammonia and charge it with 300 mB of the mixture. One pass now cools ambient gas to cryogenic for 3840 FE per bucket, down from 5120 FE for two passes.

@@ -126,6 +126,10 @@ public final class WorkshopFittings {
         }
     }
 
+    static void fluidSocket(boolean inlet, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        (inlet ? Fitting.IN : Fitting.OUT).render(pose,buffers.getBuffer(ATLAS),light,overlay);
+    }
+
     static void draw(WorkshopMultiblock template, PoseStack pose, MultiBufferSource buffers,
                      int light, int overlay, Direction outlet) {
         var target=buffers.getBuffer(ATLAS);

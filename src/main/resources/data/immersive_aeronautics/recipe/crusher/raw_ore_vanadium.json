@@ -1,0 +1,10 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "tag": "c:raw_materials/vanadium"
+  },
+  "result": {
+    "id": "immersive_aeronautics:dust_vanadium"
+  }
+}

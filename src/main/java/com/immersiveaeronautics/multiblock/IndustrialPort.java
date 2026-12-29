@@ -9,7 +9,7 @@ public record IndustrialPort(Type type, String role, Direction face) {
     /** The blue marker is reserved for fluid intakes, including the refrigerant inlet. */
     public boolean isFluidInput() {
         return type == Type.FLUID && switch (role) {
-            case "input", "coolant", "fuel", "oxidizer" -> true;
+            case "input", "water", "coolant", "fuel", "oxidizer" -> true;
             default -> false;
         };
     }

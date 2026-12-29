@@ -1,0 +1,23 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "lining": "ptfe",
+  "inputs": [
+    {
+      "fluid": "immersive_aeronautics:phosphoric_acid",
+      "amount": 100
+    },
+    {
+      "fluid": "immersive_aeronautics:mixed_aromatics",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:extractant",
+      "amount": 500
+    }
+  ],
+  "time": 80,
+  "energy": 256
+}

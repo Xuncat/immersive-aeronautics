@@ -1,7 +1,8 @@
 // Shared assembly. Coordinates match parts.js, measured from the back left corner.
 // The original and proposal share the same offline stand-ins for IE's runtime fixtures.
-function fittings(revised,inGame=false){
+function fittings(revised,inGame=false,previousHandling=false){
   return function({slug,W,B,D,port,ports,faces}){
+    const lowVat=revised&&slug==='breeder'&&!previousHandling;
     const frontFoot=revised&&slug==='exchanger'?88:null;
     // All control and power faces sit on block boundaries. Depth grows inward.
     function panel(dir,h,y,depth,type,frontPlane=48){
@@ -65,23 +66,16 @@ function fittings(revised,inGame=false){
       B('cast',49,8,.8,64,16,12);
       B('door',49,16,5,64,31,11);
     }
-    function reactorFeed(ptfe){
-      // The front leg doubles as a feed column. The inlet is its upper
-      // inspection face, with the discharge directly above and the drive below.
-      const tube=ptfe?'pale':'copper',band=ptfe?'steel':'patina';
+    function reactorFeed(){
+      // The inlet sits on the front leg and seats against the curved kettle.
       B('plate',0,8,32,12,11,48);
       B('cast',.5,11,33,11,31,47);
       B('louver',.25,15,36,.5,27,44);
       B('iron',0,31,32,11,32,48);
       port('L',40,40,10,'blue','共用流体');
-      B('cast',10,32,32,15,43,37);
+      B('cast',9.75,32.1,31,17,46,38.75);
+      B('iron',9.9,34,38.5,14,45,46);
       B('plate',0,48,32,11,49,48);
-      D(band,'y',7,49,40,1.5,3.45);
-      pipe([[7,50.5,40],[7,55,40],[18,55,40],[18,55,34],[18,49,34]],tube,1.9);
-      D(band,'y',7,51,40,1,2.55);
-      D('cast','y',18,48.8,34,1.7,3.6);
-      D(band,'y',18,50.5,34,1.45,2.95);
-      D(band,'x',11,55,40,1.35,2.2);
       // Extend the control housing, under the valve or condenser, and the motor end cap.
       B('plate',45,8,33,64,11,47);
       B('cast',47,11,34,63,15,46);
@@ -98,6 +92,18 @@ function fittings(revised,inGame=false){
         return;
       }
       switch(slug){
+        case 'breeder':
+          panel('F',8,24,6,'control');
+          panel('B',56,lowVat?8:24,lowVat?9:7,'power');
+          break;
+        case 'settler-line':
+          panel('F',8,24,1.5,'control');
+          panel('B',72,24,7,'power');
+          break;
+        case 'settler':
+          panel('F',8,24,1.5,'control');
+          panel('B',40,24,7,'power');
+          break;
         case 'spinner':
           panel('F',8,24,2.5,'control',32);
           panel('B',56,24,5,'power');
@@ -134,6 +140,6 @@ function fittings(revised,inGame=false){
           break;
       }
     }
-    return {revised,frontFoot,finish,spinnerFeed,reactorFeed};
+    return {revised,lowVat,previousHandling,frontFoot,finish,spinnerFeed,reactorFeed};
   };
 }

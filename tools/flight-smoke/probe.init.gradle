@@ -4,6 +4,7 @@ beforeProject { project ->
             project.sourceSets.main.java.srcDir('tools/flight-smoke')
             project.neoForge.runs.client.gameDirectory = project.file(project.providers.gradleProperty('flight_smoke_dir').getOrElse('run/cabin-smoke'))
             project.neoForge.runs.client.systemProperty 'ia.cabinSmoke', 'true'
+            project.neoForge.runs.client.systemProperty 'ia.cabinFallbackSmoke', project.providers.gradleProperty('flight_smoke_fallback').getOrElse('false')
             project.neoForge.runs.client.systemProperty 'ia.cabinSkipSmoke', project.providers.gradleProperty('flight_smoke_skip').getOrElse('false')
             project.neoForge.runs.client.systemProperty 'ia.cabinWaitSmoke', project.providers.gradleProperty('flight_smoke_wait').getOrElse('false')
             project.neoForge.runs.client.systemProperty 'ia.cabinResumeSmoke', project.providers.gradleProperty('flight_smoke_resume').getOrElse('false')

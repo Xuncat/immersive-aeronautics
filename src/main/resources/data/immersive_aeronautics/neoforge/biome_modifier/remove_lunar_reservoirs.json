@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "immersive_aeronautics:lunar_mare",
+    "immersive_aeronautics:lunar_highland"
+  ],
+  "features": "immersivepetroleum:reservoir",
+  "steps": ["underground_ores"]
+}

@@ -27,6 +27,7 @@ public final class FormedPartBlockEntity extends BlockEntity implements blusunri
                 && IAMultiblocks.formedTemplate(master()) instanceof WorkshopMultiblock) {
             var label = switch(port.type()) {
                 case ITEM -> "item_"+port.role();
+                case FLUID -> master().kind()==com.immersiveaeronautics.machine.MachineKind.BREEDER ? "breeder_water" : master().settler()!=null?"settler_"+port.role():null;
                 case ENERGY -> "energy_input";
                 case REDSTONE -> "redstone";
                 default -> null;
@@ -46,7 +47,28 @@ public final class FormedPartBlockEntity extends BlockEntity implements blusunri
     private ItemStack inTransit = ItemStack.EMPTY;
     private long transferTime = -TRANSIT_TICKS;
 
-    public void tickServer() { IndustrialAutomation.tick(this); }
+    // Old vats saved the rear water and energy ports one layer above the plinth.
+    // Wait for the master chunk. Leave the original dismantling snapshot untouched.
+    private boolean checkVatPort;
+
+    public void tickServer() {
+        if (checkVatPort) {
+            var owner = master();
+            if (owner == null) return;
+            checkVatPort = false;
+            if (IAMultiblocks.formedTemplate(owner) == IAMultiblocks.BREEDER) {
+                var expected = IAMultiblocks.BREEDER.portAt(owner, worldPosition);
+                if (!java.util.Objects.equals(expected, port)) {
+                    port = expected;
+                    setChanged();
+                    level.invalidateCapabilities(worldPosition);
+                    level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+                    level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
+                }
+            }
+        }
+        IndustrialAutomation.tick(this);
+    }
 
     public FormedPartBlockEntity(BlockPos pos, BlockState state) {
         super(IAMultiblocks.PART_ENTITY.get(), pos, state);
@@ -72,9 +94,9 @@ public final class FormedPartBlockEntity extends BlockEntity implements blusunri
     }
 
     public MachineBlockEntity master() {
-        if (level == null || !level.hasChunkAt(masterPos)) return null;
+        if (isRemoved() || level == null || !level.hasChunkAt(masterPos)) return null;
         return level.getBlockEntity(masterPos) instanceof MachineBlockEntity machine
-                && IAMultiblocks.isFormedMaster(level, masterPos) ? machine : null;
+                && !machine.isRemoved() && IAMultiblocks.isFormedMaster(level, masterPos) ? machine : null;
     }
 
     private boolean exposes(IndustrialPort.Type type, Direction face) {
@@ -82,16 +104,18 @@ public final class FormedPartBlockEntity extends BlockEntity implements blusunri
     }
 
     public IFluidHandler manualFluid(Direction face) {
-        MachineBlockEntity master = master();
-        return master != null && exposes(IndustrialPort.Type.FLUID, face) ? master.manualPort(resolvedPort(master).role()) : null;
+        return fluid(face,true);
     }
 
-    public IFluidHandler fluid(Direction face) {
+    public IFluidHandler fluid(Direction face) { return fluid(face,false); }
+
+    private IFluidHandler fluid(Direction face,boolean manual) {
         MachineBlockEntity master = master();
         if(master==null || !exposes(IndustrialPort.Type.FLUID,face)) return null;
         var role=resolvedPort(master).role();
         // A pipe can retain an old handler until its next neighbor update.
-        return master.fluidPort(role,false,()->!isRemoved() && master()==master && resolvedPort(master).role().equals(role));
+        return master.fluidPort(role,manual,()->master()==master && exposes(IndustrialPort.Type.FLUID,face)
+                && resolvedPort(master).role().equals(role));
     }
 
     public IItemHandler items(Direction face) {
@@ -99,26 +123,33 @@ public final class FormedPartBlockEntity extends BlockEntity implements blusunri
         MachineBlockEntity master = master();
         if (master == null) return null;
         var handler = master.itemPort(port.role());
-        return handler != null && IAMultiblocks.formedTemplate(master) instanceof WorkshopMultiblock
-                ? new Belt(handler) : handler;
+        return handler == null ? null : new Belt(master,handler);
     }
 
     // Observe the real capability, including pipes that pull instead of receiving a push.
     private final class Belt implements IItemHandler {
         private final IItemHandler storage;
-        Belt(IItemHandler storage) { this.storage = storage; }
+        private final MachineBlockEntity owner;
+        private final boolean animate;
+        Belt(MachineBlockEntity owner,IItemHandler storage) {
+            this.owner=owner;
+            this.storage=storage;
+            animate=IAMultiblocks.formedTemplate(owner) instanceof WorkshopMultiblock;
+        }
         @Override public int getSlots() { return storage.getSlots(); }
         @Override public int getSlotLimit(int slot) { return storage.getSlotLimit(slot); }
-        @Override public ItemStack getStackInSlot(int slot) { return storage.getStackInSlot(slot); }
-        @Override public boolean isItemValid(int slot, ItemStack stack) { return storage.isItemValid(slot,stack); }
+        @Override public ItemStack getStackInSlot(int slot) { return master()==owner ? storage.getStackInSlot(slot) : ItemStack.EMPTY; }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return master()==owner && storage.isItemValid(slot,stack); }
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if(master()!=owner)return stack;
             var remainder = storage.insertItem(slot,stack,simulate);
-            if (!simulate && remainder.getCount()<stack.getCount()) showTransfer(stack);
+            if (animate && !simulate && remainder.getCount()<stack.getCount()) showTransfer(stack);
             return remainder;
         }
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if(master()!=owner)return ItemStack.EMPTY;
             var result = storage.extractItem(slot,amount,simulate);
-            if (!simulate && !result.isEmpty()) showTransfer(result);
+            if (animate && !simulate && !result.isEmpty()) showTransfer(result);
             return result;
         }
     }
@@ -142,7 +173,17 @@ public final class FormedPartBlockEntity extends BlockEntity implements blusunri
 
     public IEnergyStorage energy(Direction face) {
         MachineBlockEntity master = master();
-        return master != null && exposes(IndustrialPort.Type.ENERGY, face) ? master.energyPort() : null;
+        if(master==null || !exposes(IndustrialPort.Type.ENERGY, face))return null;
+        var storage=master.energyPort();
+        if(storage==null)return null;
+        return new IEnergyStorage() {
+            public boolean canReceive(){return master()==master && exposes(IndustrialPort.Type.ENERGY,face) && storage.canReceive();}
+            public boolean canExtract(){return false;}
+            public int receiveEnergy(int amount,boolean simulate){return canReceive()?storage.receiveEnergy(amount,simulate):0;}
+            public int extractEnergy(int amount,boolean simulate){return 0;}
+            public int getEnergyStored(){return master()==master?storage.getEnergyStored():0;}
+            public int getMaxEnergyStored(){return storage.getMaxEnergyStored();}
+        };
     }
 
     @Override
@@ -163,6 +204,9 @@ public final class FormedPartBlockEntity extends BlockEntity implements blusunri
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         masterPos = BlockPos.of(tag.getLong("Master"));
+        var offset = worldPosition.subtract(masterPos);
+        checkVatPort = Math.abs(offset.getX()) == 1 && Math.abs(offset.getZ()) == 1
+                && (offset.getY() == 0 || offset.getY() == -1);
         transferCursor = tag.getInt("TransferCursor");
         inTransit = ItemStack.parseOptional(registries,tag.getCompound("TransitItem"));
         transferTime = tag.getLong("TransitTime");

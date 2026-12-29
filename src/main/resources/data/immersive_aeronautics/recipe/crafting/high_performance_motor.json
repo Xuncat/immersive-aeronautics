@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " W ",
+    "MCM",
+    " W "
+  ],
+  "key": {
+    "W": {
+      "item": "immersiveengineering:wirecoil_copper"
+    },
+    "M": {
+      "item": "immersive_aeronautics:ndfeb_magnet"
+    },
+    "C": {
+      "item": "immersiveengineering:component_steel"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:high_performance_motor"
+  }
+}

@@ -21,6 +21,10 @@ public final class IABucketTooltip {
 	@SubscribeEvent
 	public static void onTooltip(ItemTooltipEvent event) {
 		ItemStack stack = event.getItemStack();
+        var genome = stack.get(IADataComponents.GENOME);
+        if (genome != null)
+            event.getToolTip().add(Component.translatable("gui.immersive_aeronautics.genes.tag", genome.generation())
+                    .withStyle(net.minecraft.ChatFormatting.GOLD));
         var tank=stack.get(IADataComponents.TANK_CONTENTS.get());
         if(tank!=null && stack.getItem() instanceof net.minecraft.world.item.BlockItem){
             var fluid=tank.copy();
@@ -42,6 +46,7 @@ public final class IABucketTooltip {
 		}
 		event.getToolTip().add(Component.translatable("tooltip.immersive_aeronautics.bucket_contents",
 				contents.amount(),BucketRules.CAPACITY));
+		com.immersiveaeronautics.excavator.KreepOreItem.describeLiquid(contents.toStack(),event.getToolTip());
 		var tier = TemperatureTier.of(contents.toStack());
 		if (tier != TemperatureTier.AMBIENT)
 			event.getToolTip().add(Component.translatable("tooltip.immersive_aeronautics." + tier.getSerializedName()));

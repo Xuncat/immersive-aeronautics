@@ -19,7 +19,7 @@ public final class IndustrialBody {
 
     public enum Finish {
         DECK, TIMBER, CAST, STEEL, COPPER, BRASS, MANIFOLD, SOCKET, MARKER, TAB, CASING, RADIATOR,
-        HEAD, MOTOR, SHROUD, FAN_FRAME, BEARING, DIAL, BEZEL, CONTROL,
+        HEAD, MOTOR, SHROUD, FAN_FRAME, BEARING, CONTROL,
         CORE, FIN, PLATE, BAND, GAUGE, POWER,
         // Stock finishes cut from the workshop sheet, independent of the part's dimensions.
         GIRDER, ALLOY, ENAMEL, PORCELAIN, TUBE, UNION, RUBBER, LINING, VENT, WEB,

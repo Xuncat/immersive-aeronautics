@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:root",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:ingot_aerospace_alloy"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.alloy.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.alloy.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:ingot_aerospace_alloy"
+          }
+        ]
+      }
+    }
+  }
+}

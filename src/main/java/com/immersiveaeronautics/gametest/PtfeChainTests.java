@@ -47,8 +47,10 @@ public final class PtfeChainTests {
 
     @GameTest(template="empty") public static void ptfeChainRunsFromGlowstoneToMoltenPtfe(GameTestHelper h){
         var m=reactor(h);
-        m.inventory().setStackInSlot(0,new ItemStack(Items.GLOWSTONE,1));
         m.inputTank(0).fill(new FluidStack(IAFluids.get("immersivetechnology:sulfuric_acid"),100),EXECUTE);
+        m.inventory().setStackInSlot(0,new ItemStack(Items.GLOWSTONE));
+        h.assertTrue(m.matchedReaction()==null,"glowstone block is not dust");
+        m.inventory().setStackInSlot(0,new ItemStack(Items.GLOWSTONE_DUST));
         run(h,m,"reactor_hydrofluoric_acid");
         FluidStack acid=m.outputTank(0).drain(100,EXECUTE);
         h.assertTrue(acid.getFluid()==IAFluids.get("hydrofluoric_acid")&&acid.getAmount()==100,"glowstone and sulfuric acid must yield hydrofluoric acid");

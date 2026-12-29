@@ -150,8 +150,8 @@ public final class IndustrialTemplateTests {
             h.assertTrue(bounds.equals(template.getSize(h.getLevel())),"cold projector lookup matches template bounds");
         }
         String[] pages = {"industrial_compressor","industrial_heat_exchanger","spinning_machine",
-                "industrial_loom","chemical_reactor_pe","chemical_reactor_ptfe"};
-        h.assertTrue(IAMultiblocks.TEMPLATES.size()==pages.length+2,"six industrial and two vehicle projections");
+                "industrial_loom","chemical_reactor_pe","chemical_reactor_ptfe","mixer_settler","breeding_vat"};
+        h.assertTrue(IAMultiblocks.TEMPLATES.size()==pages.length+2,"eight industrial and two vehicle projections");
         for (int i=0; i<pages.length; i++) {
             var template=IAMultiblocks.TEMPLATES.get(i);
             String path="/assets/immersive_aeronautics/manual/"+pages[i]+".json";
@@ -166,7 +166,7 @@ public final class IndustrialTemplateTests {
             h.assertTrue(MultiblockHandler.getByUniqueName(ResourceLocation.parse("immersive_aeronautics:multiblocks/"+pages[i]))==null,
                     "retired projection "+pages[i]);
         }
-        int[] counts = {53, 60, 37, 45, 48, 48, 804, 140};
+        int[] counts = {53, 60, 37, 45, 48, 48, 89, 39, 804, 140};
         for (int i = 0; i < IAMultiblocks.TEMPLATES.size(); i++) {
             IndustrialMultiblock template = IAMultiblocks.TEMPLATES.get(i);
             h.assertTrue(MultiblockHandler.getByUniqueName(template.getUniqueName()) == template, "template registered once under its real ID");
@@ -718,7 +718,7 @@ public final class IndustrialTemplateTests {
         var machine = master(h,t,Mirror.NONE,Rotation.NONE);
         var acid = BuiltInRegistries.FLUID.get(ResourceLocation.parse("immersivetechnology:sulfuric_acid"));
         machine.inputTank(0).fill(new FluidStack(acid,200),EXECUTE);
-        machine.inventory().setStackInSlot(0,new ItemStack(Items.GLOWSTONE,3));
+        machine.inventory().setStackInSlot(0,new ItemStack(Items.GLOWSTONE_DUST,3));
         machine.inventory().setStackInSlot(3,new ItemStack(IAContent.IRON_CATALYST.get()));
         machine.inventory().setStackInSlot(4,new ItemStack(Items.DIAMOND,2));
         machine.energyPort().receiveEnergy(20000,false);
@@ -734,7 +734,7 @@ public final class IndustrialTemplateTests {
         var items = new LinkedHashMap<net.minecraft.world.item.Item,Integer>();
         for (var e : level.getEntitiesOfClass(ItemEntity.class,new AABB(pos).inflate(1)))
             items.merge(e.getItem().getItem(), e.getItem().getCount(), Integer::sum);
-        h.assertTrue(items.getOrDefault(Items.GLOWSTONE,0)==3 && items.getOrDefault(IAContent.IRON_CATALYST.get(),0)==1
+        h.assertTrue(items.getOrDefault(Items.GLOWSTONE_DUST,0)==3 && items.getOrDefault(IAContent.IRON_CATALYST.get(),0)==1
                 && items.getOrDefault(Items.DIAMOND,0)==2 && machine.takeItemsForRemoval().isEmpty(),
                 "feed, catalyst and outputs returned exactly once");
         h.succeed();

@@ -1,0 +1,7 @@
+Germplasm Crate
+In good order
+A Germplasm Crate stores and sorts recorded specimens of one crop. It holds up to 64 specimens of each genotype across all generations. Empty the crate to change crops.<np>
+<&index>The index records and compares the traits of the specimens in the crate.<np>
+<&crate>Place the crate in any output slot of a <link;immersive_aeronautics:breeding_vat;Breeding Vat>. The vat stores offspring in the crate first. The crate itself stays in the vat.<np>
+Once a genotype is full the vat tries other crates or empty slots. Pipes and hoppers can only insert specimens. Right-click a placed crate to open it. Shift-click a specimen in the inventory to store it. Click a row to withdraw one specimen.<np>
+Click a trait heading to set its threshold. Shift-click the heading to change the comparison. For example, select yield greater than or equal to 2 to choose the next pair of parents from qualifying specimens. A crate mined with a pickaxe can be carried within the same world.

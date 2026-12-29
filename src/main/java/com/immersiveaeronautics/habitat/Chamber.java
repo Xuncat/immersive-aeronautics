@@ -55,7 +55,8 @@ final class Chamber {
             chunks.add(chunk.getPos());
             var block = chunk.getBlockState(pos);
             if (pos.equals(outlet) && !block.isAir()) return State.BLOCKED;
-            if (block.is(AIRTIGHT)) continue;
+            if (block.is(AIRTIGHT) || (HullPassage.dynamic(block)
+                    && HullPassage.seals(chunk.getBlockEntity(pos)))) continue;
             // WORLD_SURFACE includes transparent windows. Skylight alone would reject glass roofs.
             if (pos.getY() > chunk.getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ()))
                 return State.OPEN;

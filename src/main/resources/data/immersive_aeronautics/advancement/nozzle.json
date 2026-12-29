@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:heat",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:gas_nozzle"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.nozzle.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.nozzle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:gas_nozzle"
+          }
+        ]
+      }
+    }
+  }
+}

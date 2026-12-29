@@ -1,0 +1,158 @@
+Immersive Aeronautics 0.3.0 | local dedicated server + two clients
+SHA-256 0ba854415d2b9c9a18a73903ca09594d154c08237d8e13cac1ef80263f63ead4
+S = dedicated server | A = zh_cn + JEI | B = en_us without JEI
+BETA = historical probe prefix. Excerpts grouped by process, not a merged timeline.
+
+[p2/S] Concurrent transfers and save
+verified immersive_aeronautics:multiblocks/spacecraft master=BlockPos{x=7, y=143, z=-1} facing=south mirrored=false
+verified immersive_aeronautics:multiblocks/workshop_layout_spinner master=BlockPos{x=-4, y=131, z=-4} facing=south mirrored=false
+concurrent pickup 23 true
+hand 1 minecraft:bucket
+hand 1 minecraft:water_bucket
+one bucket only true
+pilot exclusive true
+pilot swap true
+one seed true
+open BetaPlayerA (-0.5, 130.0, 2.5)
+open BetaPlayerB (1.5, 130.0, 2.5)
+empty server menu true
+seed generation true
+empty server menu true
+single seed conserved true
+hammer west true
+hammer west true
+hammer down true
+hammer down true
+hammer down true
+hammer east true
+hammer east true
+ports true true
+fill bank true
+charge true
+bank 54000 immersive_aeronautics:battery_electrolyte 4096 54000000
+bank 54B 4096FE true
+verified immersive_aeronautics:multiblocks/workshop_layout_settler_line master=BlockPos{x=-10, y=131, z=8} facing=south mirrored=false
+cut 3 true
+feed true
+single stage true
+water true
+second feed true
+loop 1000 immersive_aeronautics:rare_earth_solution stage 49 input 8000 immersive_aeronautics:rare_earth_solution solvent 0
+two lots independent true
+[19:40:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+[p2/A] Concurrent transfers and save
+dimension minecraft:overworld (8.5, 65.0, 8.5) jei=true
+manual 稀土永磁体与电机
+click 23 minecraft:string
+draw 1000 minecraft:water
+take 124 1
+empty 1
+synced 1 immersiveengineering:hammer
+
+[p2/B] Concurrent transfers and save
+dimension minecraft:overworld (0.5, 86.0, -5.5) jei=false
+[19:40:28] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+manual Permanent Magnets and Motors
+click 23 minecraft:string
+draw 1000 minecraft:water
+take 124 1
+empty 0
+synced 1 minecraft:water_bucket
+
+[p3/S] Restart, extraction, flight and return
+ports false true
+bank 54000 immersive_aeronautics:battery_electrolyte 4096 54000000
+bank 54B 4096FE true
+shared discharge after restart true
+loop 1000 immersive_aeronautics:rare_earth_solution stage 49 input 8000 immersive_aeronautics:rare_earth_solution solvent 0
+two lots independent true
+four charges true
+archive saved true
+after 0 minecraft:empty 8000 immersive_aeronautics:rare_earth_solution 1000 immersive_aeronautics:rare_earth_solution 1000 immersive_aeronautics:rare_earth_solution
+recovered batch split true
+verified immersive_aeronautics:multiblocks/spacecraft master=BlockPos{x=307, y=143, z=309} facing=south mirrored=false
+verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=302, y=139, z=309} facing=south mirrored=false
+verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=311, y=139, z=309} facing=south mirrored=true
+seated A BlockPos{x=307, y=143, z=309} true
+verified immersive_aeronautics:multiblocks/spacecraft master=BlockPos{x=819, y=143, z=309} facing=south mirrored=false
+verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=814, y=139, z=309} facing=south mirrored=false
+verified immersive_aeronautics:multiblocks/booster master=BlockPos{x=823, y=139, z=309} facing=south mirrored=true
+seated B BlockPos{x=819, y=143, z=309} true
+prelaunch A true true 50000 50000
+launch A true
+prelaunch B true true 50000 50000
+launch B true
+moon B BlockPos{x=102, y=89, z=22} true
+moon A BlockPos{x=38, y=79, z=22} true
+room IE diesel true
+room diesel 1B true
+vacuum 1000 0
+room vacuum pause true
+room supply true
+air 960 16000 10
+room air enables IE true
+room rail true
+room open but sealed true
+leak 960 960 16000 16000
+room breach stops output and fuel true
+room pressure restored true
+client moon B true
+return B true
+client moon A true
+return A true
+landing B (819.5, 145.0, 308.5) BlockPos{x=819, y=143, z=309} 2000 2000
+own pad B true
+landing A (307.5, 145.0, 308.5) BlockPos{x=307, y=143, z=309} 2000 2000
+own pad A true
+room true
+[19:44:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+[p3/A] Restart, extraction, flight and return
+dimension minecraft:overworld (8.5, 65.0, 8.5) jei=true
+dimension immersive_aeronautics:moon (37.5, 129.0, 21.5) jei=true
+[19:43:18] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+dimension minecraft:overworld (306.5, 193.0, 308.5) jei=true
+synced minecraft:overworld
+
+[p3/B] Restart, extraction, flight and return
+dimension minecraft:overworld (1.5, 130.0, 2.5) jei=false
+[19:43:18] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+dimension immersive_aeronautics:moon (101.5, 139.0, 21.5) jei=false
+[19:43:18] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+dimension minecraft:overworld (818.5, 193.0, 308.5) jei=false
+synced minecraft:overworld
+
+[p5/S] Post-return login and empty-load retest
+rejoin BetaPlayerA (307.5, 145.0, 308.5) BlockPos{x=307, y=143, z=309}
+home persisted 0 true
+rejoin BetaPlayerB (819.5, 145.0, 308.5) BlockPos{x=819, y=143, z=309}
+home persisted 1 true
+IE diesel true
+diesel 1B true
+vacuum 1000 0
+vacuum pause true
+supply true
+air 960 16000 10
+air enables IE true
+rail true
+open but sealed true
+empty load accepts FE true
+leak 960 960 0 0
+breach stops output and fuel true
+restored 920 16000
+restart under load true
+door synced true
+[19:47:00] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+[p5/A] Post-return login and empty-load retest
+dimension minecraft:overworld (8.5, 65.0, 8.5) jei=true
+dimension immersive_aeronautics:moon (500.5, 170.0, 500.5) jei=true
+fully open 16
+synced immersive_aeronautics:moon
+
+[p5/B] Post-return login and empty-load retest
+dimension minecraft:overworld (819.5, 145.0, 308.5) jei=false
+dimension immersive_aeronautics:moon (501.5, 170.0, 500.5) jei=false
+fully open 16
+synced immersive_aeronautics:moon

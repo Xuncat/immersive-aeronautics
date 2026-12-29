@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "E E"
+  ],
+  "key": {
+    "S": {
+      "item": "immersiveengineering:plate_steel"
+    },
+    "T": {
+      "item": "immersiveengineering:electron_tube"
+    },
+    "E": {
+      "item": "immersiveengineering:component_electronic"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:germplasm_index"
+  }
+}

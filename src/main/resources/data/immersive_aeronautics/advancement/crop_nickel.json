@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:habitat",
+  "display": {
+    "icon": {
+      "id": "immersiveengineering:seed"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.crop_nickel.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.crop_nickel.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

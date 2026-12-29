@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:cell",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:electrode_pack"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.bank.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.bank.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

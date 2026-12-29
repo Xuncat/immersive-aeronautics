@@ -1,0 +1,7 @@
+Lead-Acid Battery
+A bank of cells
+The cells of a large lead-acid battery share their electrolyte and stored energy. A Metal Press fitted with a plate mold forms lead plates into grids.<np>
+<&cell>Arrange the cells in a solid rectangular prism and use an Engineer's Hammer to assemble the battery. Repeat after expansion.<np>
+Hammer any outside face of the assembled battery to cycle through power input, power output, filling, draining and closed. Blue marks a power input and orange an output. Use an empty hand or a Voltmeter to read the whole bank.<np>
+Fit a reusable battery separator in the catalyst slot of a <link;immersive_aeronautics:chemical_reactor_ptfe;PTFE Reactor>. A charge of 250 mB of sulphuric acid and 750 mB of water yields a bucket of electrolyte. Fill the battery by pipe, plastic bucket or reinforced coated bucket before charging.<np>
+Each cell holds two buckets and when filled provides 2 million FE of storage and 256 FE/t of throughput. Each power port is limited to 4096 FE/t. Draining leaves enough electrolyte for the stored charge. Dismantling disables the ports and divides the charge and electrolyte among the cells. Recover cells with a pickaxe.

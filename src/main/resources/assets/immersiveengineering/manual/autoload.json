@@ -40,20 +40,56 @@
         "weight": 8
       },
       {
-        "source": "immersive_aeronautics:spacecraft",
+        "source": "immersive_aeronautics:space_suit",
         "weight": 9
       },
       {
-        "source": "immersive_aeronautics:booster",
+        "source": "immersive_aeronautics:spacecraft",
         "weight": 10
       },
       {
-        "source": "immersive_aeronautics:space_suit",
+        "source": "immersive_aeronautics:booster",
         "weight": 11
       },
       {
         "source": "immersive_aeronautics:lunar_habitat",
         "weight": 12
+      },
+      {
+        "source": "immersive_aeronautics:lunar_power",
+        "weight": 13
+      },
+      {
+        "source": "immersive_aeronautics:lead_acid",
+        "weight": 14
+      },
+      {
+        "source": "immersive_aeronautics:rare_earths",
+        "weight": 15
+      },
+      {
+        "source": "immersive_aeronautics:mixer_settler",
+        "weight": 16
+      },
+      {
+        "source": "immersive_aeronautics:permanent_magnets",
+        "weight": 17
+      },
+      {
+        "source": "immersive_aeronautics:gene_analyzer",
+        "weight": 18
+      },
+      {
+        "source": "immersive_aeronautics:breeding_vat",
+        "weight": 19
+      },
+      {
+        "source": "immersive_aeronautics:crop_traits",
+        "weight": 20
+      },
+      {
+        "source": "immersive_aeronautics:germplasm",
+        "weight": 21
       }
     ]
   }

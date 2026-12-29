@@ -2,5 +2,9 @@
   "start": {
     "type": "multiblock",
     "name": "immersive_aeronautics:multiblocks/workshop_layout_reactor_ptfe"
+  },
+  "filter": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/ptfe_filter"
   }
 }

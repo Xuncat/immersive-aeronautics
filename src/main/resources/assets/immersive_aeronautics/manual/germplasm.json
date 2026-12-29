@@ -1,0 +1,10 @@
+{
+  "index": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/germplasm_index"
+  },
+  "crate": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/germplasm_crate"
+  }
+}

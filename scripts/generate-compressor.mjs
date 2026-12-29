@@ -1,10 +1,9 @@
 // Original industrial compressor cut sheet. Run with Node 22.2+ or pass --check.
-import assert from 'node:assert/strict';
 import { createSheet } from './industrial-sheet.mjs';
 
 const file=new URL('../src/main/resources/assets/immersive_aeronautics/textures/block/formed/compressor_body.png',import.meta.url);
 const width=128, height=144;
-const {dot,noise,fill,plate,rivet,deck,save,recess,iron,rim,shadow}=createSheet(width,height);
+const {dot,noise,fill,plate,rivet,deck,save,iron,rim,shadow}=createSheet(width,height);
 fill(0,0,width,height,iron,3);
 deck(80,48);
 // Eight rows for the steel skirt. The 48 px ends use six of the ten complete bays.
@@ -90,27 +89,6 @@ for(let i=0;i<16;i++)for(let j=0;j<16;j++){
   dot(80+i,32+j,0x9d5432,shade+(i===0?-25:i===1?13:i===5?-15:0)+(j===0?6:0));
   dot(96+i,32+j,0x9d5432,shade+(j===0?10:j===1?3:j===4?-22:0));
   dot(112+i,32+j,0xac7939,shade+(i===0?-26:i===1?21:i===6?-20:0)+(j===0?9:-6));
-}
-
-// Stepped brass rim, cool enamel under glass, scale, red limit. The needle is a rotating mesh.
-const gauge=[
-  '  HHHHHH  ',
-  ' HsstssdH ',
-  'HdtdhddtdB',
-  'HdhhddddrB',
-  'HthdddddrB',
-  'BdddpdddtB',
-  'BdddddddsB',
-  'BstdssdtsB',
-  ' BssssssB ',
-  '  BBBBBB  '
-];
-const enamel={H:0xce9650,B:0x926237,s:0x98b3be,d:0xbcd4da,h:0xe1ecec,
-  t:0x424851,r:0xab4326,n:recess,p:0x654127};
-assert(gauge.length===10 && gauge.every(row=>row.length===10));
-for(let j=0;j<10;j++)for(let i=0;i<10;i++){
-  const ch=gauge[j][i];
-  if(ch!==' ')dot(80+i,j,enamel[ch],noise(i,j,3));
 }
 
 // Rolled steel fan flange and dark pocket. Only the outer two rows/columns form the flange.

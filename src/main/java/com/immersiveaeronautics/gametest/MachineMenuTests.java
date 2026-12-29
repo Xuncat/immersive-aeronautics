@@ -41,13 +41,20 @@ public final class MachineMenuTests {
         for(var kind:MachineKind.values()) {
             if(!kind.industrial())continue;
             var menu=new MachineMenu(1,p.getInventory(),machine(h,kind));
-            int panel=kind==MachineKind.REACTOR?90:kind==MachineKind.HEAT_EXCHANGER?94:77;
-            h.assertTrue(menu.width()==176 && menu.height()==panel+89,"panel size "+kind);
+            int panel=switch(kind) {
+                case REACTOR -> 90;
+                case HEAT_EXCHANGER -> 94;
+                case SETTLER -> 142;
+                case BREEDER -> 132;
+                default -> 77;
+            };
+            int width=kind==MachineKind.SETTLER || kind==MachineKind.BREEDER?242:176;
+            h.assertTrue(menu.width()==width && menu.height()==panel+89,"panel size "+kind);
             int slots=menu.machineSlots();
             h.assertTrue(menu.slots.size()==slots+36,"player inventory "+kind);
             for(int i=0;i<slots;i++) {
                 var slot=menu.getSlot(i);
-                h.assertTrue(slot.x>=7 && slot.x+16<155 && slot.y>=8 && slot.y+16<panel,"inside panel "+kind);
+                h.assertTrue(slot.x>=7 && slot.x+16<(kind==MachineKind.BREEDER?198:155) && slot.y>=8 && slot.y+16<panel,"inside panel "+kind);
                 for(int j=0;j<i;j++){
                     var other=menu.getSlot(j);
                     h.assertTrue(Math.abs(slot.x-other.x)>=18 || Math.abs(slot.y-other.y)>=18,"slot overlap "+kind);
@@ -58,7 +65,7 @@ public final class MachineMenuTests {
             if(kind.textile())h.assertTrue(menu.getSlot(slots-1).getContainerSlot()==4,"textile product port");
             for(int i=0;i<36;i++) {
                 var slot=menu.getSlot(slots+i);
-                h.assertTrue(slot.x==8+18*(i%9) && slot.y==panel+(i<27?8+18*(i/9):66),"tray cell "+i);
+                h.assertTrue(slot.x==(width-176)/2+8+18*(i%9) && slot.y==panel+(i<27?8+18*(i/9):66),"tray cell "+i);
             }
         }
         h.succeed();
@@ -67,7 +74,7 @@ public final class MachineMenuTests {
     @GameTest(template="empty")
     public static void controlsOnlyAcceptActionsForTheirOwnMachine(GameTestHelper h) {
         var p=h.makeMockPlayer(GameType.SURVIVAL);
-        for(var kind:new MachineKind[]{MachineKind.COMPRESSOR,MachineKind.HEAT_EXCHANGER}) {
+        for(var kind:new MachineKind[]{MachineKind.COMPRESSOR,MachineKind.HEAT_EXCHANGER,MachineKind.SETTLER}) {
             var m=machine(h,kind);
             p.setPos(m.getBlockPos().getCenter());
             var menu=(MachineMenu)m.createMenu(1,p.getInventory(),p);

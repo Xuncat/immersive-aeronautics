@@ -3,7 +3,10 @@ beforeProject { p ->
     p.afterEvaluate {
         if (p.extensions.findByName('neoForge') == null) return
         def root = p.file('build/ia-lab-' + System.currentTimeMillis())
+        def lunar = p.providers.gradleProperty('lunarLab').isPresent()
+        def folder = lunar ? 'IA-03' : 'IA-02'
         p.sourceSets.main.java.srcDir('tools/showcase')
+        if (lunar) p.neoForge.runs.server.systemProperty 'ia.lunarLab', 'true'
         p.neoForge.runs.server.gameDirectory = root
         p.neoForge.runs.server.systemProperty 'ia.lab', root.absolutePath
         if (p.providers.gradleProperty('workshop').isPresent())
@@ -12,12 +15,12 @@ beforeProject { p ->
             p.neoForge.runs.server.systemProperty 'ia.workshopPreview', 'true'
         p.tasks.named('runServer').configure {
             doFirst {
-                if (new File(root, 'IA-02').exists()) throw new GradleException("Refusing to reuse " + root)
+                if (new File(root, folder).exists()) throw new GradleException("Refusing to reuse " + root)
                 println 'IA_LAB_ROOT ' + root
                 root.mkdirs()
-                new File(root, 'server.properties').text = '''server-ip=127.0.0.1
+                new File(root, 'server.properties').text = """server-ip=127.0.0.1
 server-port=0
-level-name=IA-02
+level-name=${folder}
 level-type=minecraft:flat
 level-seed=2070107
 generate-structures=false
@@ -27,7 +30,15 @@ spawn-protection=0
 enable-command-block=true
 view-distance=5
 simulation-distance=5
-'''
+"""
+            }
+            // A dedicated server can exit normally even after its startup checks fail.
+            doLast {
+                def log = new File(root, 'logs/latest.log')
+                if (!new File(root, folder + '/level.dat').isFile() ||
+                        !log.isFile() || !log.getText('UTF-8').contains('IA_LAB_READY ')) {
+                    throw new GradleException("Lab verification failed. See " + log)
+                }
             }
         }
     }

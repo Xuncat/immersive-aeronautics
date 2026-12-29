@@ -30,6 +30,8 @@ public final class IAClientRenderers {
                 net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerBlockEntityRenderer(IAMultiblocks.PART_ENTITY.get(), FormedPartRenderer::new);
         event.registerBlockEntityRenderer(IAContent.MACHINE_ENTITY.get(), MachineRenderer::new);
+        event.registerBlockEntityRenderer(IAContent.BATTERY_ENTITY.get(), BatteryRenderer::new);
+        event.registerBlockEntityRenderer(IAContent.AIRLOCK_ENTITY.get(), AirlockDoorRenderer::new);
         event.registerBlockEntityRenderer(IAContent.BLOWER_ENTITY.get(), BlowerRenderer::new);
     }
 

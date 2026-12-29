@@ -1,10 +1,9 @@
 PE Reactor
-A coat of plastic
-Steel plate will stand up to a good hammering, but some of the things you'll put in a reactor are rather hard on steel. Line the second and third layers of your first vessel with eight blocks of polyethylene as shown.<np>
-Build the 4×4×3 vessel as shown (48 blocks). Use the Engineer's Hammer on the front right Redstone Engineering Block on layer two. Supply power at the top right. The belts run left to right.<br>
-The blue inlet sorts fluids into separate 16-bucket tanks. Built the orange outlet against a wall? Finish the batch, drain the tanks and tap the other port with the hammer. The ports trade places. The belts don't.<np>
-The gold slot takes a catalyst. With a Porous Iron Catalyst fitted, every 100 mB of ambient nitrogen and 300 mB of ambient hydrogen yield 200 mB of ammonia. You can use the catalyst again. A handful of iron dust won't do the trick!<br>
-React iron, copper or chromium dust with a clay ball and water to make a precursor. For nickel, substitute aluminium dust for the clay. Fire the precursor with a brick in the Alloy Kiln to activate it.<np>
-To make mixed aromatics for aramid, fit an Activated Chromium Catalyst and feed in a bucket of naphtha. Leave out the water or you'll crack the naphtha. After 120 ticks at 256 FE/t you'll have 600 mB of mixed aromatics and 300 mB of hydrogen.<br>
-Fit a <link;fluid_router;Fluid Router> to the outlet. Send the aromatics to a <link;immersive_aeronautics:chemical_reactor_ptfe;PTFE Reactor>. The hydrogen is just enough for one batch of ammonia.<np>
-This reactor can make the lining for the next one. React glowstone dust with sulfuric acid to obtain hydrofluoric acid, then add biogas from fermented seeds to make tetrafluoroethylene. Polymerise it in the reactor and cast the molten PTFE into eight blocks in the Bottling Machine.
+A plastic lining
+The Chemical Reactor processes several liquid and solid ingredients together. The eight polyethylene blocks in the second and third layers form the lining of the vessel.<np>
+The 4×4×3 structure contains 48 blocks. Use the Engineer's Hammer on the redstone engineering block at the right end of the front, one layer above the base. Supply power at the top right. The conveyors bring items in from the left and remove products on the right.<np>
+All fluids enter through the blue port. Each fluid occupies a single tank holding 16 buckets. Stop the reactor and drain all tanks, then hammer the end of the other port to exchange the inlet and outlet. The conveyors retain their direction.<np>
+The reactor selects a recipe as soon as its ingredients are available. If several match, the one requiring the most kinds of ingredients takes precedence. The button below the lining selects a fixed recipe. Hover to inspect the product. Advancing past the last recipe restores automatic selection.<np>
+The gold slot holds a reusable catalyst. With porous iron, 100 mB of ambient nitrogen and 300 mB of ambient hydrogen yield 200 mB of ammonia. Iron, copper or chromium dust with clay and water makes a precursor. Nickel uses aluminium dust in place of clay. Activate the precursor with a brick in the Alloy Kiln.<np>
+With activated chromium, one bucket of naphtha yields 600 mB of mixed aromatics and 300 mB of hydrogen in 120 ticks at 256 FE/t. Water in the vessel prevents this recipe from running. A <link;fluid_router;Fluid Router> can supply the aromatics to the aramid line and the hydrogen to ammonia production.<np>
+Glowstone dust and sulphuric acid yield hydrofluoric acid. Biogas from fermentation supplies the other ingredient for tetrafluoroethylene. Polymerise this and cast the molten PTFE into blocks for a <link;immersive_aeronautics:chemical_reactor_ptfe;corrosion-resistant reactor>.

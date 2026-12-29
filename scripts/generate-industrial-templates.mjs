@@ -7,6 +7,8 @@ import { workshopLayouts } from '../tools/workshop-preview/layouts.mjs';
 
 const destination = fileURLToPath(new URL('../src/main/resources/data/immersive_aeronautics/structure/multiblocks/', import.meta.url));
 const materials = {
+  W: 'immersiveengineering:treated_wood_horizontal',
+  G: 'immersive_aeronautics:reinforced_aviation_glass',
   S: 'immersiveengineering:steel_scaffolding_standard', B: 'immersiveengineering:sheetmetal_iron',
   L: 'immersiveengineering:light_engineering', H: 'immersiveengineering:heavy_engineering',
   R: 'immersiveengineering:rs_engineering', P: 'immersiveengineering:fluid_pipe',
@@ -142,7 +144,15 @@ function template(layout) {
     assert.equal(counts.R, 1, 'A single redstone trigger is required');
     if (!layout.name.startsWith('workshop_layout_'))
       assert.equal(layout.layers[0][size[2] - 1][Math.floor(size[0] / 2)], 'R', 'Trigger must be front-center R at y=0');
-    if (layout.lining) { assert.equal(counts.I, 8); assert.equal(counts.T, 2); }
+    if (layout.name==='workshop_layout_settler') { assert.equal(counts.I,4); assert.equal(counts.P,5); }
+    else if (layout.name==='workshop_layout_settler_line') {
+      assert.deepEqual(size,[9,4,3]);
+      assert.equal(blocks.length,89);
+      assert.equal(counts.I,10);
+      assert.equal(counts.P,6);
+      assert.equal(counts.G,3);
+    }
+    else if (layout.lining) { assert.equal(counts.I, 8); assert.equal(counts.T, 2); }
   }
   const root = compound({ DataVersion: int(3955), author: string('Immersive Aeronautics'), size: ints(size),
     palette: list(10, palette), blocks: list(10, blocks), entities: list(10, []) });

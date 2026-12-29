@@ -32,6 +32,8 @@ public final class IndustrialGeometry {
         RIM("ptfe",0xaaaaa3), BLADE("ptfe",0xc2c3b9), BRASS("ptfe",0xcf9542),
         COPPER("engineering_plastic",0xbc6441), BLUE("ptfe",0x3887bb), AMBER("ptfe",0xf39b32),
         IE_PORT(PortGeometry.COMPONENTS),
+        CAP_IN(ResourceLocation.parse("immersiveengineering:block/metal_device/capacitor_mv_side_in")),
+        CAP_OUT(ResourceLocation.parse("immersiveengineering:block/metal_device/capacitor_mv_side_out")),
         IN_N(Direction.NORTH), IN_S(Direction.SOUTH), IN_E(Direction.EAST), IN_W(Direction.WEST),
         STOCK_FRAME(0), STOCK_STEEL(1), ENAMEL(2), CERAMIC(3), STOCK_COPPER(4), STOCK_BRASS(5), STOCK_BLACK(6), LINER(7),
         GRILLE(8), FABRIC(9), THREAD(10), DARK(11), RED(12), STOCK_BLUE(13), STOCK_AMBER(14), STOCK_RIM(15),
@@ -295,18 +297,17 @@ public final class IndustrialGeometry {
     }
 
     public static void draw(IndustrialMultiblock template, PoseStack pose, MultiBufferSource buffers, int light, int overlay, boolean powered) {
-        draw(template,pose,buffers,light,overlay,powered,Direction.EAST,0,FABRIC,0);
+        draw(template,pose,buffers,light,overlay,powered,Direction.EAST,0,FABRIC,0,true);
     }
 
-    public static void draw(IndustrialMultiblock template, PoseStack pose, MultiBufferSource buffers, int light, int overlay, boolean powered, Direction outlet, float ticks, Surface cloth, float fraction) {
+    public static void draw(IndustrialMultiblock template, PoseStack pose, MultiBufferSource buffers, int light, int overlay, boolean powered, Direction outlet, float ticks, Surface cloth, float fraction, boolean charged) {
         if (template instanceof com.immersiveaeronautics.multiblock.WorkshopMultiblock workshop) {
-            WorkshopGeometry.draw(workshop,pose,buffers,light,overlay,outlet,ticks,cloth,fraction);
+            WorkshopGeometry.draw(workshop,pose,buffers,light,overlay,outlet,ticks,cloth,fraction,charged);
             return;
         }
         var model=MODELS.get(template);
         model.renderMesh(pose,buffers,light,overlay,powered,cloth,ticks,outlet);
         if(template==IAMultiblocks.COMPRESSOR) {
-            CompressorGeometry.dial(pose,buffers,light,overlay,fraction);
             CompressorGeometry.drawFans(pose,buffers,light,overlay,ticks);
             return; // Its manifold housings include the pipe faces.
         }

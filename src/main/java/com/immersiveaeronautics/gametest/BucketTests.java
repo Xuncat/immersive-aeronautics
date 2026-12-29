@@ -138,7 +138,7 @@ public final class BucketTests {
     @GameTest(template="empty")
     public static void creativeTabHasValidFilledContainers(GameTestHelper h) {
         var buckets=IAContent.filledBuckets();
-        h.assertTrue(buckets.size()==24,"coated water and one coated bucket per fluid");
+        h.assertTrue(buckets.size()==28,"coated water and one coated bucket per fluid");
         var seen=new java.util.HashSet<String>();
         for (var bucket : buckets) {
             var fluid=PortableBucket.contents(bucket);
@@ -160,7 +160,7 @@ public final class BucketTests {
             var suitable = switch(entry.path()) {
                 case "dinitrogen_tetroxide","nitrogen_dioxide","aramid_spinning_dope" -> coated;
                 case "udmh","nitrosodimethylamine" -> special;
-                case "hydrofluoric_acid","tetrafluoroethylene" -> special;
+                case "hydrofluoric_acid","tetrafluoroethylene","battery_electrolyte" -> special;
                 case "molten_polyethylene","molten_ptfe" -> metal;
                 default -> all;
             };

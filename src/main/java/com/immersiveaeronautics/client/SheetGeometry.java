@@ -134,7 +134,6 @@ final class SheetGeometry {
             case CORE, BAND -> new Patch(0,100,EXCHANGER);
             case PLATE -> new Patch(0,64,EXCHANGER);
             case GAUGE -> front ? new Patch(88,104,EXCHANGER) : IRON;
-            case DIAL, BEZEL -> front ? new Patch(80+part.x()-35,30-part.y1()) : IRON;
             default -> null;
         };
         if(patch!=null) mesh.quad(patch.sheet(),a,b,c,d,patch.crop(w,h));

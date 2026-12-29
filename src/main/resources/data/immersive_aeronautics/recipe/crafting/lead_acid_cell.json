@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    " E ",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "immersive_aeronautics:battery_case"
+    },
+    "E": {
+      "item": "immersive_aeronautics:electrode_pack"
+    },
+    "R": {
+      "item": "immersive_aeronautics:chemical_resistant_seal"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:lead_acid_cell",
+    "count": 1
+  }
+}

@@ -82,11 +82,11 @@ final class FlightBody {
     }
 
     /** Find the lowest dock position that supports the actual footprint, including the fins. */
-    BlockPos landing(ServerLevel level,int dx) {
-        var base=master().offset(dx,0,0);
+    BlockPos landing(ServerLevel level,BlockPos base) {
+        var delta=base.subtract(master());
         var feet=new java.util.HashMap<BlockPos,Integer>();
         for(var entry:blocks()){
-            var p=pos((CompoundTag)entry).offset(dx,0,0);
+            var p=pos((CompoundTag)entry).offset(delta);
             feet.merge(p.atY(0),p.getY()-base.getY(),Math::min);
         }
         int height=Integer.MIN_VALUE,low=Integer.MAX_VALUE,high=Integer.MIN_VALUE;
@@ -95,6 +95,8 @@ final class FlightBody {
             if(!level.getWorldBorder().isWithinBounds(p))return null;
             int ground=LunarRoutes.ground(level,p.getX(),p.getZ());
             if(ground<=level.getMinBuildHeight())return null;
+            var surface=p.atY(ground-1);
+            if(!level.getFluidState(surface).isEmpty() || level.getBlockState(surface).is(net.minecraft.tags.BlockTags.LOGS))return null;
             low=Math.min(low,ground);
             high=Math.max(high,ground);
             if(high-low>4)return null;

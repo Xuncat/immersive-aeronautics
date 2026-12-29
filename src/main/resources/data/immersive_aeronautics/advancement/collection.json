@@ -1,0 +1,65 @@
+{
+  "parent": "immersive_aeronautics:metal",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:kreep_dust"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.collection.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.collection.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "cerium": {
+      "trigger": "minecraft:impossible"
+    },
+    "lanthanum": {
+      "trigger": "minecraft:impossible"
+    },
+    "neodymium": {
+      "trigger": "minecraft:impossible"
+    },
+    "yttrium": {
+      "trigger": "minecraft:impossible"
+    },
+    "praseodymium": {
+      "trigger": "minecraft:impossible"
+    },
+    "samarium": {
+      "trigger": "minecraft:impossible"
+    },
+    "gadolinium": {
+      "trigger": "minecraft:impossible"
+    },
+    "dysprosium": {
+      "trigger": "minecraft:impossible"
+    },
+    "erbium": {
+      "trigger": "minecraft:impossible"
+    },
+    "ytterbium": {
+      "trigger": "minecraft:impossible"
+    },
+    "europium": {
+      "trigger": "minecraft:impossible"
+    },
+    "terbium": {
+      "trigger": "minecraft:impossible"
+    },
+    "holmium": {
+      "trigger": "minecraft:impossible"
+    },
+    "thulium": {
+      "trigger": "minecraft:impossible"
+    },
+    "lutetium": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

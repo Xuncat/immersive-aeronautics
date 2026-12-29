@@ -1,0 +1,6 @@
+{
+  "parent": "immersive_aeronautics:block/magnet_generator",
+  "textures": {
+    "lamp": "immersive_aeronautics:block/magnet_generator_on"
+  }
+}

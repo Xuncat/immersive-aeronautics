@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:motor",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:magnet_generator"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.generator.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.generator.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:magnet_generator"
+          }
+        ]
+      }
+    }
+  }
+}

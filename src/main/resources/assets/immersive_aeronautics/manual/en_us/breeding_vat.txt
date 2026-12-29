@@ -1,0 +1,9 @@
+Breeding Vat
+Selective breeding
+The Breeding Vat crosses two plants of the same crop. The parents remain in the vat. Each cycle produces one independently bred specimen.<np>
+The 5×3×3 structure uses 39 blocks. Point both basic conveyors to the right. Hammer the front of the redstone engineering block at the front left of the second layer. Facing the front, count from the left. Water enters rear column 2 and power rear column 4, both on the bottom layer. Items travel left to right.<np>
+Place two specimens recorded by the <link;immersive_aeronautics:gene_analyzer;Gene Analyzer> in slots A and B. Place Immersive Engineering fertilizer between them. Each offspring costs one fertilizer and 250 mB of water. A cycle takes 200 ticks at 64 FE/t by default. Hover over the traits for inheritance probabilities.<np>
+Each of the three output slots holds one specimen. For continuous operation fit a chest or outward conveyor, or put a <link;immersive_aeronautics:germplasm;Germplasm Crate> in an output slot. Power loss and a redstone signal pause work. Changing parents resets the current cycle.<np>
+In the Overworld the offspring inherit one allele from each parent. Crossing two plants with a yield of 1/2 gives offspring with 1/1, 1/2 or 2/2. Select two of the 2/2 offspring for the next cross to fix this trait in the line.<np>
+On the Moon the same vat makes one additional check for mutation after inheritance. No extra materials are needed. Hover over the lunar symbol for the odds. Higher R increases mutation frequency. Higher S favours increases over decreases.<np>
+A mutation attempts to alter one allele. A numerical value can rise or fall by one or two levels. Changes outside the range are discarded. Suitable plants can also acquire <link;immersive_aeronautics:crop_traits;mineral production>. Bring selected specimens to the Overworld to continue breeding without lunar mutation.

@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:moon",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:lunar_dust"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.footprint.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.footprint.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

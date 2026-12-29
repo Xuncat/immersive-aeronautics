@@ -25,19 +25,6 @@ final class CompressorGeometry {
     // The shared rotor is built once. Local +Z points towards the operator.
     private static final IndustrialGeometry ROTOR = rotor();
 
-    private static final IndustrialGeometry NEEDLE=new IndustrialGeometry();
-    static {
-        NEEDLE.box(IndustrialGeometry.Surface.STOCK_BLACK,-.33,-.55,0,.33,2.8,.2);
-    }
-
-    static void dial(PoseStack pose, MultiBufferSource buffers, int light, int overlay, float fraction) {
-        pose.pushPose();
-        pose.translate(40/16.,25/16.,42.05/16.);
-        pose.mulPose(Axis.ZP.rotationDegrees(65-130*fraction));
-        NEEDLE.renderMesh(pose,buffers,light,overlay,false);
-        pose.popPose();
-    }
-
     private static IndustrialGeometry rotor() {
         var mesh=new IndustrialGeometry();
         var blade=new Patch(116,80).crop(4,5);

@@ -18,6 +18,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -59,15 +60,24 @@ public final class LunarRoutes {
         return world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
     }
 
+    /** Map only the horizontal axes. Floor keeps negative coordinates in the correct cell. */
+    public static BlockPos project(DimensionType from,DimensionType to,BlockPos origin) {
+        double scale=from.coordinateScale()/to.coordinateScale();
+        return BlockPos.containing(origin.getX()*scale,origin.getY(),origin.getZ()*scale);
+    }
+
     static BlockPos arrival(ServerLevel from,FlightBody body) {
-        var moon=from.getServer().getLevel(MOON);
-        if (moon==null) return null;
-        var home=body.master();
-        // Prefer the corresponding coordinates. Never stack a second ship on a roof or cut into the terrain.
-        for (int dx : new int[]{0,16,-16,32,-32}) {
-            if (!moon.getWorldBorder().isWithinBounds(home.offset(dx,0,0))) continue;
-            var pos=body.landing(moon,dx);
-            if(pos!=null)return pos;
+        var target=from.dimension()==MOON ? from.getServer().overworld() : from.getServer().getLevel(MOON);
+        if(target==null)return null;
+        var center=project(from.dimensionType(),target.dimensionType(),body.master());
+        if(!target.getWorldBorder().isWithinBounds(center))return null;
+        var pos=body.landing(target,center);
+        if(pos!=null)return pos;
+        for(int distance:new int[]{16,32}) {
+            for(var direction:net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                pos=body.landing(target,center.relative(direction,distance));
+                if(pos!=null)return pos;
+            }
         }
         return null;
     }
@@ -96,7 +106,8 @@ public final class LunarRoutes {
         var level=outbound?p.server.getLevel(MOON):p.server.overworld();
         if (target==null || level==null || !body.clear(level,target,null)
                 || flight.journey()!=0 && !flight.clearFlightPath(level,target)) return false;
-        if (outbound && !target.equals(body.landing(level,target.getX()-body.master().getX()))) return false;
+        if ((outbound || !body.flightData().contains("EarthHome"))
+                && !target.equals(body.landing(level,target))) return false;
         var data=body.flightData();
         var seat=BlockPos.of(data.getLong("SeatPos")).offset(target.subtract(body.master()));
         var at=Vec3.atBottomCenterOf(seat);
@@ -156,6 +167,7 @@ public final class LunarRoutes {
     }
     private static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        Milestones.tick(p);
         var tag=p.getPersistentData();
         var gravity=p.getAttribute(Attributes.GRAVITY);
         if (p.level().dimension()!=MOON || !p.isAlive()) {
@@ -182,6 +194,7 @@ public final class LunarRoutes {
         boolean exempt = p.isCreative() || p.isSpectator();
         boolean supplied = !exempt && HabitatAir.breathe(p.serverLevel(), p);
         RoomBreathing.update(p, supplied);
+        Milestones.outside(p, supplied);
         if (exempt || supplied || OxygenTankItem.breathe(p)) {
             tag.remove(TIMER);
             return;

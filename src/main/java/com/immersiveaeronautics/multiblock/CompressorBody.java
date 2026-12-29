@@ -72,25 +72,8 @@ public final class CompressorBody {
         boxes.add(new Box(Finish.ENAMEL,48,32,16,64,44,31));
         boxes.add(new Box(Finish.MOTOR,48,44,16,64,48,32));
         boxes.add(new Box(Finish.VENT,50,34,30,62,42,32));
-        // Redstone pickup and separate pressure gauge on a short pedestal.
+        // Redstone pickup.
         boxes.add(new Box(Finish.CONTROL,32,DECK_HEIGHT,34,48,16,48));
-        boxes.add(new Box(Finish.CAST,38,16,39,42,17,43));
-        boxes.add(new Box(Finish.COPPER,39,17,40,41,19,42));
-        boxes.add(new Box(Finish.BRASS,38,19,39,42,20,43));
-        boxes.add(new Box(Finish.CAST,37,22,FAN_BACK,43,28,39));
-        // A ten-pixel gauge body with the enamel face one pixel behind its brass lip.
-        boxes.add(new Box(Finish.DIAL,35,22,39,45,28,42));
-        for (int x : new int[]{35,44})
-            boxes.add(new Box(Finish.BEZEL,x,22,42,x+1,28,43));
-        for (int y : new int[]{20,29}) {
-            boxes.add(new Box(Finish.DIAL,37,y,39,43,y+1,42));
-            boxes.add(new Box(Finish.BEZEL,37,y,42,43,y+1,43));
-        }
-        for (int y : new int[]{21,28}) {
-            boxes.add(new Box(Finish.DIAL,36,y,39,44,y+1,42));
-            for (int x : new int[]{36,43})
-                boxes.add(new Box(Finish.BEZEL,x,y,42,x+1,y+1,43));
-        }
         BOXES = List.copyOf(boxes);
     }
 }

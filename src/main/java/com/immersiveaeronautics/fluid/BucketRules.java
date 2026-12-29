@@ -17,17 +17,18 @@ import java.util.Map;
 public final class BucketRules {
     public static final int CAPACITY = 1000;
 
-    private static final Map<ResourceLocation, EnumSet<BucketMaterial>> UNSTABLE = Map.of(
-            ia("dinitrogen_tetroxide"), EnumSet.of(BucketMaterial.COATED_METAL),
-            ia("aramid_spinning_dope"), EnumSet.of(BucketMaterial.COATED_METAL),
-            external("immersivetechnology", "sulfuric_acid"), EnumSet.of(BucketMaterial.COATED_METAL),
-            external("immersivetechnology", "nitric_acid"), EnumSet.of(BucketMaterial.COATED_METAL),
-            external("immersivetechnology", "chlorine"), EnumSet.of(BucketMaterial.COATED_METAL),
-            ia("nitrogen_dioxide"), EnumSet.of(BucketMaterial.COATED_METAL),
-            ia("udmh"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL),
-            ia("nitrosodimethylamine"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL),
-            ia("hydrofluoric_acid"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL),
-            ia("tetrafluoroethylene"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL));
+    private static final Map<ResourceLocation, EnumSet<BucketMaterial>> UNSTABLE = Map.ofEntries(
+            Map.entry(ia("battery_electrolyte"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL)),
+            Map.entry(ia("dinitrogen_tetroxide"), EnumSet.of(BucketMaterial.COATED_METAL)),
+            Map.entry(ia("aramid_spinning_dope"), EnumSet.of(BucketMaterial.COATED_METAL)),
+            Map.entry(external("immersivetechnology", "sulfuric_acid"), EnumSet.of(BucketMaterial.COATED_METAL)),
+            Map.entry(external("immersivetechnology", "nitric_acid"), EnumSet.of(BucketMaterial.COATED_METAL)),
+            Map.entry(external("immersivetechnology", "chlorine"), EnumSet.of(BucketMaterial.COATED_METAL)),
+            Map.entry(ia("nitrogen_dioxide"), EnumSet.of(BucketMaterial.COATED_METAL)),
+            Map.entry(ia("udmh"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL)),
+            Map.entry(ia("nitrosodimethylamine"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL)),
+            Map.entry(ia("hydrofluoric_acid"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL)),
+            Map.entry(ia("tetrafluoroethylene"), EnumSet.of(BucketMaterial.PLASTIC, BucketMaterial.COATED_METAL)));
 
     private BucketRules() {}
 

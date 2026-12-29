@@ -1,0 +1,7 @@
+Rare Earth Extraction
+No two deposits alike
+KREEP deposits occur in both lunar maria and highlands. Locate one with the Core Sample Drill. Of the successful draws of an <link;excavator;Excavator>, 90% yield enriched rock and the remainder apatite.<np>
+Grade measures rare earths as a fraction of the whole rock. Element percentages refer to the rare earths alone. Grade and composition are constant throughout a deposit, even after replenishment. Check the assay before mining. Some deposits lack both elements used in <link;immersive_aeronautics:permanent_magnets;permanent magnets>.<np>
+Crush the rock. In a filtered <link;immersive_aeronautics:chemical_reactor_ptfe;PTFE Reactor>, leach one dust with 250 mB of sulphuric acid and 750 mB of water for one bucket of solution. At 2% grade a 1000 g charge puts 20 g into solution and leaves 980 g of gangue on the filter. Each full 1000 g of gangue yields one residue.<np>
+Use a <link;immersive_aeronautics:mixer_settler;Mixer-settler> to change the proportions if required. Otherwise precipitate directly with 100 mB of ammonia per bucket. The filter releases one precipitate per 100 g of rare earths. Five unseparated buckets in the example yield one precipitate.<np>
+Reduce the precipitate with coke in the Arc Furnace to obtain a batch of rare earth metal. Solids remaining on a filter mix with the next batch. If the final assay differs from that of the solution, check the filter for deposits from an earlier run.

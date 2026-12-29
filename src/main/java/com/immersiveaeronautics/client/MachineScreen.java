@@ -5,6 +5,7 @@ import com.immersiveaeronautics.flight.LunarRoutes;
 import com.immersiveaeronautics.fluid.TemperatureTier;
 import com.immersiveaeronautics.fluid.ThermalFluidTank;
 import com.immersiveaeronautics.machine.*;
+import com.immersiveaeronautics.excavator.FilterItem;
 import com.immersiveaeronautics.multiblock.*;
 import blusunrize.immersiveengineering.client.gui.info.EnergyInfoArea;
 import blusunrize.immersiveengineering.client.gui.info.FluidInfoArea;
@@ -44,7 +45,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case SPINNER -> new Layout(50,26,57,25,115,55,15);
             case COMPRESSOR -> new Layout(40,12,72,38,116,55,15);
             case HEAT_EXCHANGER -> new Layout(37,17,51,30,136,64,18);
-            case REACTOR -> new Layout(62,25,25,21,154,66,10);
+            case REACTOR -> new Layout(62,39,25,15,154,66,10);
             default -> null;
         };
         imageWidth=menu.width();
@@ -82,9 +83,9 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 key(FlightEntity.MOON,93,118,72,IN,flight("moon"));
             }
         } else {
-            if(machine.kind().textile())
-                recipeLock=addRenderableWidget(new IndustrialArt.IconButton(leftPos+118,topPos+10,
-                        IndustrialArt.Icon.AUTO,label("auto_recipe"),b->sendAction(TEXTILE_LOCK)));
+            if(machine.kind().hasItemSlots())
+                recipeLock=addRenderableWidget(new IndustrialArt.IconButton(leftPos+(reactor?67:118),topPos+(reactor?23:10),
+                        IndustrialArt.Icon.AUTO,label("auto_recipe"),b->sendAction(RECIPE_LOCK)));
             if(compressor)icon(INTAKE,10,54,IndustrialArt.Icon.INTAKE,label("intake"));
         }
     }
@@ -114,12 +115,12 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
             return;
         }
-        if(machine.kind().textile()) {
-            recipeLock.visible=machine.needsTextileChoice();
+        if(recipeLock!=null) {
+            recipeLock.visible=machine.needsRecipeChoice();
             recipeLock.active=recipeLock.visible && !busy;
             recipeLock.icon=switch(machine.status()){
                 case "lostlock","unavailable","ambiguous" -> IndustrialArt.Icon.ALERT;
-                default -> machine.textileLock().isEmpty()?IndustrialArt.Icon.AUTO:IndustrialArt.Icon.LOCKED;
+                default -> machine.recipeLock().isEmpty()?IndustrialArt.Icon.AUTO:IndustrialArt.Icon.LOCKED;
             };
             recipeLock.setMessage(label(switch(recipeLock.icon){
                 case ALERT -> machine.status().equals("ambiguous")?"pick_recipe":"missing_recipe";
@@ -202,15 +203,17 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
 
         int progress=machine.progress(), duration=machine.duration();
+        if(recipeLock!=null && recipeLock.visible && over(recipeLock.getX()-leftPos,recipeLock.getY()-topPos,14,14)) {
+            tips.add(recipeLock.getMessage());
+            var recipe=machine.recipeLock().isEmpty()?machine.matchedReaction():machine.lockedRecipe();
+            if(recipe!=null && !recipe.results().isEmpty())tips.add(recipe.results().getFirst().stack().getHoverName());
+            else if(recipe!=null && !recipe.itemResults().isEmpty())tips.add(recipe.itemResults().getFirst().stack().getHoverName());
+            if(reactor && duration==0)tips.addAll(machine.reactionHint());
+            tips.add(label(recipeLock.active?"cycle_recipe":"batch_locked"));
+            if(minecraft.options.advancedItemTooltips && !machine.recipeLock().isEmpty())
+                tips.add(Component.literal(machine.recipeLock()).withStyle(ChatFormatting.DARK_GRAY));
+        }
         if(machine.kind().textile()) {
-            if(recipeLock.visible && over(recipeLock.getX()-leftPos,recipeLock.getY()-topPos,14,14)) {
-                tips.add(recipeLock.getMessage());
-                var recipe=machine.matchedReaction();
-                if(recipe!=null) tips.add(recipe.itemResults().getFirst().stack().getHoverName());
-                tips.add(label(recipeLock.active?"cycle_recipe":"batch_locked"));
-                if(minecraft.options.advancedItemTooltips && !machine.textileLock().isEmpty())
-                    tips.add(Component.literal(machine.textileLock()).withStyle(ChatFormatting.DARK_GRAY));
-            }
             if(machine.kind()==MachineKind.LOOM) {
                 var recipe=machine.matchedReaction();
                 int feeds=recipe==null?3:recipe.items().size();
@@ -227,7 +230,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             well(g,60,9,28,12);
             center(g,Component.literal(ptfe?"PTFE":"PE"),60,11,28,ptfe?0xFF95D8CE:0xFFE2C795);
             if(over(60,9,28,12)) tips.add(label("reactor",ptfe?"PTFE":"PE"));
-            IndustrialArt.arrow(g,62,35,25,progress,duration);
+            IndustrialArt.arrow(g,62,46,25,progress,duration);
         } else if(compressor) {
             processTank(g,machine.inputTank(0),label("feed"),13,12,20,36,IN);
             processTank(g,machine.outputTank(0),label("output",1),119,12,20,36,OUT);
@@ -253,7 +256,10 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if(duration>0 && over(layout.x,layout.y,layout.width,layout.height))
             tips.add(Component.literal((100L*progress/duration)+"%"));
         int x=layout.controlsX,yControl=layout.controlsY;
-        int light=!machine.isRunning()?RED:machine.status().equals("working")?GREEN:GOLD;
+        boolean filterFault=reactor && machine.status().startsWith("filter_");
+        int light=filterFault || !machine.isRunning()?RED:machine.status().equals("working")?GREEN:GOLD;
+        if(filterFault && (over(x,yControl-10,13,23)||over(layout.x,layout.y,layout.width,layout.height)))
+            tips.add(machine.statusMessage().copy().withStyle(ChatFormatting.RED));
         if(reactor) lamp(g,x+3,yControl-8,light);
         else lamp(g,x-10,yControl+3,light);
         IndustrialArt.redstone(g,x,yControl,machine.powered());
@@ -282,7 +288,10 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             int index=slot.getContainerSlot();
             IndustrialArt.slot(g,slot.x-1,slot.y-1,index==3?GOLD:index>=4?OUT:IN);
             if(index==3 && !slot.hasItem() && over(slot.x,slot.y,16,16))
-                tips.add(label("catalyst"));
+                tips.add(label(machine.corrosionResistant()?"filter_mount":"catalyst"));
+            if(index==2 && !slot.hasItem() && over(slot.x,slot.y,16,16)
+                    && menu.getSlot(3).getItem().getItem() instanceof FilterItem)
+                tips.add(label("filter_spare"));
         }
     }
 

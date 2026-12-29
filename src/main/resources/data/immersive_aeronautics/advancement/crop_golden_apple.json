@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:habitat",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.crop_golden_apple.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.crop_golden_apple.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import com.immersiveaeronautics.registry.IASounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
@@ -230,7 +230,7 @@ public final class FlightEntity extends Entity {
         if (!SpacecraftMultiblock.upgraded(m)) return refuse(p,"legacy");
         if (VehicleHatch.open(m)) return refuse(p,"close");
         if (route==HOME) {
-            if (level.dimension()!=LunarRoutes.MOON || !m.getPersistentData().contains("EarthHome")) return refuse(p,"blocked");
+            if (level.dimension()!=LunarRoutes.MOON) return refuse(p,"blocked");
         } else if (!m.isRunning() || level.dimension()!=Level.OVERWORLD || IAMultiblocks.hasRedstoneSignal(level,m.getBlockPos()))
             return refuse(p,"locked");
         var boosters = route == HOME ? List.<MachineBlockEntity>of() : attached(m);
@@ -255,9 +255,11 @@ public final class FlightEntity extends Entity {
         if (route==HOME) {
             var flight=from(level,m,false);
             if (flight==null || !flight.clearAbove(level,p)) return refuse(p,"overhead");
-            flight.target=BlockPos.of(m.getPersistentData().getLong("EarthHome"));
+            flight.target=m.getPersistentData().contains("EarthHome")
+                    ? BlockPos.of(m.getPersistentData().getLong("EarthHome"))
+                    : LunarRoutes.arrival(level,flight.body);
             var home=level.getServer().overworld();
-            if (!flight.body.clear(home,flight.target,null) || !flight.clearFlightPath(home,flight.target))
+            if (flight.target==null || !flight.body.clear(home,flight.target,null) || !flight.clearFlightPath(home,flight.target))
                 return refuse(p,"blocked");
             flight.pilot=p.getUUID();
             flight.ascentTicks=FlightSequence.climb(120);
@@ -327,18 +329,13 @@ public final class FlightEntity extends Entity {
     }
 
     private void ignite(ServerLevel level) {
-        if(newLaunch() && !descending()){
-            level.playSound(null,blockPosition(),SoundEvents.GENERIC_EXPLODE.value(),SoundSource.PLAYERS,1.35f,.7f);
-            level.playSound(null,blockPosition(),SoundEvents.FIREWORK_ROCKET_LAUNCH,SoundSource.PLAYERS,1.7f,.65f);
-            return;
-        }
-        level.playSound(null,blockPosition(),SoundEvents.FIREWORK_ROCKET_LAUNCH,SoundSource.PLAYERS,1f,.55f);
+        level.playSound(null, blockPosition(), IASounds.IGNITION.event, SoundSource.PLAYERS, 1.65f, .85f);
     }
 
     private void releaseBooster(ServerLevel level,double speed) {
         descend();
         if(outward==null){
-            level.playSound(null,blockPosition(),SoundEvents.IRON_TRAPDOOR_OPEN,SoundSource.BLOCKS,1,.6f);
+            level.playSound(null,blockPosition(),IASounds.RELEASE.event,SoundSource.PLAYERS,1,.6f);
             level.sendParticles(ParticleTypes.CLOUD,getX(),getY(),getZ(),18,.6,1,.6,.1);
             return;
         }
@@ -356,7 +353,7 @@ public final class FlightEntity extends Entity {
         separation=path;
         if(launchVehicle!=null && level.getEntity(launchVehicle) instanceof FlightEntity main)
             main.entityData.set(LAST_RELEASE,main.elapsed);
-        level.playSound(null,blockPosition(),SoundEvents.PISTON_CONTRACT,SoundSource.BLOCKS,1.6f,.72f);
+        level.playSound(null,blockPosition(),IASounds.RELEASE.event,SoundSource.PLAYERS,1.6f,.72f);
         for(double y:new double[]{getY()-4.5,getY()-.5})
             level.sendParticles(ParticleTypes.POOF,getX()-outward.getStepX()*1.65,y,getZ()-outward.getStepZ()*1.65,13,.25,.22,.25,.09);
     }
@@ -431,7 +428,7 @@ public final class FlightEntity extends Entity {
         if (!descending() && climbTime<=0) {
             if (!secondary() && climbTime%20==0) {
                 if (climbTime==0) ignite(level);
-                else level.playSound(null,blockPosition(),SoundEvents.NOTE_BLOCK_HAT.value(),SoundSource.BLOCKS,1f,1f);
+                else level.playSound(null,blockPosition(),IASounds.COUNTDOWN.event,SoundSource.PLAYERS,.55f,1f);
             }
             if (climbTime>-20 && elapsed%2==0) exhaust(level);
             if (newLaunch() && climbTime>=-FlightSequence.IGNITION_LEAD && elapsed%2==0) padDust(level,climbTime);
@@ -507,7 +504,7 @@ public final class FlightEntity extends Entity {
                     LunarRoutes.standInCabin(landed,player);
                     if (route==TRIAL) Milestones.award(player,"trial");
                 }
-                level.playSound(null,blockPosition(),SoundEvents.IRON_GOLEM_STEP,SoundSource.BLOCKS,1,.75f);
+                level.playSound(null,blockPosition(),IASounds.TOUCHDOWN.event,SoundSource.PLAYERS,1,.75f);
                 discard();
                 return;
             }
@@ -545,8 +542,6 @@ public final class FlightEntity extends Entity {
             int flames=elapsed<=FlightSequence.APPROACH+4?14:7;
             level.sendParticles(ParticleTypes.FLAME,x,y-2,z,flames,.42,.60,.42,.035);
         }
-        if (!descending() && !newLaunch() && elapsed%16==0) level.playSound(null,blockPosition(),SoundEvents.FIRECHARGE_USE,
-                SoundSource.BLOCKS,1.2f,.55f);
     }
 
     private void descend() { entityData.set(MODEL,entityData.get(MODEL)|16); }

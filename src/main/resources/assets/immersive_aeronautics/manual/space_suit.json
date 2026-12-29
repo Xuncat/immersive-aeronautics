@@ -1,1 +1,6 @@
-{}
+{
+  "liner": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/suit_liner"
+  }
+}

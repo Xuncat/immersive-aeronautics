@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:spinner",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:aramid_fiber"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.aramid.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.aramid.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:aramid_fiber"
+          }
+        ]
+      }
+    }
+  }
+}

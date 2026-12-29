@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:fabric",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:space_helmet"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.suit.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.suit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

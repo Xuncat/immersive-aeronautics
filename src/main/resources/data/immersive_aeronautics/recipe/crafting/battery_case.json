@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "S S",
+    "P P",
+    "SSS"
+  ],
+  "key": {
+    "P": {
+      "item": "immersive_aeronautics:plate_engineering_plastic"
+    },
+    "S": {
+      "item": "immersiveengineering:sheetmetal_steel"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:battery_case",
+    "count": 2
+  }
+}

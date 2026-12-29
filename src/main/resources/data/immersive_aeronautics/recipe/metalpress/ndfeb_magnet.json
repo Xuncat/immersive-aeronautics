@@ -1,0 +1,11 @@
+{
+  "type": "immersiveengineering:metal_press",
+  "energy": 4800,
+  "input": {
+    "item": "immersive_aeronautics:ingot_ndfeb"
+  },
+  "mold": "immersive_aeronautics:mold_magnet",
+  "result": {
+    "id": "immersive_aeronautics:ndfeb_magnet"
+  }
+}

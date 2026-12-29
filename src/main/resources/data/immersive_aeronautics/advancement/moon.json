@@ -1,5 +1,4 @@
 {
-  "parent": "immersive_aeronautics:trial",
   "display": {
     "icon": {
       "id": "immersive_aeronautics:regolith"
@@ -11,6 +10,7 @@
       "translate": "advancements.immersive_aeronautics.moon.description"
     },
     "frame": "goal",
+    "background": "immersive_aeronautics:textures/block/regolith.png",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false

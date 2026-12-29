@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:reactor",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:plate_engineering_plastic"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.polymer.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.polymer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:plate_engineering_plastic"
+          }
+        ]
+      }
+    }
+  }
+}

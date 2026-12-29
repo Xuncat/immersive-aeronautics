@@ -1,0 +1,37 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "lining": "ptfe",
+  "inputs": [
+    {
+      "fluid": "immersivetechnology:sulfuric_acid",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:phosphoric_acid",
+      "amount": 250
+    }
+  ],
+  "time": 80,
+  "energy": 256,
+  "items": [
+    {
+      "item": "immersive_aeronautics:dust_apatite",
+      "count": 1
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_phosphoric_acid",
+      "materials": [
+        {
+          "kind": "fluid",
+          "value": "immersivetechnology:sulfuric_acid"
+        }
+      ]
+    }
+  ]
+}

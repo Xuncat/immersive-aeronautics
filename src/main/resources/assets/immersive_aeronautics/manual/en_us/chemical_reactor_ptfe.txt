@@ -1,9 +1,11 @@
 PTFE Reactor
-A tougher lining
-Even polyethylene has its limits. Use PTFE for all eight lining blocks on layers two and three. Mixed linings won't work. The vessel now handles the old recipes, aramid spinning dope and rocket propellants.<np>
-Build the same 4×4×3 structure (48 blocks) as for the <link;immersive_aeronautics:chemical_reactor_pe;PE Reactor>. Use the Engineer's Hammer on the front right Redstone Engineering Block on layer two. Connect power at the top right. Items travel from left to right. The gold slot holds a reusable catalyst.<br>
-The blue inlet sorts fluids into separate 16-bucket tanks. To swap the fluid connections, finish the batch, empty the tanks and tap the desired outlet with the hammer.<np>
-Nitrogen dioxide alone forms dinitrogen tetroxide, the oxidizer for the Main Rocket. For fuel, add dimethylamine and water first or the nitrogen dioxide may react before they arrive!<br>
-You can also hold the reactor idle with redstone while filling it. The reaction using more kinds of ingredients takes precedence. Removing a required ingredient or catalyst resets progress.<np>
-Aramid spinning dope needs no catalyst. Feed 600 mB of mixed aromatics, 200 mB of ambient ammonia and 200 mB of Immersive Technology sulfuric acid through the blue inlet. After 160 ticks at 256 FE/t you'll have a bucket of dope.<br>
-Pipe it straight to the <link;immersive_aeronautics:spinning_machine;Spinning Machine> or carry it over in a Reinforced Coated Bucket.
+Corrosion resistance
+Replace all eight lining blocks of the <link;immersive_aeronautics:chemical_reactor_pe;PE Reactor> with PTFE to process corrosive materials. The original recipes remain available. The two linings cannot be mixed.<np>
+Build the 4×4×3 structure as shown and hammer the redstone engineering block on the second layer at the front right. Supply power at the top right. Items travel left to right. All fluids share the blue inlet. Stop and drain the reactor before exchanging the ports with a hammer.<np>
+The <link;immersive_aeronautics:spacecraft;Main Rocket> carries dinitrogen tetroxide as oxidizer and UDMH as fuel. Both are reactor products. In automatic mode the reactor starts producing oxidizer as soon as nitrogen dioxide enters.<np>
+For fuel production select the nitrosodimethylamine recipe below the lining indicator first. The reactor will then wait for the entire charge even if nitrogen dioxide arrives first. This product is an intermediate. Pipe it to a second reactor set to UDMH and collect the fuel and by-product water separately.<np>
+A single reactor can also handle both batches in succession. Apply a redstone signal and remove the remaining ingredients before selecting the next recipe. Removing a required ingredient or catalyst during a run resets progress.<np>
+Aramid spinning dope requires no catalyst. A batch of 600 mB of mixed aromatics, 200 mB of ambient ammonia and 200 mB of sulphuric acid yields a bucket in 160 ticks at 256 FE/t. Connect the orange outlet to a <link;immersive_aeronautics:spinning_machine;Spinning Machine> or carry the dope in a reinforced coated bucket.<np>
+<&filter>The gold slot takes a PTFE filter for leaching and precipitation. Each filter retains the solids left over between batches. Use separate filters for different <link;immersive_aeronautics:rare_earths;rare earth> products.<np>
+Filters break in 0.2% of leaching batches and 0.1% of precipitation batches. The item inlet fits the working filter before stocking a clean spare in the third input slot. Replacement transfers the residue and ejects the old filter through the third output.<np>
+A missing spare or blocked outlet stops the reactor. Craft a broken filter with one PTFE plate to repair it. Any solids still in the filter are retained.

@@ -1,11 +1,12 @@
 package com.immersiveaeronautics.multiblock;
 
+import com.immersiveaeronautics.flight.CabinSeat;
 import com.immersiveaeronautics.machine.MachineBlock;
 import com.immersiveaeronautics.machine.MachineBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
+import com.immersiveaeronautics.registry.IASounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -80,7 +81,8 @@ public final class VehicleHatch {
 
     private static boolean blocked(MachineBlockEntity machine, AABB area) {
         return !machine.getLevel().getEntities((Entity)null, area.deflate(.001),
-                e -> e.isAlive() && !e.isSpectator()).isEmpty();
+                e -> e.isAlive() && !e.isSpectator()
+                        && !(e instanceof CabinSeat seat && !seat.isVehicle() && seat.machine()==machine)).isEmpty();
     }
 
     static boolean occupied(MachineBlockEntity machine) {
@@ -108,7 +110,7 @@ public final class VehicleHatch {
         var state = machine.getBlockState();
         level.sendBlockUpdated(machine.getBlockPos(), state, state, Block.UPDATE_CLIENTS);
         level.playSound(null, BlockPos.of(tag.getLong("HatchMin")),
-                closing ? SoundEvents.IRON_DOOR_CLOSE : SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1, .8f);
+                IASounds.AIRLOCK.event, SoundSource.BLOCKS, .68f, closing ? .88f : 1f);
         return true;
     }
 }

@@ -71,7 +71,7 @@ public final class TextileTests {
         for(var m:new MachineBlockEntity[]{spinner,loom})for(int i=0;i<4;i++)m.energyPort().receiveEnergy(8192,false);
         supply(h,loom,new ItemStack(IAContent.GLASS_FIBER.get(),2));
         supply(h,loom,wire);
-        h.assertTrue(!loom.needsTextileChoice() && !spinner.needsTextileChoice(),"ordinary feeds have no selector");
+        h.assertTrue(!loom.needsRecipeChoice() && !spinner.needsRecipeChoice(),"ordinary feeds have no selector");
         h.runAfterDelay(460,()->{
             var fabric=loom.itemPort("output").extractItem(0,64,false);
             h.assertTrue(fabric.is(IAContent.AEROSPACE_FABRIC.get()) && fabric.getCount()==4,"adjacent ports feed two batches");
@@ -188,15 +188,15 @@ public final class TextileTests {
         try{
             manager.replaceRecipes(extra);
             h.assertTrue(spin.reactions().size()==3 && loom.reactions().size()==5,"both fixture recipes visible");
-            h.assertTrue(spin.cycleTextileLock() && spin.textileLock().equals("ia_test:spin"),"lock by stable id");
+            h.assertTrue(spin.cycleRecipeLock() && spin.recipeLock().equals("ia_test:spin"),"lock by stable id");
             h.assertTrue(port.fill(melt(250),EXECUTE)==0 && port.fill(new FluidStack(Fluids.WATER,250),EXECUTE)==0,"lock rejects other recipe and wrong temperature");
             h.assertTrue(port.fill(cold,SIMULATE)==250 && port.fill(cold,EXECUTE)==250,"tagged fluid");
             spin.energyPort().receiveEnergy(120,false);
             for(int i=0;i<10;i++)spin.tickServer();
             var thread=spin.itemPort("output").extractItem(0,64,false);
             h.assertTrue(thread.is(Items.STRING) && thread.getCount()==2 && spin.energyPort().getEnergyStored()==0,"custom time, power and yield");
-            for(int i=0;i<2;i++)h.assertTrue(menu.clickMenuButton(user,MachineMenu.TEXTILE_LOCK),"server validated selector");
-            h.assertTrue(loom.textileLock().equals("ia_test:weave"),"locked weaving");
+            for(int i=0;i<2;i++)h.assertTrue(menu.clickMenuButton(user,MachineMenu.RECIPE_LOCK),"server validated selector");
+            h.assertTrue(loom.recipeLock().equals("ia_test:weave"),"locked weaving");
             var input=loom.itemPort("input");
             h.assertTrue(!ItemHandlerHelper.insertItem(input,new ItemStack(IAContent.GLASS_FIBER.get()),false).isEmpty(),"reject unrelated ingredients");
             supply(h,loom,thread);
@@ -204,12 +204,15 @@ public final class TextileTests {
             supply(h,loom,new ItemStack(Items.BLACK_WOOL));
             loom.energyPort().receiveEnergy(120,false);
             loom.tickServer();
-            h.assertTrue(loom.progress()==1 && loom.hasReactionFeed() && !loom.cycleTextileLock(),"work freezes selection with inputs visible");
+            h.assertTrue(loom.progress()==1 && loom.hasReactionFeed() && !loom.cycleRecipeLock(),"work freezes selection with inputs visible");
             var access=h.getLevel().registryAccess();
-            loom.loadWithComponents(loom.saveWithFullMetadata(access),access);
+            var legacy=loom.saveWithFullMetadata(access);
+            legacy.putString("textileLock",legacy.getString("recipeLock"));
+            legacy.remove("recipeLock");
+            loom.loadWithComponents(legacy,access);
             manager.replaceRecipes(old);
             loom.tickServer();
-            h.assertTrue(loom.status().equals("lostlock") && loom.progress()==0 && loom.hasReactionFeed() && loom.textileLock().equals("ia_test:weave"),"missing locked recipe resets work only");
+            h.assertTrue(loom.status().equals("lostlock") && loom.progress()==0 && loom.hasReactionFeed() && loom.recipeLock().equals("ia_test:weave"),"missing locked recipe resets work only");
             manager.replaceRecipes(extra);
             loom.energyPort().receiveEnergy(12,false);
             for(int i=0;i<10;i++)loom.tickServer();
@@ -217,7 +220,7 @@ public final class TextileTests {
             h.assertTrue(cloth.getCount()==1 && BuiltInRegistries.ITEM.getKey(cloth.getItem()).toString().equals("immersiveengineering:hemp_fabric"),"resume exactly once");
             manager.replaceRecipes(old);
             loom.tickServer();
-            h.assertTrue(loom.status().equals("lostlock") && loom.cycleTextileLock() && loom.textileLock().isEmpty(),"missing lock requires manual reset");
+            h.assertTrue(loom.status().equals("lostlock") && loom.cycleRecipeLock() && loom.recipeLock().isEmpty(),"missing lock requires manual reset");
         }finally{manager.replaceRecipes(old);}
         h.succeed();
     }
@@ -262,7 +265,7 @@ public final class TextileTests {
             supply(h,loom,new ItemStack(Items.WHITE_WOOL,2));
             loom.energyPort().receiveEnergy(120,false);
             loom.tickServer();
-            h.assertTrue(loom.needsTextileChoice() && loom.status().equals("ambiguous") && loom.energyPort().getEnergyStored()==120,"no premature subset consumption");
+            h.assertTrue(loom.needsRecipeChoice() && loom.status().equals("ambiguous") && loom.energyPort().getEnergyStored()==120,"no premature subset consumption");
             supply(h,loom,new ItemStack(Items.STRING,2));
             loom.tickServer();
             h.assertTrue(loom.activeRecipe().equals(full.value()),"additional ingredient disambiguates");
@@ -280,10 +283,10 @@ public final class TextileTests {
         var level=h.getLevel();
         var spin=form(h,IAMultiblocks.SPINNER,2);
         var loom=form(h,IAMultiblocks.LOOM,new BlockPos(8,1,3));
-        for(int i=0;i<spin.reactions().size() && !spin.textileLock().equals("immersive_aeronautics:spinning/polyethylene_yarn");i++)
-            h.assertTrue(spin.cycleTextileLock(),"select molten PE");
-        h.assertTrue(spin.textileLock().equals("immersive_aeronautics:spinning/polyethylene_yarn")
-                && loom.cycleTextileLock(),"lock both lines");
+        for(int i=0;i<spin.reactions().size() && !spin.recipeLock().equals("immersive_aeronautics:spinning/polyethylene_yarn");i++)
+            h.assertTrue(spin.cycleRecipeLock(),"select molten PE");
+        h.assertTrue(spin.recipeLock().equals("immersive_aeronautics:spinning/polyethylene_yarn")
+                && loom.cycleRecipeLock(),"lock both lines");
         var pipePos=h.absolutePos(new BlockPos(1,1,4));
         var pipe=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("immersiveengineering:fluid_pipe"));
         level.setBlockAndUpdate(pipePos,pipe.defaultBlockState());
@@ -354,7 +357,7 @@ public final class TextileTests {
             }
         }finally{buf.release();}
         var loom=form(h,IAMultiblocks.LOOM,2);
-        loom.cycleTextileLock();
+        loom.cycleRecipeLock();
         supply(h,loom,new ItemStack(IAContent.POLYETHYLENE_YARN.get(),3));
         supply(h,loom,new ItemStack(IAContent.GLASS_FIBER.get()));
         supply(h,loom,new ItemStack(IAContent.WIRE_AEROSPACE_ALLOY.get()));

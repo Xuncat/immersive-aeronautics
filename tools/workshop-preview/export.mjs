@@ -11,7 +11,7 @@ const code=['render.js','parts.js','compare/layout.js'].map(read).join('\n');
 const models=runInNewContext(code+`
   [false,true].flatMap(current=>studies.map((_,i)=>({
     ...makeModel(i,current?fittings(true,true):undefined),current
-  })))`);
+  }))).concat([6,7,8].map(i=>({...makeModel(i,fittings(true,true)),current:true})))`);
 const output=new URL('../../src/main/resources/',here);
 const check=process.argv.includes('--check');
 function emit(name,bytes,compressed=false){
@@ -147,7 +147,9 @@ function fittingsData(model,plan){
     used.add([x,y,z].join());
     const outside=plan.layers[y][z+(dir==='F')-(dir==='B')]?.[x+(dir==='R')-(dir==='L')];
     assert(!outside||outside==='.',plan.name+' blocked '+face);
-    const role=type?kind.toLowerCase():dir==='B'?(colour==='blue'?'coolant':'return'):(colour==='blue'?'input':'output');
+    const role=model.slug.startsWith('settler') && dir==='B' && x===0 ? 'water'
+        :model.slug==='breeder' && kind==='FLUID' ? 'input'
+        :type?kind.toLowerCase():dir==='B'?(colour==='blue'?'coolant':'return'):(colour==='blue'?'input':'output');
     return {x,y,z,kind,role,face};
   });
   for(const kind of ['REDSTONE','ENERGY'])assert.equal(ports.filter(p=>p.kind===kind).length,1);
@@ -213,6 +215,8 @@ function checkSurfaces(model){
 const bodies={},meshes={},ports={};
 for(const model of models){
   const id=(model.current?'workshop_layout_':'workshop_')+model.slug.replaceAll('-','_');
+  // Applies to saved formations and preview meshes too. Keep round dials off machine housings.
+  assert(!model.faces.some(f=>f.mat==='dial'||/(dial|needle)$/i.test(f.group)),id+' external dial');
   checkSockets(model);
   checkSurfaces(model);
   const {boxes,layers}=collision(model);
@@ -227,6 +231,20 @@ for(const model of models){
       const lip=col===0?0:model.width-10;
       assert(!boxes.some(([x,y,z,u,v,w])=>x<lip+10&&u>lip&&y<26&&v>17&&z<Z+12&&w>Z+4),
         id+' flange enters the conveyor opening at '+[col,1,row]);
+    }
+  }
+  if(model.current&&model.slug.startsWith('reactor-')){
+    const occupied=(x,y,z)=>boxes.some(([a,b,c,A,B,C])=>a<=x&&x<A&&b<=y&&y<B&&c<=z&&z<C);
+    for(let x=0;x<12;x++)for(let y=17;y<26;y++){
+      const inset=x>=10?1:0;
+      for(let z=4+inset;z<12-inset;z++)
+        assert(!occupied(x,y,z)&&!occupied(63-x,y,z),'blocked belt '+[x,y,z]);
+    }
+    for(let y=19;y<=24;y++){
+      // Follow each rectangular passage to the round bottom rim.
+      for(let x=13;x<=22;x++)assert(occupied(x,y,13),'feed '+[x,y]);
+      for(let x=35;x<=50;x++)assert(occupied(x,y,13),'discharge '+[x,y]);
+      for(let z=13;z<=20;z++)assert(occupied(35,y,z),'return '+[y,z]);
     }
   }
   if(model.current)ports[id]=fittingsData(model,plan);

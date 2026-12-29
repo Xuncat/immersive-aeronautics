@@ -1,0 +1,25 @@
+{
+  "type": "immersiveengineering:arc_furnace",
+  "input": {
+    "type": "immersive_aeronautics:magnet_metal"
+  },
+  "additives": [
+    {
+      "basePredicate": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 2
+    },
+    {
+      "item": "immersive_aeronautics:borax"
+    }
+  ],
+  "energy": 102400,
+  "time": 200,
+  "results": [
+    {
+      "id": "immersive_aeronautics:ingot_ndfeb",
+      "count": 3
+    }
+  ]
+}

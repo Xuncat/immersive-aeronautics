@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "immersive_aeronautics:block/germplasm_crate",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "immersive_aeronautics:block/germplasm_crate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "immersive_aeronautics:block/germplasm_crate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "immersive_aeronautics:block/germplasm_crate",
+      "y": 270
+    }
+  }
+}

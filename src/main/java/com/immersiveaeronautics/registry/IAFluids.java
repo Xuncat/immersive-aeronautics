@@ -45,6 +45,10 @@ public final class IAFluids {
 		add("argon", true, 0xFFD6B0E8);
 		add("carbon_monoxide", true, 0xFFB6B8AC);
 		add("methanol", false, 0xFFDFEFE8);
+        add("battery_electrolyte", false, 0xFFBBC7AF);
+        add("phosphoric_acid", false, 0xFFE1D5AA);
+        add("extractant", false, 0xFFE9983E);
+        add("rare_earth_solution", false, 0xFF63BBB0);
 		add("ammonia", true, 0xFFD7E7A0);
 		add("compound_refrigerant", true, 0xFF67DED5);
 		add("dimethylamine", true, 0xFFE6D7A9);

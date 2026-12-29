@@ -209,7 +209,7 @@ public final class ConstructionTests {
             h.assertTrue(template.getStructure(h.getLevel()).stream().noneMatch(s->s.pos().equals(pair.getKey().relative(port.face()))),"pipe has room");
             marked++;
         }
-        h.assertTrue(marked==10,"seven industrial and three vehicle inlets");
+        h.assertTrue(marked==14,"eleven industrial and three vehicle inlets");
         h.succeed();
     }
 

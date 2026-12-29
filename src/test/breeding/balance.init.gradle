@@ -1,0 +1,9 @@
+// ./gradlew gateTests -I src/test/breeding/balance.init.gradle
+// Only add the sampling harness to this verification run.
+beforeProject { project ->
+    project.afterEvaluate {
+        if (project.extensions.findByName('neoForge') != null) {
+            project.sourceSets.main.java.srcDir('src/test/breeding/java')
+        }
+    }
+}

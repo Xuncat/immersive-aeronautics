@@ -58,7 +58,7 @@ public final class FluidWorldTests {
             var restored=PortableBucket.exchange(level,pos,empty);
             h.assertTrue(ItemStack.isSameItemSameComponents(original,restored) && level.isEmptyBlock(pos),"round trip "+entry.path());
         }
-        h.assertTrue(liquids==10 && gases==13,"expected material count");h.succeed();
+        h.assertTrue(liquids==14 && gases==13,"expected material count");h.succeed();
     }
 
     @GameTest(template="empty")

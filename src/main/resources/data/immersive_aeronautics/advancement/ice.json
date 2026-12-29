@@ -1,0 +1,30 @@
+{
+  "parent": "immersive_aeronautics:footprint",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:water_ice"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.ice.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.ice.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "immersive_aeronautics:water_ice"
+          }
+        ]
+      }
+    }
+  }
+}

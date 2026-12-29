@@ -1,1 +1,6 @@
-{}
+{
+  "frame": {
+    "type": "crafting",
+    "recipe": "immersive_aeronautics:crafting/aviation_frame"
+  }
+}

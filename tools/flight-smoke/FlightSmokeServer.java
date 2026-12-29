@@ -31,6 +31,7 @@ public final class FlightSmokeServer {
     private static boolean launched,returned;
     private static final BlockPos BASE=new BlockPos(1200,192,1200);
     private static int held;
+    private static BlockPos expectedHome=BASE.offset(3,13,5);
 
     @SubscribeEvent public static void holdApproach(ServerTickEvent.Pre event) throws ReflectiveOperationException {
         if(!Boolean.getBoolean("ia.cabinWaitSmoke") || pilot==null
@@ -98,6 +99,37 @@ public final class FlightSmokeServer {
             ship=seat.machine();
             require(ship.inputTank(0).getFluidAmount()==26000 && ship.inputTank(1).getFluidAmount()==26000,
                     "Moon landing charged only the outbound leg");
+            var level=pilot.serverLevel();
+            var template=IAMultiblocks.SPACECRAFT;
+            var master=ship.getBlockPos();
+            var pad=BASE.offset(template.getMasterFromOriginOffset());
+            var projected=LunarRoutes.project(pilot.server.overworld().dimensionType(),level.dimensionType(),pad);
+            require(master.atY(0).distManhattan(projected.atY(0))<=32,"scaled lunar landing at "+master);
+            var fuel=ship.inputTank(1).drain(26000,EXECUTE);
+            var oxidizer=ship.inputTank(0).drain(26000,EXECUTE);
+            pilot.stopRiding();
+            ship.setRunning(false);
+            require(!IAMultiblocks.disassemble(level,master),"occupied cabin protected");
+            pilot.teleportTo(master.getX()+9.5,master.getY()+2,master.getZ()+0.5);
+            require(IAMultiblocks.disassemble(level,master),"dismantled empty lunar ship");
+            var trigger=master.subtract(template.getMasterFromOriginOffset()).offset(template.getTriggerOffset());
+            require(template.createStructure(level,trigger,Direction.SOUTH,pilot),"reassembled on the Moon");
+            ship=(MachineBlockEntity)level.getBlockEntity(master);
+            require(ship.getPersistentData().getLong("EarthHome")==pad.asLong(),"exact Earth pad recovered");
+            if(Boolean.getBoolean("ia.cabinFallbackSmoke")) {
+                // Simulate a legacy save which already lost its pad. Provide a clear deck above the old boosters.
+                ship.getPersistentData().remove("EarthHome");
+                var earth=pilot.server.overworld();
+                var deck=LunarRoutes.project(level.dimensionType(),earth.dimensionType(),master).atY(228);
+                for(var at:BlockPos.betweenClosed(deck.offset(-6,0,-6),deck.offset(6,0,6)))
+                    earth.setBlock(at,Blocks.SMOOTH_STONE.defaultBlockState(),Block.UPDATE_CLIENTS);
+                expectedHome=deck.above(1+template.getMasterFromOriginOffset().getY());
+                require(!expectedHome.equals(pad),"expect scaled fallback pad "+expectedHome);
+            }
+            require(ship.inputTank(0).fill(oxidizer,EXECUTE)==26000 && ship.inputTank(1).fill(fuel,EXECUTE)==26000,
+                    "reloaded the same reserves");
+            ship.setRunning(true);
+            require(ship.seat(pilot),"pilot seated after reassembly");
             returnAt=ticks+60;
         }
         if(returnAt>0 && ticks==returnAt-20) {
@@ -111,7 +143,7 @@ public final class FlightSmokeServer {
         }
         if(returnAt>0 && ticks==returnAt) require(returned=FlightEntity.depart(ship,pilot,FlightEntity.HOME),"Moon return accepted");
         if(!finished && returned && ticks>returnAt+200 && pilot.level().dimension()==Level.OVERWORLD && !pilot.isPassenger()) {
-            var machine=(MachineBlockEntity)pilot.level().getBlockEntity(BASE.offset(3,13,5));
+            var machine=(MachineBlockEntity)pilot.level().getBlockEntity(expectedHome);
             require(machine!=null && machine.inputTank(0).getFluidAmount()==2000
                     && machine.inputTank(1).getFluidAmount()==2000,"round trip restored hull and charged each leg");
             finished=true;

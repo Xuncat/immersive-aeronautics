@@ -29,7 +29,10 @@ public final class MachineRenderer implements BlockEntityRenderer<MachineBlockEn
     @Override
     public AABB getRenderBoundingBox(MachineBlockEntity machine) {
         if (!machine.isFormed()) return new AABB(machine.getBlockPos());
-        if (machine.kind() != MachineKind.SPACECRAFT) return new AABB(machine.getBlockPos()).inflate(3);
+        if (machine.kind() != MachineKind.SPACECRAFT) {
+            int radius = machine.kind()==MachineKind.SETTLER ? 4 : 3;
+            return new AABB(machine.getBlockPos()).inflate(radius,3,radius);
+        }
         int radiusY = SpacecraftMultiblock.layout(machine) == SpacecraftMultiblock.Layout.CARGO ? 19 : 15;
         return new AABB(machine.getBlockPos()).inflate(6,radiusY,6);
     }
@@ -47,7 +50,7 @@ public final class MachineRenderer implements BlockEntityRenderer<MachineBlockEn
         BlockPos pivot = template instanceof SpacecraftMultiblock v ? v.pivot(layout) : template.getMasterFromOriginOffset();
         int height = template==IAMultiblocks.BOOSTER && layout!=SpacecraftMultiblock.Layout.PAIRED
                 ? 8 : template == IAMultiblocks.SPACECRAFT && layout != SpacecraftMultiblock.Layout.CARGO
-                ? 28 : template.getSize(machine.getLevel()).getY();
+                ? 28 : template.getSize(template==IAMultiblocks.LEGACY_SETTLER ? null : machine.getLevel()).getY();
         BlockPos cap = machine.getBlockPos().above(height - pivot.getY());
         int exterior = LevelRenderer.getLightColor(machine.getLevel(), cap);
         int lit = LightTexture.pack(Math.max(7,LightTexture.block(exterior)),LightTexture.sky(exterior));
@@ -63,7 +66,9 @@ public final class MachineRenderer implements BlockEntityRenderer<MachineBlockEn
         else IndustrialGeometry.draw(template,pose,buffers,lit,overlay,machine.powered(),
                 machine.reactorOutlet(),
                 machine.driveTicks(partialTick), textile(machine),
-                machine.duration()==0?0:machine.workTicks(partialTick)/machine.duration());
+                machine.duration()==0?0:machine.workTicks(partialTick)/machine.duration(),
+                machine.settler()!=null ? !machine.settler().charge(machine).isEmpty()
+                        : machine.kind()==MachineKind.BREEDER && !machine.inputTank(0).isEmpty());
         pose.popPose();
     }
 

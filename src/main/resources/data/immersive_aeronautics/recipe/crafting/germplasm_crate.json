@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    " C ",
+    "WLW"
+  ],
+  "key": {
+    "C": {
+      "type": "neoforge:components",
+      "items": "immersiveengineering:reinforced_crate",
+      "components": {},
+      "strict": true
+    },
+    "W": {
+      "item": "immersiveengineering:treated_wood_horizontal"
+    },
+    "L": {
+      "item": "immersiveengineering:light_engineering"
+    },
+    "I": {
+      "item": "immersive_aeronautics:germplasm_index"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:germplasm_crate"
+  }
+}

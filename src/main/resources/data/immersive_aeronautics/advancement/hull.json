@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:frame",
+  "display": {
+    "icon": {
+      "id": "immersive_aeronautics:aviation_rs_engineering"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.hull.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.hull.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

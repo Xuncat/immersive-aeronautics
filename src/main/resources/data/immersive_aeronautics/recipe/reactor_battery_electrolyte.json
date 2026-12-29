@@ -1,0 +1,36 @@
+{
+  "type": "immersive_aeronautics:factory",
+  "machine": "reactor",
+  "lining": "ptfe",
+  "catalyst": { "item": "immersive_aeronautics:battery_separator" },
+  "inputs": [
+    {
+      "fluid": "immersivetechnology:sulfuric_acid",
+      "amount": 250
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 750
+    }
+  ],
+  "results": [
+    {
+      "fluid": "immersive_aeronautics:battery_electrolyte",
+      "amount": 1000
+    }
+  ],
+  "time": 40,
+  "energy": 128,
+  "neoforge:conditions": [
+    {
+      "type": "immersive_aeronautics:recipe_requirements",
+      "recipe": "immersive_aeronautics:reactor_battery_electrolyte",
+      "materials": [
+        {
+          "kind": "fluid",
+          "value": "immersivetechnology:sulfuric_acid"
+        }
+      ]
+    }
+  ]
+}

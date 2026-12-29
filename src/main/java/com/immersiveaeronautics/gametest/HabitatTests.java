@@ -1,11 +1,24 @@
 package com.immersiveaeronautics.gametest;
 
+import blusunrize.immersiveengineering.api.IEProperties;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
+import blusunrize.immersiveengineering.api.wires.GlobalWireNetwork;
+import blusunrize.immersiveengineering.api.wires.WireType;
+import blusunrize.immersiveengineering.common.blocks.metal.ConveyorBeltBlockEntity;
+import blusunrize.immersiveengineering.common.blocks.metal.ConveyorBlock;
+import blusunrize.immersiveengineering.common.blocks.metal.FeedthroughBlockEntity;
+import blusunrize.immersiveengineering.common.blocks.metal.FluidPipeBlockEntity;
+import blusunrize.immersiveengineering.common.blocks.metal.conveyors.BasicConveyor;
+import blusunrize.immersiveengineering.common.blocks.multiblocks.FeedthroughMultiblock;
+import blusunrize.immersiveengineering.common.register.IEBlocks;
 import com.immersiveaeronautics.IAConfig;
 import com.immersiveaeronautics.ImmersiveAeronautics;
 import com.immersiveaeronautics.fluid.TemperatureTier;
 import com.immersiveaeronautics.habitat.BlowerBlock;
 import com.immersiveaeronautics.habitat.BlowerBlockEntity;
 import com.immersiveaeronautics.habitat.HabitatAir;
+import com.immersiveaeronautics.habitat.AirlockDoorEntity;
 import com.immersiveaeronautics.item.OxygenTankItem;
 import com.immersiveaeronautics.machine.MachineKind;
 import com.immersiveaeronautics.registry.IAContent;
@@ -31,6 +44,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.energy.IEnergyStorage;
@@ -88,6 +102,177 @@ public final class HabitatTests {
     private static void pipe(GameTestHelper h, BlockPos pos) {
         var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("immersiveengineering:fluid_pipe"));
         h.getLevel().setBlockAndUpdate(pos, block.defaultBlockState());
+    }
+
+    private static void cover(GameTestHelper h, BlockPos pos, boolean remove) {
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setShiftKeyDown(remove);
+        var held = remove ? ItemStack.EMPTY : new ItemStack(IAContent.CABIN_WALL.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, held);
+        var part = h.getLevel().getBlockEntity(pos);
+        var action = part instanceof FluidPipeBlockEntity pipe
+                ? pipe.interact(Direction.NORTH, player, InteractionHand.MAIN_HAND, held, .5f, .5f, .5f)
+                : ((ConveyorBeltBlockEntity<?>)part).interact(Direction.NORTH, player, InteractionHand.MAIN_HAND, held, .5f, .5f, .5f);
+        h.assertTrue(action.consumesAction() && held.isEmpty(), "IE installs one wall or removes it empty-handed");
+    }
+
+    private static void checkRemoval(GameTestHelper h, BlockPos c, BlockPos wall) {
+        var air = HabitatAir.get(h.getLevel());
+        h.assertTrue(air.oxygenAt(c) == 10, "sleeve seals the room during transport");
+        cover(h, wall, true);
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(air.oxygenAt(c) < 10, "removing a cover vents the cached room");
+            cover(h, wall, false);
+            h.runAfterDelay(15, () -> {
+                h.assertTrue(air.oxygenAt(c) == 10, "replacing the sleeve seals the room again");
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template="empty")
+    public static void sealedPipeFeedsTank(GameTestHelper h) {
+        var c = start(h);
+        var wall = c.south();
+        enclose(h, List.of(c));
+        install(h, c.west(), Direction.EAST, 100, 2000);
+        var tank = smallTank(h, wall.south());
+        pipe(h, wall);
+        cover(h, wall, false);
+        h.runAfterDelay(12, () -> {
+            var port = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, wall, Direction.NORTH);
+            h.assertTrue(port != null && port.fill(oxygen(50), EXECUTE) == 50
+                    && tank.getFluidInTank(0).getAmount() == 50, "covered IE pipe delivers fluid through the wall");
+            checkRemoval(h, c, wall);
+        });
+    }
+
+    @GameTest(template="empty", timeoutTicks=130)
+    public static void sealedBeltPassesOnlyItems(GameTestHelper h) {
+        var level = h.getLevel();
+        var c = start(h);
+        var wall = c.south(2);
+        enclose(h, List.of(c, c.south()));
+        install(h, c.west(), Direction.EAST, 100, 2000);
+        var belt = IEBlocks.MetalDevices.CONVEYORS.get(BasicConveyor.TYPE).defaultBlockState()
+                .setValue(ConveyorBlock.FACING, Direction.SOUTH);
+        for (int i = -1; i <= 1; i++) level.setBlockAndUpdate(wall.south(i), belt);
+        cover(h, wall, false);
+        var item = new ItemEntity(level, wall.getX()+.5, wall.getY()+.2, wall.getZ()-.75, new ItemStack(Items.IRON_INGOT));
+        item.setDeltaMovement(0, 0, 0);
+        level.addFreshEntity(item);
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.assertTrue(Block.isShapeFullBlock(belt.getCollisionShape(level, wall, CollisionContext.of(player)))
+                && !Block.isShapeFullBlock(belt.getCollisionShape(level, wall, CollisionContext.of(item))),
+                "only dropped items fit through the rubber curtain");
+        h.runAfterDelay(36, () -> {
+            h.assertTrue(item.getZ() > wall.getZ()+1, "ingot crossed the sealed belt");
+            checkRemoval(h, c, wall);
+        });
+    }
+
+    private static void feedthrough(GameTestHelper h, Block core, int expected) {
+        var level = h.getLevel();
+        var c = start(h);
+        var wall = c.south(2);
+        var inside = c.west().south();
+        var outside = wall.south().east(2);
+        enclose(h, List.of(c, c.south(), inside));
+        var fan = install(h, c.west(), Direction.EAST, 100, 0);
+        level.setBlockAndUpdate(wall, core.defaultBlockState());
+        var connector = IEBlocks.Connectors.getEnergyConnector("LV", false).defaultBlockState();
+        level.setBlockAndUpdate(outside.north(), Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(outside, connector.setValue(IEProperties.FACING_ALL, Direction.NORTH));
+        level.setBlockAndUpdate(inside, connector.setValue(IEProperties.FACING_ALL, Direction.NORTH));
+        level.setBlockAndUpdate(wall.north(), connector.setValue(IEProperties.FACING_ALL, Direction.SOUTH));
+        level.setBlockAndUpdate(wall.south(), connector.setValue(IEProperties.FACING_ALL, Direction.NORTH));
+        h.runAfterDelay(4, () -> {
+            h.assertTrue(FeedthroughMultiblock.instance.createStructure(level, wall.north(), Direction.SOUTH,
+                    h.makeMockPlayer(GameType.SURVIVAL)), "form IE LV feedthrough");
+            var middle = (FeedthroughBlockEntity)level.getBlockEntity(wall);
+            h.assertTrue(middle.offset == 0 && middle.stateForMiddle.is(core), "IE retains the original wall");
+            // Allow IE to register the newly formed multiblock in its wire network first.
+            h.runAfterDelay(5, () -> {
+                var net = GlobalWireNetwork.getNetwork(level);
+                net.addConnection(new Connection(WireType.COPPER, middle.getPositivePoint(), new ConnectionPoint(outside, 0), net));
+                net.addConnection(new Connection(WireType.COPPER, middle.getNegativePoint(), new ConnectionPoint(inside, 0), net));
+                h.assertTrue(net.getLocalNet(inside) == net.getLocalNet(outside), "same LV network across wall");
+                var source = level.getCapability(Capabilities.EnergyStorage.BLOCK, outside, Direction.NORTH);
+                h.assertTrue(source != null, "outside LV input");
+                for (int i = 1; i <= 8; i++) h.runAfterDelay(i, () -> source.receiveEnergy(256, false));
+                h.runAfterDelay(25, () -> {
+                    h.assertTrue(fan.power.getEnergyStored() > 0, "power reaches fan via both wires and feedthrough, source buffer " + source.getEnergyStored());
+                    h.assertTrue(HabitatAir.get(level).oxygenAt(c) == expected, "only the airtight center stops air");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template="empty")
+    public static void sealedElectricalFeedthrough(GameTestHelper h) {
+        feedthrough(h, IAContent.CABIN_WALL.get(), 10);
+    }
+
+    @GameTest(template="empty")
+    public static void stoneElectricalFeedthroughLeaks(GameTestHelper h) {
+        feedthrough(h, Blocks.STONE, 0);
+    }
+
+    @GameTest(template="empty")
+    public static void machineNeedsBothPressureAndOxygen(GameTestHelper h) {
+        var level = h.getLevel();
+        var c = start(h);
+        var part = c.south();
+        enclose(h, List.of(c, part));
+        level.setBlockAndUpdate(part, Blocks.IRON_BLOCK.defaultBlockState());
+        var fan = install(h, c.west(), Direction.EAST, 10, 2000);
+        h.runAfterDelay(10, () -> {
+            h.assertTrue(HabitatAir.hasSealedOxygen(level, part) && HabitatAir.get(level).oxygenAt(part) == 0,
+                    "permeable machinery belongs to the oxygenated room without storing gas");
+            fan.hammer(h);
+            h.runAfterDelay(10, () -> {
+                h.assertTrue(!HabitatAir.hasSealedOxygen(level, part) && fan.buffer() == 10,
+                        "recovering the last oxygen stops machinery in an intact room");
+                fan.hammer(h);
+                h.runAfterDelay(10, () -> {
+                    h.assertTrue(HabitatAir.hasSealedOxygen(level, part), "restoring oxygen permits a restart");
+                    level.setBlockAndUpdate(c.above(), Blocks.AIR.defaultBlockState());
+                    h.assertTrue(!HabitatAir.hasSealedOxygen(level, part) && HabitatAir.get(level).oxygenAt(c) > 0,
+                            "a breach stops machinery before the residual oxygen dissipates");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template="empty")
+    public static void outdoorDieselStillWorksOffMoon(GameTestHelper h) {
+        var fuel = new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse("immersiveengineering:biodiesel")), 1000);
+        var generator = FluidWorldTests.formIE(h, "diesel_generator", fuel);
+        var load = install(h, generator.masterPos().offset(0, 1, 2), Direction.WEST, 0, 0);
+        h.assertTrue(generator.port().fill(fuel, EXECUTE) == 1000, "fuel IE diesel generator");
+        h.runAfterDelay(15, () -> {
+            h.assertTrue(load.power.getEnergyStored() > 0 && generator.port().getFluidInTank(0).getAmount() < 1000,
+                    "off the Moon an outdoor diesel engine delivers FE and uses fuel");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="empty")
+    public static void portableGeneratorDrivesBlower(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = start(h);
+        var load = install(h, pos.south(), Direction.WEST, 0, 0);
+        level.setBlockAndUpdate(pos, IAContent.MAGNET_GENERATOR.get().defaultBlockState());
+        var fuel = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.UP);
+        var oil = new FluidStack(IAFluids.get("immersiveengineering:plantoil"), 4);
+        h.assertTrue(fuel.fill(oil, EXECUTE) == 4, "four mB plant oil");
+        h.runAfterDelay(10, () -> {
+            h.assertTrue(load.power.getEnergyStored() == 3072 && fuel.getFluidInTank(0).isEmpty(),
+                    "rear output delivers the entire plant oil budget to the blower");
+            h.succeed();
+        });
     }
 
     private static void tankRoundTrip(GameTestHelper h, boolean large, int pipes) {
@@ -478,35 +663,61 @@ public final class HabitatTests {
     @GameTest(template="empty")
     public static void airlockPassagePowerAndLoot(GameTestHelper h) {
         var level = h.getLevel();
-        var pos = start(h);
         var door = IAContent.AIRLOCK_DOOR.get();
         var player = h.makeMockPlayer(GameType.SURVIVAL);
         var pick = new ItemStack(Items.IRON_PICKAXE);
+        int duration = AirlockDoorEntity.DURATION;
         for (var facing : Direction.Plane.HORIZONTAL) {
+            var pos = start(h).relative(facing, 2);
             placeDoor(h, pos, door, facing);
+            var motion = (AirlockDoorEntity) level.getBlockEntity(pos);
             var passage = new AABB(pos).deflate(0.2, 0, 0.2).expandTowards(0, 0.8, 0)
                     .expandTowards(facing.getStepX(), 0, facing.getStepZ())
                     .expandTowards(-facing.getStepX(), 0, -facing.getStepZ());
+            var signal = pos.above().relative(facing.getClockWise());
             h.assertTrue(!level.noCollision(player, passage), "closed panel stops passage");
             useDoor(h, pos.above());
-            h.assertTrue(level.noCollision(player, passage), "player fits through both halves facing " + facing);
-            useDoor(h, pos);
-            h.assertTrue(!level.getBlockState(pos.above()).getValue(DoorBlock.OPEN), "lower rail closes upper half");
-            var signal = pos.above().relative(facing.getClockWise());
-            level.setBlockAndUpdate(signal, Blocks.REDSTONE_BLOCK.defaultBlockState());
-            useDoor(h, pos);
-            h.assertTrue(level.noCollision(player, passage) && level.getBlockState(pos).getValue(DoorBlock.POWERED),
-                    "power at the top holds the whole passage open");
-            level.removeBlock(signal, false);
-            h.assertTrue(!level.getBlockState(pos).getValue(DoorBlock.OPEN), "power loss closes the door");
-            var drops = Block.getDrops(level.getBlockState(pos), level, pos, null, player, pick);
-            h.assertTrue(drops.size() == 1 && drops.getFirst().is(door.asItem()) && drops.getFirst().getCount() == 1
-                    && Block.getDrops(level.getBlockState(pos.above()), level, pos.above(), null, player, pick).isEmpty(),
-                    "only lower half drops one item");
-            level.removeBlock(pos, false);
-            h.assertTrue(level.isEmptyBlock(pos.above()), "removing the lower half clears the frame");
+            h.assertTrue(motion.step() == 0 && !level.noCollision(player, passage), "lock releases before movement");
+            h.runAfterDelay(9, () -> {
+                for (var half : List.of(pos, pos.above())) {
+                    var center = half.getCenter();
+                    var gap = center.relative(facing.getCounterClockWise(), .22);
+                    var leaf = center.relative(facing.getClockWise(), .22);
+                    h.assertTrue(level.noCollision(player, AABB.ofSize(gap,.08,.1,.08))
+                            && !level.noCollision(player, AABB.ofSize(leaf,.08,.1,.08)),
+                            "both halves slide to the same side facing " + facing);
+                }
+            });
+            h.runAfterDelay(duration+1, () -> {
+                h.assertTrue(level.noCollision(player, passage), "player fits through both halves facing " + facing);
+                useDoor(h, pos);
+                h.assertTrue(!level.getBlockState(pos.above()).getValue(DoorBlock.OPEN), "lower rail closes upper half");
+            });
+            h.runAfterDelay(duration+9, () -> {
+                int before = motion.step();
+                h.assertTrue(before > 0 && before < duration && !level.noCollision(player, passage), "closing panel has collision");
+                level.setBlockAndUpdate(signal, Blocks.REDSTONE_BLOCK.defaultBlockState());
+                h.assertTrue(motion.step() == before, "power reverses a moving door without a jump");
+                useDoor(h, pos);
+            });
+            h.runAfterDelay(2*duration+10, () -> {
+                h.assertTrue(level.noCollision(player, passage) && level.getBlockState(pos).getValue(DoorBlock.POWERED),
+                        "power at the top holds the whole passage open");
+                level.removeBlock(signal, false);
+                h.assertTrue(!level.getBlockState(pos).getValue(DoorBlock.OPEN), "power loss closes the door");
+            });
+            h.runAfterDelay(3*duration+11, () -> {
+                h.assertTrue(motion.step()==0 && !level.noCollision(player, passage), "the panel reseals the opening");
+                var drops = Block.getDrops(level.getBlockState(pos), level, pos, motion, player, pick);
+                h.assertTrue(drops.size() == 1 && drops.getFirst().is(door.asItem()) && drops.getFirst().getCount() == 1
+                        && Block.getDrops(level.getBlockState(pos.above()), level, pos.above(), null, player, pick).isEmpty(),
+                        "only lower half drops one item");
+                level.removeBlock(pos, false);
+                h.assertTrue(level.isEmptyBlock(pos.above()) && level.getBlockEntity(pos)==null,
+                        "removing the lower half clears the frame and mechanism");
+            });
         }
-        h.succeed();
+        h.runAfterDelay(3*duration+12, h::succeed);
     }
 
     @GameTest(template="empty")

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GPG"
+  ],
+  "key": {
+    "G": {
+      "item": "immersive_aeronautics:glass_fiber"
+    },
+    "P": {
+      "item": "immersive_aeronautics:plate_engineering_plastic"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:battery_separator",
+    "count": 2
+  }
+}

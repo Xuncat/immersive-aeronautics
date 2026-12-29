@@ -3,6 +3,16 @@
   "minVersion": "0.8",
   "package": "com.immersiveaeronautics.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["LunarWaterMixin", "HabitatBlockMixin"],
+  "mixins": [
+    "ClocheHarvestMixin", "FieldCropMixin", "PlantingMixin", "CaneGrowthMixin", "HempFertilizerMixin",
+    "OakGrowthMixin", "OakCanopyMixin", "VineGrowthMixin", "VinePickingMixin",
+    "LunarClockMixin", "LunarSkyMixin", "LunarCollectorMixin", "LunarReflectorMixin",
+    "LunarWaterMixin", "LunarDieselMixin", "LunarPortableMixin", "HabitatBlockMixin",
+    "HullCoverMixin", "HullConveyorMixin", "HullDataMixin", "HullBeltPlacementMixin",
+    "MineralVeinMixin", "ExcavatorHandlerMixin", "ExcavatorLogicMixin",
+    "CrushingAssayMixin", "ArcAssayMixin",
+    "SampleDrillMixin", "CoresampleItemMixin"
+  ],
+  "client": ["HullPipeModelMixin", "HullBasicModelMixin", "HullVerticalModelMixin"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -1,0 +1,13 @@
+{
+  "type": "immersiveengineering:turn_and_copy",
+  "category": "redstone",
+  "copyNBT": [4],
+  "pattern": [" E ", "PGP", " M "],
+  "key": {
+    "E": {"item": "immersiveengineering:component_electronic_adv"},
+    "P": {"item": "immersive_aeronautics:plate_aerospace_alloy"},
+    "G": {"item": "immersivepetroleum:gas_generator"},
+    "M": {"item": "immersive_aeronautics:high_performance_motor"}
+  },
+  "result": {"id": "immersive_aeronautics:magnet_generator"}
+}

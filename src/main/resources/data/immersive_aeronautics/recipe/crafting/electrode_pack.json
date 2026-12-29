@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "LFL"
+  ],
+  "key": {
+    "C": {
+      "item": "immersiveengineering:wire_copper"
+    },
+    "L": {
+      "item": "immersive_aeronautics:lead_grid"
+    },
+    "F": {
+      "item": "immersive_aeronautics:battery_separator"
+    }
+  },
+  "result": {
+    "id": "immersive_aeronautics:electrode_pack",
+    "count": 1
+  }
+}

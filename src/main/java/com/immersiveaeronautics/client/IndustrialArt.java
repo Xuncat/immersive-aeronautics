@@ -26,10 +26,17 @@ final class IndustrialArt {
             for(int x=6;x<w-6;x+=48)
                 g.blit(REFINERY,x,y,54,6,Math.min(48,w-6-x),rows);
         }
-        g.blit(REFINERY,0,0,0,0,w-8,6);
+        // The settler panel extends past the 176 px refinery frame. Tile only plain rivets.
+        g.blit(REFINERY,0,0,0,0,Math.min(168,w-8),6);
+        for(int x=168;x<w-8;x+=48) g.blit(REFINERY,x,0,24,0,Math.min(48,w-8-x),6);
         g.blit(REFINERY,w-8,0,168,0,8,6);
         if(inventory) {
-            g.blit(REFINERY,0,bottom,0,72,176,94);
+            int shoulder=(w-176)/2;
+            if(shoulder>0) {
+                g.blit(REFINERY,0,bottom,shoulder,6,0f,6f,shoulder,-6,256,256);
+                g.blit(REFINERY,w-shoulder,bottom,shoulder,6,176f-shoulder,6f,shoulder,-6,256,256);
+            }
+            g.blit(REFINERY,shoulder,bottom,0,72,176,94);
         } else {
             // Mirror the top edge to close standalone panels without a wooden tray.
             g.blit(REFINERY,0,h-6,w-8,6,0f,6f,w-8,-6,256,256);

@@ -1,0 +1,98 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "west": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/lead_acid_cell"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true"
+          },
+          {
+            "down": "true"
+          },
+          {
+            "west": "true"
+          },
+          {
+            "east": "true"
+          },
+          {
+            "north": "true"
+          },
+          {
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/battery_bank"
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/battery_upright",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/battery_upright",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/battery_upright",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/battery_upright",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/battery_top",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false"
+      },
+      "apply": {
+        "model": "immersive_aeronautics:block/battery_foot",
+        "y": 0
+      }
+    }
+  ]
+}

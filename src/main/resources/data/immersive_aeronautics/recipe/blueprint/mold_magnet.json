@@ -1,0 +1,24 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "molds",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/steel"
+      },
+      "count": 3
+    },
+    {
+      "basePredicate": {
+        "item": "immersiveengineering:wirecoil_copper"
+      },
+      "count": 2
+    },
+    {
+      "item": "immersiveengineering:wirecutter"
+    }
+  ],
+  "result": {
+    "id": "immersive_aeronautics:mold_magnet"
+  }
+}

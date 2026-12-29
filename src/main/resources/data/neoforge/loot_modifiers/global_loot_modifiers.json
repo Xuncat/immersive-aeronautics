@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
-    "immersive_aeronautics:vanadium_from_uranium"
+    "immersive_aeronautics:vanadium_from_uranium",
+    "immersive_aeronautics:field_crops"
   ]
 }

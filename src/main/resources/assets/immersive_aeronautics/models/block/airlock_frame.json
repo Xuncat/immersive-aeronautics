@@ -1,29 +1,32 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "immersive_aeronautics:block/airlock_frame"
+    "particle": "#frame",
+    "frame": "immersive_aeronautics:block/airlock_frame"
   },
   "elements": [
     {
-      "from": [0, 0, 4], "to": [2, 16, 12],
+      "from": [0, 0, 4],
+      "to": [2, 16, 12],
       "faces": {
-        "north": { "texture": "#particle" },
-        "south": { "texture": "#particle" },
-        "west":  { "texture": "#particle", "cullface": "west" },
-        "east":  { "texture": "#particle" },
-        "up":    { "texture": "#particle", "cullface": "up" },
-        "down":  { "texture": "#particle", "cullface": "down" }
+        "north": { "texture": "#frame", "uv": [0, 0, 2, 16] },
+        "south": { "texture": "#frame", "uv": [0, 0, 2, 16] },
+        "east": { "texture": "#frame", "uv": [2, 0, 10, 16] },
+        "west": { "texture": "#frame", "uv": [2, 0, 10, 16] },
+        "up": { "texture": "#frame", "uv": [0, 0, 2, 8] },
+        "down": { "texture": "#frame", "uv": [0, 0, 2, 8] }
       }
     },
     {
-      "from": [14, 0, 4], "to": [16, 16, 12],
+      "from": [14, 0, 4],
+      "to": [16, 16, 12],
       "faces": {
-        "north": { "texture": "#particle" },
-        "south": { "texture": "#particle" },
-        "east":  { "texture": "#particle", "cullface": "east" },
-        "west":  { "texture": "#particle" },
-        "up":    { "texture": "#particle", "cullface": "up" },
-        "down":  { "texture": "#particle", "cullface": "down" }
+        "north": { "texture": "#frame", "uv": [14, 0, 16, 16] },
+        "south": { "texture": "#frame", "uv": [14, 0, 16, 16] },
+        "east": { "texture": "#frame", "uv": [2, 0, 10, 16] },
+        "west": { "texture": "#frame", "uv": [2, 0, 10, 16] },
+        "up": { "texture": "#frame", "uv": [14, 0, 16, 8] },
+        "down": { "texture": "#frame", "uv": [14, 0, 16, 8] }
       }
     }
   ]

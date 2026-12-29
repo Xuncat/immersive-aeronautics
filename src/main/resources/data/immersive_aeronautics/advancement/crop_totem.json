@@ -1,0 +1,23 @@
+{
+  "parent": "immersive_aeronautics:crop_golden_apple",
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.immersive_aeronautics.crop_totem.title"
+    },
+    "description": {
+      "translate": "advancements.immersive_aeronautics.crop_totem.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

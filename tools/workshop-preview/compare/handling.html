@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反应釜与育种槽 · 离线模型对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1800px;color:#212b30;background:#f3f3ee;font:15px system-ui,"Microsoft YaHei",sans-serif;padding:clamp(12px,3vw,40px)}
+header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between}
+h1{font-size:clamp(21px,2vw,30px);margin:0 12px 0 0;border-left:6px solid #aa4c22;padding-left:12px}
+button{color:inherit;background:none;border:1px solid #b8c1bf;border-radius:4px;cursor:pointer;padding:8px 13px;font:inherit}
+button:hover{border-color:#212b30}
+button[aria-pressed=true]{color:white;background:#293437;border-color:#293437}
+p{margin:14px 0 20px;line-height:1.7}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+figure{margin:0;position:relative;background:#e0e4e2;overflow:hidden}
+figcaption{position:absolute;top:12px;left:12px;pointer-events:none;font-weight:600;background:#fafaf7e8;padding:6px 12px}
+figure+figure figcaption{color:#a84921}
+canvas{display:block;width:100%;height:clamp(330px,58vh,920px);cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+footer{color:#506166;justify-content:space-between;font-size:14px}
+@media(max-width:780px){main{grid-template-columns:100%}canvas{height:39vh}button{padding:6px 10px}}
+</style>
+<header><h1>设备模型对照</h1><nav id="machines" aria-label="设备"></nav></header>
+<p id="note"></p>
+<nav id="views" aria-label="视角"></nav>
+<main>
+<figure><canvas></canvas><figcaption>改前</figcaption></figure>
+<figure><canvas></canvas><figcaption>改后</figcaption></figure>
+</main>
+<footer><span>拖动同步旋转 · 滚轮缩放 · Shift 拖动平移 · 双击复位</span><span>离线试样 · 流体、电力与红石接口使用示意材质</span></footer>
+<script src="../render.js"></script>
+<script src="../parts.js"></script>
+<script src="layout.js"></script>
+<script src="handling.js"></script>
+<script>
+const machines=document.querySelector('#machines'),views=document.querySelector('#views');
+const canvases=[...document.querySelectorAll('canvas')];
+let pair,frame,zoom,yaw,pitch,pan,origin,drag,request;
+function draw(quick=false){
+  cancelAnimationFrame(request);
+  request=requestAnimationFrame(()=>{
+    canvases.forEach((canvas,i)=>{
+      const dpr=quick ? .6 : Math.min(2,devicePixelRatio);
+      canvas.width=Math.round(canvas.clientWidth*dpr);
+      canvas.height=Math.round(canvas.clientHeight*dpr);
+      render(canvas,pair[i],yaw,pitch,zoom,false,quick,pan,.86,frame);
+    });
+  });
+}
+function position(angle,tilt,focus){
+  frame=focus?{faces:[{p:focus}]}:{faces:pair.flatMap(m=>m.faces)};
+  yaw=angle;pitch=tilt;zoom=1;pan=[0,0];draw();
+}
+function select(parent,options,activate){
+  parent.replaceChildren();
+  options.forEach(([label,...args])=>{
+    const b=document.createElement('button');
+    b.textContent=label;
+    b.onclick=()=>{
+      for(const el of parent.children)el.setAttribute('aria-pressed',String(el===b));
+      activate(...args);
+    };
+    parent.append(b);
+  });
+  parent.firstChild.click();
+}
+select(machines,[['PE 反应釜',2],['PTFE 反应釜',3],['杂交育种槽',8]],i=>{
+  pair=handlingPair(i);
+  document.querySelector('#note').textContent=i===8?
+    '补水口和电力口下移一整格，嵌入底座。喷淋立管延长至底座，种床、灯架和传送带保持原高。':
+    '进料带经封闭料道接入釜底，出料带接入驱动柜。两端的带面高度和朝向保持不变。';
+  const presets=i===8?[['后侧斜视',-151,19],['背面平视',180,0],['补水端',-119,24],['电力端',122,20]]:
+    [['后侧斜视',-141,16],['进料端',-132,14,[[0,1,0],[32,36,21]]],
+     ['出料端',132,14,[[32,1,0],[64,36,21]]],['背面平视',180,0]];
+  select(views,[...presets,['正面',24,14],['俯视',180,90]],(...args)=>{
+    origin=args;position(...origin);
+  });
+});
+for(const canvas of canvases){
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);
+    drag=[e.clientX,e.clientY,yaw,pitch,...pan];
+  };
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+    if(e.shiftKey)pan=[drag[4]+dx/canvas.clientWidth,drag[5]+dy/canvas.clientHeight];
+    else{yaw=drag[2]-dx*.45;pitch=clamp(drag[3]+dy*.4,-85,90)}
+    draw(true);
+  };
+  canvas.onlostpointercapture=()=>{drag=null;draw()};
+  canvas.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.45,5);draw()};
+  canvas.ondblclick=()=>position(...origin);
+}
+window.addEventListener('resize',()=>draw());
+</script>
+</html>

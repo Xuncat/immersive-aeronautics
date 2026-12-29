@@ -7,7 +7,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
@@ -26,8 +29,12 @@ public class VanadiumLootModifier extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        if (URANIUM_ORE_TABLES.contains(context.getQueriedLootTableId()) && context.getRandom().nextFloat() < chance && dropsRawUranium(generatedLoot))
-            generatedLoot.add(new ItemStack(IAContent.DUST_VANADIUM.get()));
+        if (!URANIUM_ORE_TABLES.contains(context.getQueriedLootTableId())) return generatedLoot;
+        var miner = context.getParamOrNull(LootContextParams.THIS_ENTITY);
+        // Roll once per mined block, regardless of how much raw uranium Fortune yielded.
+        if (miner instanceof Player && !(miner instanceof FakePlayer)
+                && dropsRawUranium(generatedLoot) && context.getRandom().nextFloat() < chance)
+            generatedLoot.add(new ItemStack(IAContent.RAW_VANADIUM.get()));
         return generatedLoot;
     }
 
